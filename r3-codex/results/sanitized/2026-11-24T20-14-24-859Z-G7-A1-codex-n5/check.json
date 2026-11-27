@@ -1,0 +1,24 @@
+{
+  "pass": false,
+  "log": [
+    {
+      "step": {
+        "open": "Products"
+      },
+      "ok": true
+    },
+    {
+      "step": {
+        "wait": 1500
+      },
+      "ok": true
+    },
+    {
+      "step": {
+        "expectVisible": "row/p1"
+      },
+      "ok": false,
+      "got": "missing"
+    }
+  ]
+}

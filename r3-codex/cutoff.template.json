@@ -1,0 +1,19 @@
+{
+  "round": "r3-codex-pilot",
+  "status": "PILOT_ONLY_INCOMPLETE",
+  "packages": {
+    "@openai/codex": { "version": null, "published": null, "bin": null },
+    "agent-device": { "version": "0.21.41", "published": "2026-11-19T18:57:07.668Z" },
+    "@swmansion/argent": { "version": "0.34.0", "published": "2026-11-18T20:33:10.216Z" },
+    "@parallax-rn/mcp": { "version": "0.1.0-beta.16", "published": "2026-11-21T18:01:15.431Z" },
+    "axe": { "version": "2.0.4", "tag": "v2.0.4" }
+  },
+  "model": {
+    "id": "gpt-6-luna",
+    "reasoningEffort": "medium",
+    "apiCredentials": false,
+    "priceSource": "https://developers.openai.com/api/docs/models/gpt-6-luna",
+    "pricePerMillionUsd": { "input": 0.1, "cachedInput": 0.01, "cacheWrite": 0.125, "output": 0.5 }
+  },
+  "note": "Codex CLI version and binary pin must be recorded before even the excluded pilot. Values above are handoff evidence, not a live npm recheck."
+}

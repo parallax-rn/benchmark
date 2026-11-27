@@ -1,0 +1,110 @@
+{
+  "round": "r3-codex",
+  "date": "2026-11-24",
+  "agent": "codex 0.171.0",
+  "model": "gpt-6-luna (medium)",
+  "billingMode": "ChatGPT subscription (modeled at published API list rates)",
+  "countedRuns": 24,
+  "excludedRuns": 3,
+  "archivedOldA1Runs": 7,
+  "totalCostCountedUsd": 0.213038,
+  "totalCostActiveUsd": 0.248668,
+  "cells": {
+    "G5/A0": {
+      "task": "G5",
+      "arm": "A0",
+      "n": 3,
+      "fixed": 3,
+      "medianWallS": 49.43,
+      "medianToolCalls": 10,
+      "medianGestureCalls": 2,
+      "medianTotalInputTokens": 216352,
+      "medianOutputTokens": 1393,
+      "medianCostUsd": 0.005195
+    },
+    "G5/A1": {
+      "task": "G5",
+      "arm": "A1",
+      "n": 3,
+      "fixed": 3,
+      "medianWallS": 94.03,
+      "medianToolCalls": 17,
+      "medianGestureCalls": 2,
+      "medianTotalInputTokens": 415436,
+      "medianOutputTokens": 2503,
+      "medianCostUsd": 0.009009
+    },
+    "G5/A2": {
+      "task": "G5",
+      "arm": "A2",
+      "n": 3,
+      "fixed": 3,
+      "medianWallS": 79.85,
+      "medianToolCalls": 15,
+      "medianGestureCalls": 0,
+      "medianTotalInputTokens": 446845,
+      "medianOutputTokens": 2142,
+      "medianCostUsd": 0.01146
+    },
+    "G5/A3": {
+      "task": "G5",
+      "arm": "A3",
+      "n": 3,
+      "fixed": 3,
+      "medianWallS": 51.9,
+      "medianToolCalls": 15,
+      "medianGestureCalls": 2,
+      "medianTotalInputTokens": 271512,
+      "medianOutputTokens": 1330,
+      "medianCostUsd": 0.005903
+    },
+    "G7/A0": {
+      "task": "G7",
+      "arm": "A0",
+      "n": 3,
+      "fixed": 0,
+      "medianWallS": 68.31,
+      "medianToolCalls": 15,
+      "medianGestureCalls": 0,
+      "medianTotalInputTokens": 337081,
+      "medianOutputTokens": 2307,
+      "medianCostUsd": 0.008527
+    },
+    "G7/A1": {
+      "task": "G7",
+      "arm": "A1",
+      "n": 3,
+      "fixed": 0,
+      "medianWallS": 99.23,
+      "medianToolCalls": 14,
+      "medianGestureCalls": 3,
+      "medianTotalInputTokens": 301909,
+      "medianOutputTokens": 2851,
+      "medianCostUsd": 0.006157
+    },
+    "G7/A2": {
+      "task": "G7",
+      "arm": "A2",
+      "n": 3,
+      "fixed": 0,
+      "medianWallS": 84.73,
+      "medianToolCalls": 21,
+      "medianGestureCalls": 0,
+      "medianTotalInputTokens": 759858,
+      "medianOutputTokens": 2834,
+      "medianCostUsd": 0.012135
+    },
+    "G7/A3": {
+      "task": "G7",
+      "arm": "A3",
+      "n": 3,
+      "fixed": 0,
+      "medianWallS": 62.55,
+      "medianToolCalls": 17,
+      "medianGestureCalls": 0,
+      "medianTotalInputTokens": 303351,
+      "medianOutputTokens": 1887,
+      "medianCostUsd": 0.007161
+    }
+  }
+}

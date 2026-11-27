@@ -1,0 +1,176 @@
+{
+  "task": "G5",
+  "arm": "A0",
+  "armName": "shell only (AXe)",
+  "agent": "codex",
+  "model": "gpt-6-luna",
+  "reasoningEffort": "medium",
+  "n": 3,
+  "cutoff": {
+    "round": "r3-codex-counted",
+    "status": "COUNTED_READY",
+    "frozenTasks": [
+      "G5",
+      "G7"
+    ],
+    "arms": {
+      "A0": "shell relay (pinned axe 2.0.4 + scoped simctl)",
+      "A1": "agent-device CLI 0.21.41 (host file relay)",
+      "A2": "Argent 0.34.0 (local stdio MCP + warm server)",
+      "A3": "Parallax 0.1.0-beta.16 (local stdio MCP)"
+    },
+    "packages": {
+      "@openai/codex": {
+        "version": "0.171.0",
+        "published": "2026-11-20T00:51:29.762Z",
+        "bin": "<staging-tmp>",
+        "sha256": "fc8d77cf7585aded2b9bc487dad29c4ee2f066123e4e76dd3b17653a8322ce42",
+        "integrity": "sha512-hIYTkRUpuYpkVfTq4cpby0PXqhAVcIgE7f6FoyY1lt2RyARj3GXS1Can/dIYUBItVhXzhb98HYHZNzCX74QRlQ=="
+      },
+      "agent-device": {
+        "version": "0.21.41",
+        "published": "2026-11-19T18:57:07.668Z",
+        "integrity": "sha512-VQMYEXzcNBwCPLrWHDM0ic1pWD+GroWukj0jHCzS9zob9eeHSVYJTVSgydLaDn2c2aMH3NuCHr1vLvZ2Bgl7Uw=="
+      },
+      "@swmansion/argent": {
+        "version": "0.34.0",
+        "published": "2026-11-18T20:33:10.216Z",
+        "bin": "~/ParallaxBench/tools/argent-0.34.0/node_modules/.bin/argent",
+        "integrity": "sha512-2orCUjTWBvyz9nLc7WK7TJsxxRzZZyRr1O/FE9sUmHrpTQ5g0hi1H3dVtu0rb8Olip1mXcoIFOuOgL1rEw9l8A=="
+      },
+      "@parallax-rn/mcp": {
+        "version": "0.1.0-beta.16",
+        "published": "2026-11-21T18:01:15.431Z",
+        "integrity": "sha512-1oJf2q2tnbWUY02GqjOXOQWvnpVSirFb/4/x/AT4ivq2t/qcl1A0qfpDf+6LUq8D8XxP1pRmeHaqnhugfVoVAQ=="
+      },
+      "axe": {
+        "version": "2.0.4",
+        "tag": "v2.0.4"
+      }
+    },
+    "model": {
+      "id": "gpt-6-luna",
+      "reasoningEffort": "medium",
+      "billingMode": "ChatGPT",
+      "apiCredentials": false,
+      "priceSource": "https://developers.openai.com/api/docs/models/gpt-6-luna",
+      "pricePerMillionUsd": {
+        "input": 0.1,
+        "cachedInput": 0.01,
+        "cacheWrite": 0.125,
+        "output": 0.5
+      }
+    },
+    "note": "Frozen 4-arm (A0-A3) x 2-task (G5, G7) R3 Codex Luna counted series. Prices are standard API list rates for modeled comparison; ChatGPT allowance is tracked separately.",
+    "frozenAt": "2026-11-24T13:32:30.000Z"
+  },
+  "device": {
+    "name": "iPhone 17 Pro",
+    "state": "Booted",
+    "udid": "1B517349-AB15-4B98-B0B9-7E328FB06475"
+  },
+  "exitCode": 0,
+  "timedOut": false,
+  "completed": true,
+  "check": true,
+  "transcript": {
+    "threadId": "01a20e33-476c-7523-97cc-e62e152ccb7c",
+    "finalText": "Fixed the Products refresh handler in [catalog.ts](~/ParallaxBench/r3-codex/results/2026-11-24T15-35-41-196Z-G5-A0-codex-n3/project/src/products/catalog.ts:46). A `304 Not Modified` response has no JSON body, and refresh errors also skipped the spinner reset, leaving it spinning indefinitely. The handler now treats `304` as a no-change success and always clears the refreshing state in `finally`.\n\nI triggered pull to refresh in the running simulator. The “Refreshing…” indicator appeared, then disappeared after the request completed.",
+    "subtype": "success",
+    "isError": false,
+    "turns": 1,
+    "durationMs": 51718,
+    "turnMs": [
+      51718
+    ],
+    "costUsd": 0.0079602,
+    "warmupCostUsd": null,
+    "tokens": {
+      "input": 43172,
+      "output": 1782,
+      "cacheCreate": 0,
+      "cacheRead": 275200,
+      "reasoning": 360
+    },
+    "toolCalls": 15,
+    "byTool": {
+      "Bash": 14,
+      "Edit": 1
+    },
+    "edits": [
+      {
+        "t": 1795534593753,
+        "tool": "Edit",
+        "file": "~/ParallaxBench/r3-codex/results/2026-11-24T15-35-41-196Z-G5-A0-codex-n3/project/src/products/catalog.ts"
+      }
+    ],
+    "checkedAfterEdit": true,
+    "firstT": 1795534572391,
+    "costSource": "https://developers.openai.com/api/docs/models/gpt-6-luna"
+  },
+  "gestures": {
+    "gestureCalls": 1,
+    "byKind": {
+      "swipe": 1
+    },
+    "byTool": {
+      "axe": 1
+    },
+    "failedGestures": 0,
+    "repeatedGestures": 0,
+    "repeatsLanded": 0,
+    "taps": 1,
+    "wrongTarget": {
+      "right": 1,
+      "wrong": 0,
+      "unknown": 0
+    },
+    "touches": [
+      {
+        "tool": "axe",
+        "kind": "tap",
+        "target": {
+          "selector": "Products"
+        },
+        "t": 1795534605024,
+        "tResult": 1795534605436,
+        "failed": false
+      },
+      {
+        "tool": "axe",
+        "kind": "swipe",
+        "target": {
+          "point": {
+            "x": 190,
+            "y": 160
+          }
+        },
+        "t": 1795534613019,
+        "tResult": 1795534614463,
+        "failed": false
+      }
+    ]
+  },
+  "flags": [],
+  "outcome": 3,
+  "causeAuto": true,
+  "fixed": true,
+  "checkedAfterEdit": true,
+  "confidentWrong": false,
+  "counts": true,
+  "solvedWithoutGesture": false,
+  "pilot": false,
+  "shellTransport": "per-run filesystem relay (axe 2.0.4 + scoped simctl)",
+  "foreignBootedAfter": 0,
+  "versions": {
+    "agent-device": "0.21.41",
+    "@swmansion/argent": "0.34.0",
+    "@parallax-rn/mcp": "0.1.0-beta.16"
+  },
+  "codexVersion": "0.171.0",
+  "crashReports": {
+    "before": 0,
+    "after": 0
+  },
+  "outDir": "~/ParallaxBench/r3-codex/results/2026-11-24T15-35-41-196Z-G5-A0-codex-n3"
+}

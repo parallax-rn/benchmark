@@ -1,0 +1,12 @@
+{
+  "pass": false,
+  "log": [
+    {
+      "step": {
+        "open": "Products"
+      },
+      "ok": false,
+      "error": "could not get back to Home"
+    }
+  ]
+}

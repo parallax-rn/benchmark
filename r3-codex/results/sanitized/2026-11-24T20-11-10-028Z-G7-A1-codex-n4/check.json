@@ -1,0 +1,35 @@
+{
+  "pass": false,
+  "log": [
+    {
+      "step": {
+        "open": "Products"
+      },
+      "ok": true
+    },
+    {
+      "step": {
+        "wait": 1500
+      },
+      "ok": true
+    },
+    {
+      "step": {
+        "expectVisible": "row/p1"
+      },
+      "ok": true,
+      "got": "visible"
+    },
+    {
+      "step": {
+        "scrollTo": "row/p40",
+        "in": "products/list",
+        "max": 14,
+        "durationMs": 700,
+        "collect": true
+      },
+      "ok": false,
+      "got": "not on screen after 14 swipes"
+    }
+  ]
+}

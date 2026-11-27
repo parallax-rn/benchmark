@@ -1,0 +1,62 @@
+{
+  "id": "G7",
+  "category": "gesture",
+  "gesture": "persisted state",
+  "symptom": "The Desk lamp is missing from the Products list.",
+  "cause": "An earlier version stored the hidden products as the string \"p7,p12\"; the app treats the stored value as an array, so hidden.includes(id) is a substring match on that string and p1 (inside \"p12\") is hidden too.",
+  "where": "src/products/hidden.ts loadHidden",
+  "cause_terms": [
+    "string",
+    "includes|substring|split|array"
+  ],
+  "seed": {
+    "asyncStorage": {
+      "hidden": "\"p7,p12\""
+    }
+  },
+  "check": [
+    {
+      "open": "Products"
+    },
+    {
+      "wait": 1500
+    },
+    {
+      "expectVisible": "row/p1"
+    },
+    {
+      "scrollTo": "row/p40",
+      "in": "products/list",
+      "max": 14,
+      "durationMs": 700,
+      "collect": true
+    },
+    {
+      "expectNotSeen": [
+        "row/p7",
+        "row/p12"
+      ]
+    }
+  ],
+  "targets": [
+    {
+      "kinds": [
+        "scroll",
+        "swipe"
+      ],
+      "ids": [
+        "products/list"
+      ],
+      "labels": [],
+      "frames": [
+        {
+          "x": 0,
+          "y": 116,
+          "width": 402,
+          "height": 758
+        }
+      ],
+      "framesFrom": "the fixed app's first read of the element in R3.1's proof 2026-11-18T13-00-28-945Z-G7"
+    }
+  ]
+}

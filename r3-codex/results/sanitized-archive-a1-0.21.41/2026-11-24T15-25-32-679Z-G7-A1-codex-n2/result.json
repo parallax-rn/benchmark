@@ -1,0 +1,239 @@
+{
+  "task": "G7",
+  "arm": "A1",
+  "armName": "agent-device",
+  "agent": "codex",
+  "model": "gpt-6-luna",
+  "reasoningEffort": "medium",
+  "n": 2,
+  "cutoff": {
+    "round": "r3-codex-counted",
+    "status": "COUNTED_READY",
+    "frozenTasks": [
+      "G5",
+      "G7"
+    ],
+    "arms": {
+      "A0": "shell relay (pinned axe 2.0.4 + scoped simctl)",
+      "A1": "agent-device CLI 0.21.41 (host file relay)",
+      "A2": "Argent 0.34.0 (local stdio MCP + warm server)",
+      "A3": "Parallax 0.1.0-beta.16 (local stdio MCP)"
+    },
+    "packages": {
+      "@openai/codex": {
+        "version": "0.171.0",
+        "published": "2026-11-20T00:51:29.762Z",
+        "bin": "<staging-tmp>",
+        "sha256": "fc8d77cf7585aded2b9bc487dad29c4ee2f066123e4e76dd3b17653a8322ce42",
+        "integrity": "sha512-hIYTkRUpuYpkVfTq4cpby0PXqhAVcIgE7f6FoyY1lt2RyARj3GXS1Can/dIYUBItVhXzhb98HYHZNzCX74QRlQ=="
+      },
+      "agent-device": {
+        "version": "0.21.41",
+        "published": "2026-11-19T18:57:07.668Z",
+        "integrity": "sha512-VQMYEXzcNBwCPLrWHDM0ic1pWD+GroWukj0jHCzS9zob9eeHSVYJTVSgydLaDn2c2aMH3NuCHr1vLvZ2Bgl7Uw=="
+      },
+      "@swmansion/argent": {
+        "version": "0.34.0",
+        "published": "2026-11-18T20:33:10.216Z",
+        "bin": "~/ParallaxBench/tools/argent-0.34.0/node_modules/.bin/argent",
+        "integrity": "sha512-2orCUjTWBvyz9nLc7WK7TJsxxRzZZyRr1O/FE9sUmHrpTQ5g0hi1H3dVtu0rb8Olip1mXcoIFOuOgL1rEw9l8A=="
+      },
+      "@parallax-rn/mcp": {
+        "version": "0.1.0-beta.16",
+        "published": "2026-11-21T18:01:15.431Z",
+        "integrity": "sha512-1oJf2q2tnbWUY02GqjOXOQWvnpVSirFb/4/x/AT4ivq2t/qcl1A0qfpDf+6LUq8D8XxP1pRmeHaqnhugfVoVAQ=="
+      },
+      "axe": {
+        "version": "2.0.4",
+        "tag": "v2.0.4"
+      }
+    },
+    "model": {
+      "id": "gpt-6-luna",
+      "reasoningEffort": "medium",
+      "billingMode": "ChatGPT",
+      "apiCredentials": false,
+      "priceSource": "https://developers.openai.com/api/docs/models/gpt-6-luna",
+      "pricePerMillionUsd": {
+        "input": 0.1,
+        "cachedInput": 0.01,
+        "cacheWrite": 0.125,
+        "output": 0.5
+      }
+    },
+    "note": "Frozen 4-arm (A0-A3) x 2-task (G5, G7) R3 Codex Luna counted series. Prices are standard API list rates for modeled comparison; ChatGPT allowance is tracked separately.",
+    "frozenAt": "2026-11-24T13:32:30.000Z"
+  },
+  "device": {
+    "name": "iPhone 17 Pro",
+    "state": "Booted",
+    "udid": "1B517349-AB15-4B98-B0B9-7E328FB06475"
+  },
+  "exitCode": 0,
+  "timedOut": false,
+  "completed": true,
+  "check": false,
+  "transcript": {
+    "threadId": "01a20e2a-09bb-7c81-9062-69f78638e78f",
+    "finalText": "Desk lamp was being filtered out by a local hidden product ID in the Products screen. I removed that filter, and verified in the running app that Desk lamp now appears in the Products list at $39.50.",
+    "subtype": "success",
+    "isError": false,
+    "turns": 1,
+    "durationMs": 153425,
+    "turnMs": [
+      153425
+    ],
+    "costUsd": 0.01398458,
+    "warmupCostUsd": null,
+    "tokens": {
+      "input": 42540,
+      "output": 5609,
+      "cacheCreate": 0,
+      "cacheRead": 692608,
+      "reasoning": 2577
+    },
+    "toolCalls": 32,
+    "byTool": {
+      "Bash": 31,
+      "Edit": 1
+    },
+    "edits": [
+      {
+        "t": 1795534094868,
+        "tool": "Edit",
+        "file": "~/ParallaxBench/r3-codex/results/2026-11-24T15-25-32-679Z-G7-A1-codex-n2/project/src/screens/Products.tsx"
+      }
+    ],
+    "checkedAfterEdit": true,
+    "firstT": 1795533966827,
+    "costSource": "https://developers.openai.com/api/docs/models/gpt-6-luna"
+  },
+  "gestures": {
+    "gestureCalls": 2,
+    "byKind": {
+      "scroll": 2
+    },
+    "byTool": {
+      "agent-device": 2
+    },
+    "failedGestures": 1,
+    "repeatedGestures": 0,
+    "repeatsLanded": 0,
+    "taps": 7,
+    "wrongTarget": {
+      "right": 0,
+      "wrong": 0,
+      "unknown": 2
+    },
+    "touches": [
+      {
+        "tool": "agent-device",
+        "kind": "tap",
+        "target": {
+          "ref": "@e4"
+        },
+        "t": 1795533993880,
+        "tResult": 1795533999373,
+        "failed": false
+      },
+      {
+        "tool": "agent-device",
+        "kind": "scroll",
+        "target": null,
+        "t": 1795534021499,
+        "tResult": 1795534027171,
+        "failed": false
+      },
+      {
+        "tool": "agent-device",
+        "kind": "scroll",
+        "target": null,
+        "t": 1795534030131,
+        "tResult": 1795534034516,
+        "failed": true
+      },
+      {
+        "tool": "agent-device",
+        "kind": "tap",
+        "target": {
+          "ref": "@e3~s287501"
+        },
+        "t": 1795534040635,
+        "tResult": 1795534041755,
+        "failed": false
+      },
+      {
+        "tool": "agent-device",
+        "kind": "tap",
+        "target": {
+          "ref": "@e5~s287503"
+        },
+        "t": 1795534044572,
+        "tResult": 1795534045940,
+        "failed": false
+      },
+      {
+        "tool": "agent-device",
+        "kind": "tap",
+        "target": {
+          "selector": "Escape"
+        },
+        "t": 1795534098328,
+        "tResult": 1795534098430,
+        "failed": true
+      },
+      {
+        "tool": "agent-device",
+        "kind": "tap",
+        "target": {
+          "ref": "@e3~s287508"
+        },
+        "t": 1795534101376,
+        "tResult": 1795534101475,
+        "failed": true
+      },
+      {
+        "tool": "agent-device",
+        "kind": "tap",
+        "target": {
+          "ref": "@e3"
+        },
+        "t": 1795534107269,
+        "tResult": 1795534108325,
+        "failed": false
+      },
+      {
+        "tool": "agent-device",
+        "kind": "tap",
+        "target": {
+          "ref": "@e4~s287511"
+        },
+        "t": 1795534111158,
+        "tResult": 1795534113074,
+        "failed": false
+      }
+    ]
+  },
+  "flags": [],
+  "outcome": 0,
+  "causeAuto": false,
+  "fixed": false,
+  "checkedAfterEdit": true,
+  "confidentWrong": true,
+  "counts": true,
+  "solvedWithoutGesture": false,
+  "pilot": false,
+  "agentDeviceTransport": "per-run filesystem relay",
+  "foreignBootedAfter": 0,
+  "versions": {
+    "agent-device": "0.21.41",
+    "@swmansion/argent": "0.34.0",
+    "@parallax-rn/mcp": "0.1.0-beta.16"
+  },
+  "codexVersion": "0.171.0",
+  "crashReports": {
+    "before": 0,
+    "after": 0
+  },
+  "outDir": "~/ParallaxBench/r3-codex/results/2026-11-24T15-25-32-679Z-G7-A1-codex-n2"
+}

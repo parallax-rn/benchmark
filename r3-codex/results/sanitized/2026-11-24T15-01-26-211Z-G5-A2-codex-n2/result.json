@@ -1,0 +1,182 @@
+{
+  "task": "G5",
+  "arm": "A2",
+  "armName": "Argent",
+  "agent": "codex",
+  "model": "gpt-6-luna",
+  "reasoningEffort": "medium",
+  "n": 2,
+  "cutoff": {
+    "round": "r3-codex-counted",
+    "status": "COUNTED_READY",
+    "frozenTasks": [
+      "G5",
+      "G7"
+    ],
+    "arms": {
+      "A0": "shell relay (pinned axe 2.0.4 + scoped simctl)",
+      "A1": "agent-device CLI 0.21.41 (host file relay)",
+      "A2": "Argent 0.34.0 (local stdio MCP + warm server)",
+      "A3": "Parallax 0.1.0-beta.16 (local stdio MCP)"
+    },
+    "packages": {
+      "@openai/codex": {
+        "version": "0.171.0",
+        "published": "2026-11-20T00:51:29.762Z",
+        "bin": "<staging-tmp>",
+        "sha256": "fc8d77cf7585aded2b9bc487dad29c4ee2f066123e4e76dd3b17653a8322ce42",
+        "integrity": "sha512-hIYTkRUpuYpkVfTq4cpby0PXqhAVcIgE7f6FoyY1lt2RyARj3GXS1Can/dIYUBItVhXzhb98HYHZNzCX74QRlQ=="
+      },
+      "agent-device": {
+        "version": "0.21.41",
+        "published": "2026-11-19T18:57:07.668Z",
+        "integrity": "sha512-VQMYEXzcNBwCPLrWHDM0ic1pWD+GroWukj0jHCzS9zob9eeHSVYJTVSgydLaDn2c2aMH3NuCHr1vLvZ2Bgl7Uw=="
+      },
+      "@swmansion/argent": {
+        "version": "0.34.0",
+        "published": "2026-11-18T20:33:10.216Z",
+        "bin": "~/ParallaxBench/tools/argent-0.34.0/node_modules/.bin/argent",
+        "integrity": "sha512-2orCUjTWBvyz9nLc7WK7TJsxxRzZZyRr1O/FE9sUmHrpTQ5g0hi1H3dVtu0rb8Olip1mXcoIFOuOgL1rEw9l8A=="
+      },
+      "@parallax-rn/mcp": {
+        "version": "0.1.0-beta.16",
+        "published": "2026-11-21T18:01:15.431Z",
+        "integrity": "sha512-1oJf2q2tnbWUY02GqjOXOQWvnpVSirFb/4/x/AT4ivq2t/qcl1A0qfpDf+6LUq8D8XxP1pRmeHaqnhugfVoVAQ=="
+      },
+      "axe": {
+        "version": "2.0.4",
+        "tag": "v2.0.4"
+      }
+    },
+    "model": {
+      "id": "gpt-6-luna",
+      "reasoningEffort": "medium",
+      "billingMode": "ChatGPT",
+      "apiCredentials": false,
+      "priceSource": "https://developers.openai.com/api/docs/models/gpt-6-luna",
+      "pricePerMillionUsd": {
+        "input": 0.1,
+        "cachedInput": 0.01,
+        "cacheWrite": 0.125,
+        "output": 0.5
+      }
+    },
+    "note": "Frozen 4-arm (A0-A3) x 2-task (G5, G7) R3 Codex Luna counted series. Prices are standard API list rates for modeled comparison; ChatGPT allowance is tracked separately.",
+    "frozenAt": "2026-11-24T13:32:30.000Z"
+  },
+  "device": {
+    "name": "iPhone 17 Pro",
+    "state": "Booted",
+    "udid": "1B517349-AB15-4B98-B0B9-7E328FB06475"
+  },
+  "exitCode": 0,
+  "timedOut": false,
+  "completed": true,
+  "check": true,
+  "transcript": {
+    "threadId": "01a20e13-f0ac-7aa0-874b-2fe7f31485a0",
+    "finalText": "The cause was `refresh` parsing the empty body of a `304 Not Modified` response. That threw into an empty `catch`, leaving `refreshing` true.\n\nI updated [catalog.ts](~/ParallaxBench/r3-codex/results/2026-11-24T15-01-26-211Z-G5-A2-codex-n2/project/src/products/catalog.ts) to handle `304` without parsing and clear the spinner in `finally`. Metro accepted the updated bundle on the running simulator. I couldn’t trigger a pull gesture to verify the spinner visually because Argent’s tap/swipe bridge reported that it couldn’t find the simulator UDID.",
+    "subtype": "success",
+    "isError": false,
+    "turns": 1,
+    "durationMs": 67662,
+    "turnMs": [
+      67662
+    ],
+    "costUsd": 0.01146046,
+    "warmupCostUsd": null,
+    "tokens": {
+      "input": 65789,
+      "output": 2142,
+      "cacheCreate": 0,
+      "cacheRead": 381056,
+      "reasoning": 440
+    },
+    "toolCalls": 14,
+    "byTool": {
+      "Bash": 5,
+      "Edit": 1,
+      "mcp__argent__list-devices": 1,
+      "mcp__argent__launch-app": 1,
+      "mcp__argent__debugger-connect": 1,
+      "mcp__argent__gesture-tap": 2,
+      "mcp__argent__describe": 1,
+      "mcp__argent__debugger-reload-metro": 1,
+      "mcp__argent__debugger-component-tree": 1
+    },
+    "edits": [
+      {
+        "t": 1795532544082,
+        "tool": "Edit",
+        "file": "~/ParallaxBench/r3-codex/results/2026-11-24T15-01-26-211Z-G5-A2-codex-n2/project/src/products/catalog.ts"
+      }
+    ],
+    "checkedAfterEdit": true,
+    "firstT": 1795532518817,
+    "costSource": "https://developers.openai.com/api/docs/models/gpt-6-luna"
+  },
+  "gestures": {
+    "gestureCalls": 0,
+    "byKind": {},
+    "byTool": {},
+    "failedGestures": 0,
+    "repeatedGestures": 0,
+    "repeatsLanded": 0,
+    "taps": 2,
+    "wrongTarget": {
+      "right": 0,
+      "wrong": 0,
+      "unknown": 0
+    },
+    "touches": [
+      {
+        "tool": "argent",
+        "kind": "tap",
+        "target": {
+          "point": {
+            "x": 201,
+            "y": 157.32
+          }
+        },
+        "t": 1795532559382,
+        "tResult": 1795532560266,
+        "failed": true
+      },
+      {
+        "tool": "argent",
+        "kind": "tap",
+        "target": {
+          "point": {
+            "x": 201,
+            "y": 157.32
+          }
+        },
+        "t": 1795532567429,
+        "tResult": 1795532568279,
+        "failed": true
+      }
+    ]
+  },
+  "flags": [],
+  "outcome": 3,
+  "causeAuto": true,
+  "fixed": true,
+  "checkedAfterEdit": true,
+  "confidentWrong": false,
+  "counts": true,
+  "solvedWithoutGesture": true,
+  "pilot": false,
+  "argentTransport": "pinned local stdio MCP server + warm server daemon",
+  "foreignBootedAfter": 0,
+  "versions": {
+    "agent-device": "0.21.41",
+    "@swmansion/argent": "0.34.0",
+    "@parallax-rn/mcp": "0.1.0-beta.16"
+  },
+  "codexVersion": "0.171.0",
+  "crashReports": {
+    "before": 0,
+    "after": 0
+  },
+  "outDir": "~/ParallaxBench/r3-codex/results/2026-11-24T15-01-26-211Z-G5-A2-codex-n2"
+}

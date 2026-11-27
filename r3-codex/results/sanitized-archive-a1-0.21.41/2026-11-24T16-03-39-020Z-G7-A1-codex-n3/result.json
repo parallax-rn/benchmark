@@ -1,0 +1,148 @@
+{
+  "task": "G7",
+  "arm": "A1",
+  "armName": "agent-device",
+  "agent": "codex",
+  "model": "gpt-6-luna",
+  "reasoningEffort": "medium",
+  "n": 3,
+  "cutoff": {
+    "round": "r3-codex-counted",
+    "status": "COUNTED_READY",
+    "frozenTasks": [
+      "G5",
+      "G7"
+    ],
+    "arms": {
+      "A0": "shell relay (pinned axe 2.0.4 + scoped simctl)",
+      "A1": "agent-device CLI 0.21.41 (host file relay)",
+      "A2": "Argent 0.34.0 (local stdio MCP + warm server)",
+      "A3": "Parallax 0.1.0-beta.16 (local stdio MCP)"
+    },
+    "packages": {
+      "@openai/codex": {
+        "version": "0.171.0",
+        "published": "2026-11-20T00:51:29.762Z",
+        "bin": "<staging-tmp>",
+        "sha256": "fc8d77cf7585aded2b9bc487dad29c4ee2f066123e4e76dd3b17653a8322ce42",
+        "integrity": "sha512-hIYTkRUpuYpkVfTq4cpby0PXqhAVcIgE7f6FoyY1lt2RyARj3GXS1Can/dIYUBItVhXzhb98HYHZNzCX74QRlQ=="
+      },
+      "agent-device": {
+        "version": "0.21.41",
+        "published": "2026-11-19T18:57:07.668Z",
+        "integrity": "sha512-VQMYEXzcNBwCPLrWHDM0ic1pWD+GroWukj0jHCzS9zob9eeHSVYJTVSgydLaDn2c2aMH3NuCHr1vLvZ2Bgl7Uw=="
+      },
+      "@swmansion/argent": {
+        "version": "0.34.0",
+        "published": "2026-11-18T20:33:10.216Z",
+        "bin": "~/ParallaxBench/tools/argent-0.34.0/node_modules/.bin/argent",
+        "integrity": "sha512-2orCUjTWBvyz9nLc7WK7TJsxxRzZZyRr1O/FE9sUmHrpTQ5g0hi1H3dVtu0rb8Olip1mXcoIFOuOgL1rEw9l8A=="
+      },
+      "@parallax-rn/mcp": {
+        "version": "0.1.0-beta.16",
+        "published": "2026-11-21T18:01:15.431Z",
+        "integrity": "sha512-1oJf2q2tnbWUY02GqjOXOQWvnpVSirFb/4/x/AT4ivq2t/qcl1A0qfpDf+6LUq8D8XxP1pRmeHaqnhugfVoVAQ=="
+      },
+      "axe": {
+        "version": "2.0.4",
+        "tag": "v2.0.4"
+      }
+    },
+    "model": {
+      "id": "gpt-6-luna",
+      "reasoningEffort": "medium",
+      "billingMode": "ChatGPT",
+      "apiCredentials": false,
+      "priceSource": "https://developers.openai.com/api/docs/models/gpt-6-luna",
+      "pricePerMillionUsd": {
+        "input": 0.1,
+        "cachedInput": 0.01,
+        "cacheWrite": 0.125,
+        "output": 0.5
+      }
+    },
+    "note": "Frozen 4-arm (A0-A3) x 2-task (G5, G7) R3 Codex Luna counted series. Prices are standard API list rates for modeled comparison; ChatGPT allowance is tracked separately.",
+    "frozenAt": "2026-11-24T13:32:30.000Z"
+  },
+  "device": {
+    "name": "iPhone 17 Pro",
+    "state": "Booted",
+    "udid": "1B517349-AB15-4B98-B0B9-7E328FB06475"
+  },
+  "exitCode": 0,
+  "timedOut": false,
+  "completed": true,
+  "check": false,
+  "transcript": {
+    "threadId": "01a20e4c-ed50-7dc3-af44-5d941922e5fb",
+    "finalText": "The Products list calculated the next API page from the number of items already loaded, assuming every page contained exactly 20. If a page was shorter, that calculation could skip the page containing Desk lamp. I changed pagination to follow the API’s `next` value in [catalog.ts](~/ParallaxBench/r3-codex/results/2026-11-24T16-03-39-020Z-G7-A1-codex-n3/project/src/products/catalog.ts).\n\nTypeScript checking passed. I opened the app in the simulator, but couldn’t confirm Desk lamp appears: the API at `127.0.0.1:8797` refused connections, so the list couldn’t load.",
+    "subtype": "success",
+    "isError": false,
+    "turns": 1,
+    "durationMs": 62455,
+    "turnMs": [
+      62455
+    ],
+    "costUsd": 0.00531806,
+    "warmupCostUsd": null,
+    "tokens": {
+      "input": 15668,
+      "output": 2019,
+      "cacheCreate": 0,
+      "cacheRead": 274176,
+      "reasoning": 508
+    },
+    "toolCalls": 11,
+    "byTool": {
+      "Bash": 10,
+      "Edit": 1
+    },
+    "edits": [
+      {
+        "t": 1795536296130,
+        "tool": "Edit",
+        "file": "~/ParallaxBench/r3-codex/results/2026-11-24T16-03-39-020Z-G7-A1-codex-n3/project/src/products/catalog.ts"
+      }
+    ],
+    "checkedAfterEdit": true,
+    "firstT": 1795536253532,
+    "costSource": "https://developers.openai.com/api/docs/models/gpt-6-luna"
+  },
+  "gestures": {
+    "gestureCalls": 0,
+    "byKind": {},
+    "byTool": {},
+    "failedGestures": 0,
+    "repeatedGestures": 0,
+    "repeatsLanded": 0,
+    "taps": 0,
+    "wrongTarget": {
+      "right": 0,
+      "wrong": 0,
+      "unknown": 0
+    },
+    "touches": []
+  },
+  "flags": [],
+  "outcome": 0,
+  "causeAuto": false,
+  "fixed": false,
+  "checkedAfterEdit": true,
+  "confidentWrong": true,
+  "counts": true,
+  "solvedWithoutGesture": false,
+  "pilot": false,
+  "agentDeviceTransport": "per-run filesystem relay",
+  "foreignBootedAfter": 0,
+  "versions": {
+    "agent-device": "0.21.41",
+    "@swmansion/argent": "0.34.0",
+    "@parallax-rn/mcp": "0.1.0-beta.16"
+  },
+  "codexVersion": "0.171.0",
+  "crashReports": {
+    "before": 0,
+    "after": 0
+  },
+  "outDir": "~/ParallaxBench/r3-codex/results/2026-11-24T16-03-39-020Z-G7-A1-codex-n3"
+}

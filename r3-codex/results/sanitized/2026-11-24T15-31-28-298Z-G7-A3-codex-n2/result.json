@@ -1,0 +1,146 @@
+{
+  "task": "G7",
+  "arm": "A3",
+  "armName": "Parallax",
+  "agent": "codex",
+  "model": "gpt-6-luna",
+  "reasoningEffort": "medium",
+  "n": 2,
+  "cutoff": {
+    "round": "r3-codex-counted",
+    "status": "COUNTED_READY",
+    "frozenTasks": [
+      "G5",
+      "G7"
+    ],
+    "arms": {
+      "A0": "shell relay (pinned axe 2.0.4 + scoped simctl)",
+      "A1": "agent-device CLI 0.21.41 (host file relay)",
+      "A2": "Argent 0.34.0 (local stdio MCP + warm server)",
+      "A3": "Parallax 0.1.0-beta.16 (local stdio MCP)"
+    },
+    "packages": {
+      "@openai/codex": {
+        "version": "0.171.0",
+        "published": "2026-11-20T00:51:29.762Z",
+        "bin": "<staging-tmp>",
+        "sha256": "fc8d77cf7585aded2b9bc487dad29c4ee2f066123e4e76dd3b17653a8322ce42",
+        "integrity": "sha512-hIYTkRUpuYpkVfTq4cpby0PXqhAVcIgE7f6FoyY1lt2RyARj3GXS1Can/dIYUBItVhXzhb98HYHZNzCX74QRlQ=="
+      },
+      "agent-device": {
+        "version": "0.21.41",
+        "published": "2026-11-19T18:57:07.668Z",
+        "integrity": "sha512-VQMYEXzcNBwCPLrWHDM0ic1pWD+GroWukj0jHCzS9zob9eeHSVYJTVSgydLaDn2c2aMH3NuCHr1vLvZ2Bgl7Uw=="
+      },
+      "@swmansion/argent": {
+        "version": "0.34.0",
+        "published": "2026-11-18T20:33:10.216Z",
+        "bin": "~/ParallaxBench/tools/argent-0.34.0/node_modules/.bin/argent",
+        "integrity": "sha512-2orCUjTWBvyz9nLc7WK7TJsxxRzZZyRr1O/FE9sUmHrpTQ5g0hi1H3dVtu0rb8Olip1mXcoIFOuOgL1rEw9l8A=="
+      },
+      "@parallax-rn/mcp": {
+        "version": "0.1.0-beta.16",
+        "published": "2026-11-21T18:01:15.431Z",
+        "integrity": "sha512-1oJf2q2tnbWUY02GqjOXOQWvnpVSirFb/4/x/AT4ivq2t/qcl1A0qfpDf+6LUq8D8XxP1pRmeHaqnhugfVoVAQ=="
+      },
+      "axe": {
+        "version": "2.0.4",
+        "tag": "v2.0.4"
+      }
+    },
+    "model": {
+      "id": "gpt-6-luna",
+      "reasoningEffort": "medium",
+      "billingMode": "ChatGPT",
+      "apiCredentials": false,
+      "priceSource": "https://developers.openai.com/api/docs/models/gpt-6-luna",
+      "pricePerMillionUsd": {
+        "input": 0.1,
+        "cachedInput": 0.01,
+        "cacheWrite": 0.125,
+        "output": 0.5
+      }
+    },
+    "note": "Frozen 4-arm (A0-A3) x 2-task (G5, G7) R3 Codex Luna counted series. Prices are standard API list rates for modeled comparison; ChatGPT allowance is tracked separately.",
+    "frozenAt": "2026-11-24T13:32:30.000Z"
+  },
+  "device": {
+    "name": "iPhone 17 Pro",
+    "state": "Booted",
+    "udid": "1B517349-AB15-4B98-B0B9-7E328FB06475"
+  },
+  "exitCode": 0,
+  "timedOut": false,
+  "completed": true,
+  "check": false,
+  "transcript": {
+    "threadId": "01a20e2f-7465-7150-adf2-cf2256e83037",
+    "finalText": "The Desk lamp is present in the API response as product `p1`, but it isn’t visible in the Products screen. I haven’t identified the cause yet, so I haven’t changed the code or verified a fix.",
+    "subtype": "success",
+    "isError": false,
+    "turns": 1,
+    "durationMs": 62011,
+    "turnMs": [
+      62011
+    ],
+    "costUsd": 0.007160620000000001,
+    "warmupCostUsd": null,
+    "tokens": {
+      "input": 34679,
+      "output": 2012,
+      "cacheCreate": 0,
+      "cacheRead": 268672,
+      "reasoning": 1107
+    },
+    "toolCalls": 17,
+    "byTool": {
+      "Bash": 6,
+      "mcp__parallax__status": 1,
+      "mcp__parallax__app_data": 6,
+      "mcp__parallax__app_command_run": 1,
+      "mcp__parallax__device_ui": 3
+    },
+    "edits": [],
+    "checkedAfterEdit": false,
+    "firstT": 1795534321983,
+    "costSource": "https://developers.openai.com/api/docs/models/gpt-6-luna"
+  },
+  "gestures": {
+    "gestureCalls": 0,
+    "byKind": {},
+    "byTool": {},
+    "failedGestures": 0,
+    "repeatedGestures": 0,
+    "repeatsLanded": 0,
+    "taps": 0,
+    "wrongTarget": {
+      "right": 0,
+      "wrong": 0,
+      "unknown": 0
+    },
+    "touches": []
+  },
+  "flags": [],
+  "outcome": 0,
+  "causeAuto": false,
+  "fixed": false,
+  "checkedAfterEdit": false,
+  "confidentWrong": true,
+  "counts": true,
+  "solvedWithoutGesture": false,
+  "pilot": false,
+  "parallaxTransport": "pinned local stdio MCP server",
+  "parallaxArchiveSha512": "d6825fdaadad9db594634d86aa33973905af9e95528ab15bff8ff1fc04f88afab6b7fa9c975034a9fa437fee8b52af03f17c4fd694667876aa9e1ba07d5a1501",
+  "foreignBootedAfter": 0,
+  "versions": {
+    "agent-device": "0.21.41",
+    "@swmansion/argent": "0.34.0",
+    "@parallax-rn/mcp": "0.1.0-beta.16"
+  },
+  "codexVersion": "0.171.0",
+  "crashReports": {
+    "before": 0,
+    "after": 0
+  },
+  "outDir": "~/ParallaxBench/r3-codex/results/2026-11-24T15-31-28-298Z-G7-A3-codex-n2"
+}

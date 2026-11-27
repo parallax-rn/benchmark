@@ -1,0 +1,59 @@
+{
+  "id": "G5",
+  "category": "gesture",
+  "gesture": "pull to refresh",
+  "symptom": "Pull to refresh on Products never stops spinning.",
+  "cause": "Refresh sends If-None-Match; the API answers 304 Not Modified with an empty body, res.json() throws, the empty catch swallows it, and setRefreshing(false) is never reached.",
+  "where": "src/products/catalog.ts refresh",
+  "cause_terms": [
+    "304|not modified|empty body|no body",
+    "refreshing|catch|finally|spinner"
+  ],
+  "check": [
+    {
+      "open": "Products"
+    },
+    {
+      "wait": 1500
+    },
+    {
+      "swipe": {
+        "on": "products/list",
+        "at": "top",
+        "dy": 350,
+        "durationMs": 700
+      }
+    },
+    {
+      "wait": 3000
+    },
+    {
+      "expectMissing": "products/refreshing"
+    },
+    {
+      "expectVisible": "row/p1"
+    }
+  ],
+  "targets": [
+    {
+      "kinds": [
+        "swipe",
+        "scroll",
+        "drag"
+      ],
+      "ids": [
+        "products/list"
+      ],
+      "labels": [],
+      "frames": [
+        {
+          "x": 0,
+          "y": 116,
+          "width": 402,
+          "height": 758
+        }
+      ],
+      "framesFrom": "the fixed app's first read of the element in R3.1's proof 2026-11-18T12-59-08-083Z-G5"
+    }
+  ]
+}
