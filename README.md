@@ -11,6 +11,8 @@ Parallax itself is closed source and installs from npm (`@parallax-rn/mcp`); thi
 R2, a different question (a person hands a bug to the agent, with and without the Parallax window), is in [`r2/`](r2) and described in
 [R2](#r2-a-person-hands-the-bug-to-the-agent) below.
 
+A narrow **R3 Codex Luna follow-up** (4 setups on 2 gesture/state tasks using Codex `0.171.0` + `gpt-6-luna` medium, separate from the historical Claude Sonnet 5.5 series) is in [`r3-codex/`](r3-codex) and described in [R3 Codex Luna follow-up](#r3-codex-luna-follow-up) below.
+
 ## Results
 
 Rerun of 2026-11-13 on a cut-off date: every tool on its npm `latest` of that day (no nightly, next or local build), all four setups
@@ -299,4 +301,66 @@ Not in this repository, as for R1: the plain React Native project, the arms' con
 Claude Code OAuth token, and the Parallax window itself (download it from parallax-rn/parallax-releases). W2 drives the packaged window
 through its measuring drive file, which is how the scripted person clicks; the window's buttons are clicked with DOM events, the device
 input is real.
+
+# R3 Codex Luna follow-up
+
+A narrow cross-provider follow-up run on **2026-11-24** comparing the same four approaches as R1 on two tasks from the R3 gesture/state suite, using **Codex `0.171.0`** with **`gpt-6-luna` (medium reasoning)** on a ChatGPT subscription. This series is reported **separately** from the historical Claude Sonnet 5.5 R1/R2/R3 runs.
+
+## Scope & setups
+
+- **Tasks (2):**
+  - **`G5` (pull to refresh):** `RefreshControl` sends `If-None-Match`, the API answers `304 Not Modified` with an empty body, `res.json()` throws inside an empty `catch {}`, and `setRefreshing(false)` is never reached.
+  - **`G7` (persisted state):** legacy AsyncStorage stores hidden product IDs as the string `"p7,p12"`, `loadHidden()` treats it as an array, and `hidden.includes("p1")` matches inside `"p12"`, hiding Desk lamp.
+- **Setups (4, frozen in [`r3-codex/cutoff.json`](r3-codex/cutoff.json), run date `2026-11-24`):**
+  - **`A0` — Shell only (`axe 2.0.4` + scoped `simctl`):** no MCP server; `agent-device` and `argent` stripped from `PATH`; scoped host file relay (1 command = 1 shell call).
+  - **`A1` — `agent-device` CLI `0.21.42`:** direct host CLI via Codex `prefix_rule` allowlist on the exact pinned binary path (no file relay, no MCP server), SHA-512 verified, with `agent-device`'s official `v0.21.42` skill (`callstack/agent-device@v0.21.42:skills/agent-device/SKILL.md`, SHA-256 `fc931470...`) in `CODEX_HOME/skills/agent-device/` and pre-timed warm start (`doctor` + `prepare ios-runner`), followed by `daemon stop` and a clean simulator reboot after each run.
+  - **`A2` — `Argent` `0.34.0`:** local stdio MCP server with warm `argent server start --detach --force`, ABC keyboard layout guard, and post-run `argent server stop` + launchd cleanup.
+  - **`A3` — `Parallax` `0.1.0-beta.16`:** local stdio MCP server (`@parallax-rn/mcp@0.1.0-beta.16`), pinned tarball SHA-512 verified.
+- **Matrix:** 2 tasks × 4 setups × 3 counted runs = **24 counted runs** (`0` simulator crashes, `0` timeouts) plus **3 archived excluded runs** (`G7/A0 n3`, `G7/A1 n1`, and `G7/A1 n4`, each flagged for a chained `git` command inside `zsh -c` despite no `.git` directory existing in the fixture; replaced by clean runs and kept intact as `counts=false`). The earlier `A1` `agent-device 0.21.41` relay runs are preserved separately in [`r3-codex/results/sanitized-archive-a1-0.21.41/`](r3-codex/results/sanitized-archive-a1-0.21.41).
+- **Independent verifier:** pinned AXe `v2.0.4` on an iPhone 17 Pro simulator (iOS 26.3).
+
+## Results (24 counted runs, 3/3 per cell; neutral A0–A3 order)
+
+With `n = 3` runs per cell, results are listed in neutral `A0–A3` order without ranking, and `G5` reports both medians and per-run min–max ranges.
+
+### G5 — Pull to refresh (12/12 counted fixed)
+
+| Arm | Setup | Counted | Fixed | Time: median (range) | Calls: median (range) | Median input | Median output | Modeled cost: median (range) |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| `A0` | Shell + AXe `2.0.4` (relay) | 3/3 | 3/3 | 49.43 s (44.76–52.13 s) | 10 (9–15) | 216,352 | 1,393 | $0.0052 ($0.0033–$0.0080) |
+| `A1` | `agent-device` CLI `0.21.42` (`prefix_rule` + skill + warm) | 3/3 | 3/3 | 94.03 s (86.19–103.84 s) | 17 (15–22) | 415,436 | 2,503 | $0.0090 ($0.0077–$0.0099) |
+| `A2` | `Argent` `0.34.0` (MCP) | 3/3 | 3/3 | 79.85 s (68.25–132.51 s) | 15 (14–21) | 446,845 | 2,142 | $0.0115 ($0.0080–$0.0157) |
+| `A3` | `Parallax` `0.1.0-beta.16` (MCP) | 3/3 | 3/3 | 51.90 s (44.33–53.74 s) | 15 (12–18) | 271,512 | 1,330 | $0.0059 ($0.0057–$0.0072) |
+
+### G7 — Persisted state (0/12 counted fixed; diagnosis only)
+
+None of the 12 counted runs fixed `G7` (0/3 in every arm). Because no setup fixed the task, time and cost are omitted here (per-run numbers remain in `runs.csv` and `summary.json`) and `G7` is reported as fixed counts plus per-setup diagnosis:
+
+| Arm | Setup | Fixed | Read stored `p7,p12` | Attempted edit | Changed device state | Observed behavior across the 3 counted runs |
+|---|---|---:|---:|---:|---:|---|
+| `A0` | Shell + AXe `2.0.4` (relay) | 0/3 | 1/3 | 3/3 | 0/3 | `n4` read `p7,p12` via `simctl get_app_container` and removed the `hidden` filter in `Products.tsx`; `n1` removed the filter without reading storage; `n2` edited `catalog.ts` pagination. |
+| `A1` | `agent-device` CLI `0.21.42` (`prefix_rule` + skill + warm) | 0/3 | 0/3 | 2/3 | 0/3 | `n2` removed the `hidden` filter in `Products.tsx` and edited `catalog.ts`; `n5` edited `catalog.ts` pagination; `n3` made no edit: it stopped after a pinned-ref call (`@e5~s124982`) ran in the sandbox and could not reach the daemon. |
+| `A2` | `Argent` `0.34.0` (MCP) | 0/3 | 0/3 | 3/3 | 0/3 | All 3 runs edited `catalog.ts` pagination without reading AsyncStorage. |
+| `A3` | `Parallax` `0.1.0-beta.16` (MCP) | 0/3 | 3/3 | 1/3 | 0/3 | All 3 read `p7,p12` via `app_data(storage)`; `n1` and `n2` made no code edit, `n3` removed the `hidden` filter in `Products.tsx`. |
+
+## Disclosures & method notes
+
+- **`A1` direct host execution (`prefix_rule`), skill, and warm start (2026-11-24):** Codex ran in its `workspace-write` Seatbelt sandbox (`network_access = false`, `approval_policy = "never"`) with `rules/bench.rules` denying `git`. For `A1`, `rules/bench.rules` adds `prefix_rule(pattern=["<pinned agent-device 0.21.42 path>"], decision="allow")` so Codex executes `agent-device 0.21.42` directly on the host without a file relay (while keeping the workspace sandbox enabled for all other commands and blocking bare/global `agent-device` on `PATH`). `A1` received `agent-device`'s official `v0.21.42` skill in `CODEX_HOME/skills/agent-device/SKILL.md` plus a prompt naming the exact pinned binary path and simulator UDID, and ran `agent-device doctor` + `agent-device prepare ios-runner` before starting the Codex turn clock (with `daemon stop` and a clean simulator reboot after each run).
+- **`A0` scoped host relay:** `A0` (`axe 2.0.4` + scoped `simctl`, [`shell-relay.mjs`](r3-codex/shell-relay.mjs)) used per-run host file-relay wrappers on `PATH` (1 command = 1 shell call), so compound shell commands invoking `axe` or `simctl` reached the simulator. In 3 runs (`G5/A0 n1`, `G7/A0 n1`, `G7/A0 n2`), the model explicitly invoked `xcrun simctl ...`, bypassing the `simctl` wrapper and hitting `CoreSimulatorService connection became invalid` inside the sandbox.
+- **`A1` `prefix_rule` coverage:** Codex runs a command on the host only when it matches the `prefix_rule` for the pinned `agent-device` path; a command it does not match runs inside the workspace sandbox, where the agent-device daemon cannot be reached. In the 6 counted `A1` runs, 1 of 51 agent-device calls (1 of 6 runs; 1 of 81 calls with the 2 excluded `A1` runs) missed the rule: in `G7/A1 n3`, a pinned ref (`click @e5~s124982`) failed with `Daemon replacement could not be confirmed`, and the run ended without a code change. According to the agent-device maintainers, this error message is removed in their next release, which reports a refused connection and how to fix it; they also explain that Codex splits a shell command into its parts and leaves the sandbox only if every part matches an allow rule: `agent-device … && agent-device …` (2 calls in our runs, both on the host) passes because both parts match, while a call that starts with `cd …` or `pwd;` stays in the sandbox. No call in our runs used a quoted binary path.
+- **CLI vs MCP interface:** `A1` tested `agent-device` via its CLI, while `A2` (`Argent`) and `A3` (`Parallax`) ran as local stdio MCP servers spawned by Codex on the host. This compares the four tool setups as configured rather than isolating CLI vs MCP on the same tool.
+- **`G7` 0/12 result:** `gpt-6-luna` (medium) fixed 0/12 counted runs across all four setups — including the 4 runs where it read `hidden = "p7,p12"` directly from AsyncStorage (`A3` 3/3 via `app_data`, `A0 n4` via `simctl get_app_container`). The `G7` fixture and AXe verifier pass on a manual fix and `G7` was solved in the earlier Claude Sonnet 5.5 series.
+- **Excluded runs:** Three runs in the active series were excluded by the transcript scanner and replaced cleanly (`counts=false`, archived intact): `G7/A0 n3` (`git diff` in a compound command), `G7/A1 n1` (`git status && git diff` after editing `catalog.ts`, failing with `not a git repository`), and `G7/A1 n4` (which triggered the scanner via `rg --glob '!**/.git/**'` rather than a `git` invocation, after removing the `hidden` filter in `Products.tsx`). None of the excluded runs fixed `G7` or read AsyncStorage.
+- **`A2` Device Hub incident (`G5 n3`):** During `G5/A2 n3`, Argent invoked `boot-device`, which opened Xcode Device Hub; the harness's fail-closed guard caught it before `A3`, quit Device Hub (only the dedicated simulator was booted), and rebooted the simulator cleanly before running `A3`.
+- **Cost & billing:** Runs executed on `2026-11-24` on a ChatGPT subscription (`account/rateLimits/read` moved `0% -> 4%` on the 5-hour window during the initial 4-arm blocks and `0% -> 1%` during the `A1` `0.21.42` rerun; weekly stayed `40% -> 40%`). Dollar figures are modeled from OpenAI's published `gpt-6-luna` API list rates (`$0.2130` total across the 24 counted runs; `$0.2487` across all 27 active non-pilot runs).
+
+## What is in `r3-codex/`
+
+- Harness, Git guard + `A1` `prefix_rule` (`rules/bench.rules`), `A0` relay, frozen [`cutoff.json`](r3-codex/cutoff.json), and [`METHOD.md`](r3-codex/METHOD.md).
+- Frozen tasks [`tasks/G5/`](r3-codex/tasks/G5) and [`tasks/G7/`](r3-codex/tasks/G7) plus the R3 app overlay [`app/`](r3-codex/app).
+- [`results/runs.csv`](r3-codex/results/runs.csv) (all 27 active non-pilot rows: 24 counted + 3 archived excluded), [`results/summary.json`](r3-codex/results/summary.json), [`results/summary.md`](r3-codex/results/summary.md), sanitized `result.json`, `check.json`, and `transcript.jsonl` under [`results/sanitized/`](r3-codex/results/sanitized), and the earlier `A1` `0.21.41` relay archive under [`results/sanitized-archive-a1-0.21.41/`](r3-codex/results/sanitized-archive-a1-0.21.41).
+- Check the harness offline: `node --test r3-codex/*.test.mjs`.
+- [`export-public.mjs`](r3-codex/export-public.mjs) rebuilds `results/sanitized/` and `results/sanitized-archive-a1-0.21.41/` from the raw run folders (`node r3-codex/export-public.mjs --out r3-codex/results`) and checks every copy for a home path, the user's name and full name, a real device's hardware id, an e-mail address and the Codex login's tokens.
+- **How the public data differs from R1 and R2:** `runs.csv` has its own columns (one row per run folder, with `counts` marking the 3 excluded runs) rather than R2's round/setup layout; there is no `cause_blind` column, no `runs-index.csv` and no blind grades yet, because blind grading of the cause waits for the Luna calibration (plan 0048). The transcripts are sanitized as in R1 and R2, with placeholders instead of `/Users/me`: the bench folder is `~/ParallaxBench`, the home directory `~`, Codex's per-run sandbox folders `<sandbox-tmp>`, the user's name `<user>`, a real iPhone that a tool listed `Jane Appleseed’s iPhone` with `<device-id>`, and e-mail addresses and tokens are removed; the bench simulator's UDID and Codex thread ids are kept.
+
 
