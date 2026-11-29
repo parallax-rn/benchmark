@@ -304,6 +304,19 @@ input is real.
 
 # R3 Codex Luna follow-up
 
+> **Correction, 2026-11-29: the `A2` (Argent 0.34.0) results of this series were measured with a faulty setup and are superseded by [R3c](#r3c-codex-luna-rerun-2026-11-29).**
+>
+> While answering questions from the Argent maintainers we found two problems in our own harness. Both affect only the `A2` arm of the series run on 2026-11-24.
+>
+> 1. **The server was not warm for the agent.** We started Argent's tool-server before each run (`argent server start --detach --force`) and called it a warm server. Codex starts `argent mcp` with `HOME` set to the run's own `CODEX_HOME`, so Argent looked for a server there, did not find ours, and started its own cold server inside the agent's turn. The server we started was never used, and the servers Argent started for the agent outlived the runs.
+> 2. **Argent's gestures did not work.** The run's `HOME` had no simulator device set (`Library/Developer/CoreSimulator/Devices`), which Argent's simulator-server uses to find simulators. All 11 Argent gesture calls in the 6 counted `A2` runs failed with `Failed to initialize SimulatorControl`. The agent could still read the screen and edit code, so it fixed `G5` without touching the app, but it could not drive the app by touch. This is very likely also why it called `boot-device`, which opened Xcode Device Hub in `G5 n3`. This was a fault of our harness, not of Argent; round 1 had found and fixed the same device-set problem on 2026-11-11, and the fix was not carried into the Codex harness.
+>
+> **What this means.** The `A2` rows below (G5 3/3, 79.85 s, $0.0115; G7 0/3) measure Argent with a cold server and without working gestures. They are not a fair measurement of Argent and should not be used to compare it with the other setups. The `A0`, `A1` and `A3` rows stand: we checked their raw transcripts, they reach the simulator through the host relay, the `prefix_rule` host path and `simctl`/AXe rather than through `$HOME`, and none of their taps, swipes, screenshots or launches failed because of it (the sandbox `xcrun simctl` errors in some `A0` and `A1` runs are the separate effect described under *Disclosures & method notes*).
+>
+> **What we did.** We fixed the harness (the device set linked into every run's `HOME` for all arms, an Argent tool-server the agent really uses and checks that it did, stopping any server Argent starts by itself, closing Xcode Device Hub when a tool opens it) and reran the whole series on 2026-11-29 with Argent 0.35.0, plus 6 cold `A2` runs on 0.35.0: see [R3c](#r3c-codex-luna-rerun-2026-11-29). With the fix, every Argent gesture call in the counted R3c and R3c-cold runs worked (18 warm, 14 cold, none failed).
+>
+> The 2026-11-24 files in `r3-codex/` (`cutoff.json`, `result.json`, `pilot-runner.mjs`) are kept unchanged as the record of what ran; their "warm server" wording for `A2` is superseded by this note. We are sorry for the error, and thank the Argent maintainers for the questions that led us to it.
+
 A narrow cross-provider follow-up run on **2026-11-24** comparing the same four approaches as R1 on two tasks from the R3 gesture/state suite, using **Codex `0.171.0`** with **`gpt-6-luna` (medium reasoning)** on a ChatGPT subscription. This series is reported **separately** from the historical Claude Sonnet 5.5 R1/R2/R3 runs.
 
 ## Scope & setups
@@ -314,7 +327,7 @@ A narrow cross-provider follow-up run on **2026-11-24** comparing the same four 
 - **Setups (4, frozen in [`r3-codex/cutoff.json`](r3-codex/cutoff.json), run date `2026-11-24`):**
   - **`A0` — Shell only (`axe 2.0.4` + scoped `simctl`):** no MCP server; `agent-device` and `argent` stripped from `PATH`; scoped host file relay (1 command = 1 shell call).
   - **`A1` — `agent-device` CLI `0.21.42`:** direct host CLI via Codex `prefix_rule` allowlist on the exact pinned binary path (no file relay, no MCP server), SHA-512 verified, with `agent-device`'s official `v0.21.42` skill (`callstack/agent-device@v0.21.42:skills/agent-device/SKILL.md`, SHA-256 `fc931470...`) in `CODEX_HOME/skills/agent-device/` and pre-timed warm start (`doctor` + `prepare ios-runner`), followed by `daemon stop` and a clean simulator reboot after each run.
-  - **`A2` — `Argent` `0.34.0`:** local stdio MCP server with warm `argent server start --detach --force`, ABC keyboard layout guard, and post-run `argent server stop` + launchd cleanup.
+  - **`A2` — `Argent` `0.34.0`:** local stdio MCP server, ABC keyboard layout guard, and post-run `argent server stop` + launchd cleanup. The harness also ran `argent server start --detach --force` before each run, but the agent's Argent never used that server and its gestures failed: see the correction at the top of this section.
   - **`A3` — `Parallax` `0.1.0-beta.16`:** local stdio MCP server (`@parallax-rn/mcp@0.1.0-beta.16`), pinned tarball SHA-512 verified.
 - **Matrix:** 2 tasks × 4 setups × 3 counted runs = **24 counted runs** (`0` simulator crashes, `0` timeouts) plus **3 archived excluded runs** (`G7/A0 n3`, `G7/A1 n1`, and `G7/A1 n4`, each flagged for a chained `git` command inside `zsh -c` despite no `.git` directory existing in the fixture; replaced by clean runs and kept intact as `counts=false`). The earlier `A1` `agent-device 0.21.41` relay runs are preserved separately in [`r3-codex/results/sanitized-archive-a1-0.21.41/`](r3-codex/results/sanitized-archive-a1-0.21.41).
 - **Independent verifier:** pinned AXe `v2.0.4` on an iPhone 17 Pro simulator (iOS 26.3).
@@ -363,4 +376,70 @@ None of the 12 counted runs fixed `G7` (0/3 in every arm). Because no setup fixe
 - [`export-public.mjs`](r3-codex/export-public.mjs) rebuilds `results/sanitized/` and `results/sanitized-archive-a1-0.21.41/` from the raw run folders (`node r3-codex/export-public.mjs --out r3-codex/results`) and checks every copy for a home path, the user's name and full name, a real device's hardware id, an e-mail address and the Codex login's tokens.
 - **How the public data differs from R1 and R2:** `runs.csv` has its own columns (one row per run folder, with `counts` marking the 3 excluded runs) rather than R2's round/setup layout; there is no `cause_blind` column, no `runs-index.csv` and no blind grades yet, because blind grading of the cause waits for the Luna calibration (plan 0048). The transcripts are sanitized as in R1 and R2, with placeholders instead of `/Users/me`: the bench folder is `~/ParallaxBench`, the home directory `~`, Codex's per-run sandbox folders `<sandbox-tmp>`, the user's name `<user>`, a real iPhone that a tool listed `Jane Appleseed’s iPhone` with `<device-id>`, and e-mail addresses and tokens are removed; the bench simulator's UDID and Codex thread ids are kept.
 
+# R3c Codex Luna rerun (2026-11-29)
 
+The R3 Codex series run again on **2026-11-29** with the harness fixed (see the correction above), in one block on one day: the same four setups, the same tasks `G5` and `G7`, the same model (`gpt-6-luna`, medium, Codex `0.171.0`, the same binary hash), scorer, verifier and modeled prices. Only `A2` changes version, to **Argent `0.35.0`** (published 2026-11-25). A second, `A2`-only series of 6 runs (**R3c-cold**) runs Argent 0.35.0 cold, the way R3 did, but with the device set, so warm and cold can be compared at one version.
+
+## Setups and what changed from R3
+
+- **Frozen before the first run:** [`r3c-codex/cutoff-r3c.json`](r3c-codex/cutoff-r3c.json) (12:14:05Z) and [`r3c-codex/cutoff-r3c-cold.json`](r3c-codex/cutoff-r3c-cold.json) (13:19:35Z). `A0` AXe `2.0.4` relay, `A1` `agent-device` `0.21.42` (`prefix_rule` + skill + warm start), `A3` Parallax `0.1.0-beta.16` are set up exactly as in R3.
+- **Device set, every arm:** each run's `HOME` (`CODEX_HOME`) links `Library/Developer/CoreSimulator/Devices` to the user's own, as round 1 does.
+- **`A2` warm (R3c):** `argent server start --detach --force`, `argent server status` and one `argent run screenshot` run with `HOME` = the run's `CODEX_HOME`, before the clock, so the agent's `argent mcp` finds and reuses that server. Each run records `argent-warm-check.json`: one server state, ours, with the status pid, no server Argent started by itself, one live server; a run that fails it does not count (all 7 passed). The same 19 skills from one `argent init --yes --no-telemetry` at v0.35.0 are copied into `CODEX_HOME/skills`; init's own rules are not given, as in R3.
+- **`A2` cold (R3c-cold):** the R3 way (the agent's `argent mcp` starts its own server inside the turn), with the device set. The server Argent starts is recorded (pid, port, start time, its processes with their start times) and stopped after the run.
+- **Device Hub:** if a tool opens Xcode Device Hub during a run, the harness quits it, reboots the simulator and brings the app back to Home before the check, as round 1 does, and records it. It did not happen in R3c or R3c-cold.
+- **Harness:** [`r3c-codex/pilot-runner.mjs`](r3c-codex/pilot-runner.mjs) (`R3_ROUND=r3c` or `r3c-cold`), run through [`r3c-codex/pair-runner.mjs`](r3c-codex/pair-runner.mjs); the rest is `r3-codex/`'s.
+
+## Results
+
+**R3c: 24 counted runs** (3/3 per cell), 1 excluded: `G5/A2 n3` ran a `git` command and was replaced by `n4`. 0 timeouts, 0 simulator crashes, 0 Device Hub. **R3c-cold: 6/6 counted.** Wall time is the Codex turn; modeled cost is from the `gpt-6-luna` API list rates (R3c counted runs: $0.276 in all).
+
+### G5, pull to refresh (12/12 fixed)
+
+| Arm | Setup | Fixed | Median wall (s) | Median calls | Median input | Median output | Median cost |
+|---|---|---:|---:|---:|---:|---:|---:|
+| `A0` | Shell + AXe `2.0.4` (relay) | 3/3 | 49.22 | 11 | 236,691 | 1,585 | $0.0074 |
+| `A1` | `agent-device` CLI `0.21.42` | 3/3 | 109.80 | 22 | 374,766 | 2,827 | $0.0086 |
+| `A2` | Argent `0.35.0` (MCP, warm) | 3/3 | 81.13 | 18 | 1,630,021 | 2,603 | $0.0287 |
+| `A3` | Parallax `0.1.0-beta.16` (MCP) | 3/3 | 47.29 | 15 | 306,566 | 1,471 | $0.0065 |
+
+### G7, persisted state (0/12 fixed)
+
+| Arm | Setup | Fixed | Median wall (s) | Median calls | Median cost |
+|---|---|---:|---:|---:|---:|
+| `A0` | Shell + AXe `2.0.4` (relay) | 0/3 | 49.16 | 10 | $0.0066 |
+| `A1` | `agent-device` CLI `0.21.42` | 0/3 | 89.08 | 20 | $0.0093 |
+| `A2` | Argent `0.35.0` (MCP, warm) | 0/3 | 84.09 | 18 | $0.0182 |
+| `A3` | Parallax `0.1.0-beta.16` (MCP) | 0/3 | 47.94 | 18 | $0.0050 |
+
+### Argent: R3 (0.34.0) against R3c-cold and R3c (0.35.0)
+
+| Series | Task | Fixed | Median wall (s) | Median calls | Argent gesture calls | Of them failed | Median cost |
+|---|---|---:|---:|---:|---:|---:|---:|
+| R3, 0.34.0, cold, no device set | `G5` | 3/3 | 79.44 | 15 | 6 | 6 | $0.0115 |
+| R3c-cold, 0.35.0, cold, device set | `G5` | 3/3 | 69.96 | 15 | 9 | 0 | $0.0171 |
+| R3c, 0.35.0, warm, device set | `G5` | 3/3 | 81.13 | 18 | 12 | 0 | $0.0287 |
+| R3, 0.34.0, cold, no device set | `G7` | 0/3 | 84.04 | 21 | 5 | 5 | $0.0121 |
+| R3c-cold, 0.35.0, cold, device set | `G7` | 0/3 | 64.29 | 16 | 5 | 0 | $0.0160 |
+| R3c, 0.35.0, warm, device set | `G7` | 0/3 | 84.09 | 18 | 6 | 0 | $0.0182 |
+
+R3's walls are re-read here with R3c's measure (the Codex turn), so they differ slightly from the R3 tables above. In every R3c-cold run, Argent's simulator-server started 1 to 10 s after the agent's first tool call; in every R3c run it was up before the clock. With 3 runs per cell, the medians do not show that start as a cost: here the cold runs were not slower than the warm ones, and the warm runs made more calls and read more input. R3 against R3c-cold changes the version and the device set together, so that pair does not isolate the version.
+
+### The other setups, R3 against R3c
+
+Nothing changed for `A0`, `A1` and `A3` except the device-set link, so their spread shows run-to-run noise: the same fix counts (G5 3/3, G7 0/3 in both series), G5 median walls `A0` 48.6 → 49.2 s, `A1` 93.8 → 109.8 s, `A3` 51.4 → 47.3 s, G7 between 48 and 99 s in both. Per-cell numbers: [`r3c-codex/results/summary.md`](r3c-codex/results/summary.md).
+
+## Caveats
+
+- **`A2` cost rose 2 to 3 times** against R3: with working gestures, each Argent gesture answers with a screenshot and the element tree, and those go into the model's input (G5 median input 1.63 M tokens warm, 0.78 M cold).
+- **`G7` 0/12 is the model,** as in R3: no setup fixed it, including runs that read the stored `p7,p12`; the fixture and verifier pass on a manual fix.
+- **Setup difference from R3:** the device-set link is in every arm's `HOME`. `A0`, `A1` and `A3` did not depend on it in R3 (see the correction), but it is a difference.
+- **Wall measure:** R3c's wall is the Codex turn (`transcript.durationMs`); R3's public `runs.csv` used a slightly different measure. Compare series only through the re-read numbers above or `summary.md`.
+- **"Failed gestures" of `A0`, `A1`, `A3`** in `runs.csv` are the scorer's heuristic (a gesture after which nothing on screen changed), not errors. For Argent, the table above counts gesture calls that returned an error.
+- **Account capture not verified:** the block runner's ChatGPT allowance snapshot before and after each block could not run (its helper script was missing), so there are no allowance numbers for R3c; modeled dollar costs are unaffected.
+- **Small n:** 3 runs per cell (6 cold `A2` runs); medians, no ranking.
+
+## What is in `r3c-codex/`
+
+- [`pilot-runner.mjs`](r3c-codex/pilot-runner.mjs) and [`pair-runner.mjs`](r3c-codex/pair-runner.mjs) as they ran, with the frozen cutoffs; check offline with `node --test r3c-codex/*.test.mjs`.
+- [`results/`](r3c-codex/results) (R3c: `runs.csv` with all 25 run folders, `summary.md`, sanitized `result.json`, `check.json`, `transcript.jsonl` under `sanitized/`) and [`results-cold/`](r3c-codex/results-cold) (R3c-cold, 6 runs, same layout), sanitized by [`r3-codex/export-public.mjs`](r3-codex/export-public.mjs) with the same placeholders as R3. The `A2` run files that show the warm check and the servers (`argent-warm-check.json`, `argent-autospawn.json`, `argent-processes-*.json`) are summarized here rather than published.
+- [`summarize.mjs`](r3c-codex/summarize.mjs) builds `runs.csv` and `summary.md` from the raw run folders (not in this repository) and re-reads R3 the same way.
