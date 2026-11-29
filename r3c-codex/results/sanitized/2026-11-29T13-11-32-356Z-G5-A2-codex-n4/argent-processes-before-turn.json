@@ -1,0 +1,24 @@
+{
+  "at": "2026-11-29T13:12:06.172Z",
+  "toolServerPid": 65745,
+  "processes": [
+    {
+      "pid": 65745,
+      "ppid": 1,
+      "started": "Sun Nov 29 16:12:02 2026",
+      "command": "~/.nvm/versions/node/v22.18.0/bin/node ~/ParallaxBench/tools/argent-0.35.0/node_modules/@swmansion/argent/dist/tool-server.cjs start"
+    },
+    {
+      "pid": 66336,
+      "ppid": 65745,
+      "started": "Sun Nov 29 16:12:04 2026",
+      "command": "~/ParallaxBench/tools/argent-0.35.0/node_modules/@swmansion/argent/bin/darwin/simulator-server ios --id 1B517349-AB15-4B98-B0B9-7E328FB06475"
+    },
+    {
+      "pid": 66413,
+      "ppid": 65745,
+      "started": "Sun Nov 29 16:12:05 2026",
+      "command": "/Library/Developer/PrivateFrameworks/CoreSimulator.framework/Versions/A/Resources/bin/simctl spawn 1B517349-AB15-4B98-B0B9-7E328FB06475 ~/ParallaxBench/tools/argent-0.35.0/node_modules/@swmansion/argent/bin/darwin/ax-service --socket /tmp/ax-1B517349.sock --tim"
+    }
+  ]
+}

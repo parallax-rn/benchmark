@@ -1,0 +1,12 @@
+{
+  "at": "2026-11-29T13:23:33.444Z",
+  "toolServerPid": 76146,
+  "processes": [
+    {
+      "pid": 76146,
+      "ppid": 1,
+      "started": "Sun Nov 29 16:22:26 2026",
+      "command": "~/.nvm/versions/node/v22.18.0/bin/node ~/ParallaxBench/tools/argent-0.35.0/node_modules/@swmansion/argent/dist/tool-server.cjs start"
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "at": "2026-11-29T13:22:26.558Z",
+  "home": null,
+  "startStdout": "tool-server started: http://127.0.0.1:3001 (pid 76146)\n\n  Connect a client:\n      argent link argent://<token>@127.0.0.1:3001\n      (or: argent link --host 127.0.0.1 --port 3001 --token <token>)\n\n  logs:   ~/.argent/tool-server.log\n  status: argent server status\n  stop:   argent server stop\n",
+  "statusText": "tool-server:\n  url:        http://127.0.0.1:3001\n  pid:        76146\n  startedAt:  2026-11-29T13:22:26.464Z\n  process:    alive\n  health:     ok",
+  "warmShot": null
+}

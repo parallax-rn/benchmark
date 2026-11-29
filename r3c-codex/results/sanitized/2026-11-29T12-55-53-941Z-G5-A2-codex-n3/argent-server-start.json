@@ -1,0 +1,12 @@
+{
+  "at": "2026-11-29T12:56:28.012Z",
+  "home": "<tmp>/r3-codex-pilot-4954vl",
+  "startStdout": "tool-server started: http://127.0.0.1:3001 (pid 50391)\n\n  Connect a client:\n      argent link argent://<token>@127.0.0.1:3001\n      (or: argent link --host 127.0.0.1 --port 3001 --token <token>)\n\n  logs:   <tmp>/r3-codex-pilot-4954vl/.argent/tool-server.log\n  status: argent server status\n  stop:   argent server stop\n",
+  "statusText": "tool-server:\n  url:        http://127.0.0.1:3001\n  pid:        50391\n  startedAt:  2026-11-29T12:56:25.111Z\n  process:    alive\n  health:     ok",
+  "warmShot": {
+    "exit": 0,
+    "ms": 2802,
+    "stdout": "Saved screenshot: <tmp>/simserver-lk0Ywr/media/993971000-1795956988003.png\nWrote: ~/ParallaxBench/r3c-codex/results/2026-11-29T12-55-53-941Z-G5-A2-codex-n3/warm-screenshot.png\n",
+    "stderr": ""
+  }
+}

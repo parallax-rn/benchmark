@@ -1,0 +1,24 @@
+{
+  "at": "2026-11-29T13:22:28.255Z",
+  "toolServerPid": 76146,
+  "processes": [
+    {
+      "pid": 76146,
+      "ppid": 1,
+      "started": "Sun Nov 29 16:22:26 2026",
+      "command": "~/.nvm/versions/node/v22.18.0/bin/node ~/ParallaxBench/tools/argent-0.35.0/node_modules/@swmansion/argent/dist/tool-server.cjs start"
+    },
+    {
+      "pid": 76721,
+      "ppid": 76146,
+      "started": "Sun Nov 29 16:22:28 2026",
+      "command": "/Library/Developer/PrivateFrameworks/CoreSimulator.framework/Versions/A/Resources/bin/simctl spawn 1B517349-AB15-4B98-B0B9-7E328FB06475 defaults write com.apple.Accessibility AccessibilityEnabled -bool true"
+    },
+    {
+      "pid": 76739,
+      "ppid": 76146,
+      "started": "Sun Nov 29 16:22:28 2026",
+      "command": "/Library/Developer/PrivateFrameworks/CoreSimulator.framework/Versions/A/Resources/bin/simctl spawn 1B517349-AB15-4B98-B0B9-7E328FB06475 defaults write com.apple.Accessibility ApplicationAccessibilityEnabled -bool true"
+    }
+  ]
+}

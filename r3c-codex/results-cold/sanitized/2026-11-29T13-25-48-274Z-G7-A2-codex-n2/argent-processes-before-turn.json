@@ -1,0 +1,18 @@
+{
+  "at": "2026-11-29T13:26:19.527Z",
+  "toolServerPid": 82902,
+  "processes": [
+    {
+      "pid": 82902,
+      "ppid": 1,
+      "started": "Sun Nov 29 16:26:19 2026",
+      "command": "~/.nvm/versions/node/v22.18.0/bin/node ~/ParallaxBench/tools/argent-0.35.0/node_modules/@swmansion/argent/dist/tool-server.cjs start"
+    },
+    {
+      "pid": 82951,
+      "ppid": 82902,
+      "started": "Sun Nov 29 16:26:19 2026",
+      "command": "(simctl)"
+    }
+  ]
+}
