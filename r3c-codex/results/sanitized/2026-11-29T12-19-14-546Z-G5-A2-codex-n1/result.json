@@ -1,0 +1,234 @@
+{
+  "task": "G5",
+  "arm": "A2",
+  "armName": "Argent",
+  "agent": "codex",
+  "model": "gpt-6-luna",
+  "reasoningEffort": "medium",
+  "n": 1,
+  "cutoff": {
+    "round": "r3c-codex-counted",
+    "status": "COUNTED_READY",
+    "basedOn": "cutoff-r3b.json (Argent 0.35.0 in A2; R3 pins otherwise); R3b aborted 2026-11-29",
+    "frozenTasks": [
+      "G5",
+      "G7"
+    ],
+    "arms": {
+      "A0": "shell relay (pinned axe 2.0.4 + scoped simctl)",
+      "A1": "agent-device CLI 0.21.42 (direct host via Codex prefix_rule + official skill + warm start)",
+      "A2": "Argent 0.35.0 (local stdio MCP using a warm tool-server: argent server start with HOME = CODEX_HOME, status and one screenshot before the clock; 19 skills from init v0.35.0, init rules not given)",
+      "A3": "Parallax 0.1.0-beta.16 (local stdio MCP)"
+    },
+    "packages": {
+      "@openai/codex": {
+        "version": "0.171.0",
+        "published": "2026-11-20T00:51:29.762Z",
+        "bin": "~/ParallaxBench/tools/codex-0.171.0/node_modules/@openai/codex-darwin-arm64/vendor/aarch64-apple-darwin/bin/codex",
+        "sha256": "fc8d77cf7585aded2b9bc487dad29c4ee2f066123e4e76dd3b17653a8322ce42",
+        "integrity": "sha512-hIYTkRUpuYpkVfTq4cpby0PXqhAVcIgE7f6FoyY1lt2RyARj3GXS1Can/dIYUBItVhXzhb98HYHZNzCX74QRlQ==",
+        "note": "same binary as R3 (sha256 checked 2026-11-29); R3 path under /private/tmp was cleared"
+      },
+      "agent-device": {
+        "version": "0.21.42",
+        "published": "2026-11-23T13:47:08.932Z",
+        "bin": "~/ParallaxBench/tools/agent-device-0.21.42/node_modules/.bin/agent-device",
+        "integrity": "sha512-EtLi20fyQfk6xRxpxFBSFwhfiC5J9NQWendT+K6ocPndz+CEMUGqYez+Pa+mfMF77EPG3RQfPdSbTc8MJKKiJw==",
+        "skillSource": "callstack/agent-device@v0.21.42:skills/agent-device/SKILL.md",
+        "skillSha256": "fc931470f442b64774acb9937c6745cc7431b0dd600e9dad144550adb11540e5"
+      },
+      "@swmansion/argent": {
+        "version": "0.35.0",
+        "published": "2026-11-25T23:06:22.078Z",
+        "bin": "~/ParallaxBench/tools/argent-0.35.0/node_modules/.bin/argent",
+        "integrity": "sha512-ibRVGPpP0w8DeLMZCGFfwfOS0vSYC5eZudG/ve74ePc8+WKOTawE0CYW02W0UA3zq9QHaPuv9gGDoo3usehxsg==",
+        "installedWith": "npm install --ignore-scripts (as 0.34.0)",
+        "skillsLockRef": "v0.35.0",
+        "skills": "19 skills from one argent init --yes --no-telemetry (2026-11-29, pinned 0.35.0, in a copy of r1-base under a stub HOME) at arms/R3b-A2/project/.agents/skills, identical to the package bundle; copied into each run CODEX_HOME/skills. Init rules (.codex/config.toml developer_instructions) not given, as in R3.",
+        "skillsLockSha256": "21ed83dc211b13b3ba1cb138a3dbfbadcfede091a95d24714d09a2222e409ff8"
+      },
+      "@parallax-rn/mcp": {
+        "version": "0.1.0-beta.16",
+        "published": "2026-11-21T18:01:15.431Z",
+        "integrity": "sha512-1oJf2q2tnbWUY02GqjOXOQWvnpVSirFb/4/x/AT4ivq2t/qcl1A0qfpDf+6LUq8D8XxP1pRmeHaqnhugfVoVAQ==",
+        "archive": "~/ParallaxBench/tools/parallax-mcp-0.1.0-beta.16/parallax-rn-mcp-0.1.0-beta.16.tgz",
+        "archiveSha512": "d6825fdaadad9db594634d86aa33973905af9e95528ab15bff8ff1fc04f88afab6b7fa9c975034a9fa437fee8b52af03f17c4fd694667876aa9e1ba07d5a1501"
+      },
+      "axe": {
+        "version": "2.0.4",
+        "tag": "v2.0.4"
+      }
+    },
+    "model": {
+      "id": "gpt-6-luna",
+      "reasoningEffort": "medium",
+      "billingMode": "ChatGPT",
+      "apiCredentials": false,
+      "priceSource": "https://developers.openai.com/api/docs/models/gpt-6-luna",
+      "pricePerMillionUsd": {
+        "input": 0.1,
+        "cachedInput": 0.01,
+        "cacheWrite": 0.125,
+        "output": 0.5
+      }
+    },
+    "environment": {
+      "macOS": "27.0.1 (26A434)",
+      "xcode": "27.0 (27A266a)",
+      "node": "v22.18.0",
+      "simulator": {
+        "udid": "1B517349-AB15-4B98-B0B9-7E328FB06475",
+        "name": "iPhone 17 Pro",
+        "runtime": "iOS 26.3"
+      },
+      "recordedAt": "2026-11-29T12:14:05.429Z"
+    },
+    "note": "Draft. R3b reruns all 24 counted runs (A0-A3 x G5,G7 x n1-n3) in one block on one day; only A2 changes (Argent 0.34.0 -> 0.35.0). Prices are R3 list rates, frozen.",
+    "frozenAt": "2026-11-29T12:14:05.429Z",
+    "harness": {
+      "round": "R3_ROUND=r3c",
+      "a2Warm": "argent server start --detach --force, server status, argent run screenshot, all with HOME = the run CODEX_HOME before the turn clock; argent-warm-check.json per run (one cli state = status pid, no autospawn), a failed check does not count",
+      "simDeviceSet": "every arm: CODEX_HOME/Library/Developer/CoreSimulator/Devices links to the user device set (R1 fix); R3 and R3b lacked it and every Argent gesture failed",
+      "deviceHub": "a Device Hub opened during a run is quit (osascript), the simulator rebooted and the app brought to Home before the check (R1 run-cell); recorded as deviceHubOpened",
+      "accountCapture": "unverified: codex-preflight.py was under /private/tmp and is gone",
+      "guards": "layout ABC before each block and per A2 cell, one booted simulator, Device Hub, injected env, no live pinned Argent tool-server, git guard, transcript scanner"
+    }
+  },
+  "device": {
+    "name": "iPhone 17 Pro",
+    "state": "Booted",
+    "udid": "1B517349-AB15-4B98-B0B9-7E328FB06475"
+  },
+  "exitCode": 0,
+  "timedOut": false,
+  "completed": true,
+  "check": true,
+  "transcript": {
+    "threadId": "01a2273f-54af-7723-b17f-6f5505cdd1c2",
+    "finalText": "The refresh handler tried to parse a `304 Not Modified` response as JSON, which threw before it could clear `refreshing`. I handled `304` as an unchanged catalog and moved spinner cleanup into `finally`, so it also stops after other errors.\n\nI reloaded the app and checked Products on the iPhone 17 Pro simulator: the catalog remained visible and the refreshing indicator was gone.",
+    "subtype": "success",
+    "isError": false,
+    "turns": 1,
+    "durationMs": 65052,
+    "turnMs": [
+      65052
+    ],
+    "costUsd": 0.024476300000000003,
+    "warmupCostUsd": null,
+    "tokens": {
+      "input": 145365,
+      "output": 2126,
+      "cacheCreate": 0,
+      "cacheRead": 887680,
+      "reasoning": 486
+    },
+    "toolCalls": 13,
+    "byTool": {
+      "Bash": 4,
+      "Edit": 1,
+      "mcp__argent__list-devices": 1,
+      "mcp__argent__debugger-status": 1,
+      "mcp__argent__debugger-reload-metro": 1,
+      "mcp__argent__describe": 1,
+      "mcp__argent__gesture-tap": 1,
+      "mcp__argent__await-ui-element": 1,
+      "mcp__argent__gesture-swipe": 1,
+      "mcp__argent__debugger-component-tree": 1
+    },
+    "edits": [
+      {
+        "t": 1795954813379,
+        "tool": "Edit",
+        "file": "~/ParallaxBench/r3c-codex/results/2026-11-29T12-19-14-546Z-G5-A2-codex-n1/project/src/products/catalog.ts"
+      }
+    ],
+    "checkedAfterEdit": true,
+    "firstT": 1795954792831,
+    "costSource": "https://developers.openai.com/api/docs/models/gpt-6-luna"
+  },
+  "gestures": {
+    "gestureCalls": 1,
+    "byKind": {
+      "swipe": 1
+    },
+    "byTool": {
+      "argent": 1
+    },
+    "failedGestures": 0,
+    "repeatedGestures": 0,
+    "repeatsLanded": 0,
+    "taps": 1,
+    "wrongTarget": {
+      "right": 1,
+      "wrong": 0,
+      "unknown": 0
+    },
+    "touches": [
+      {
+        "tool": "argent",
+        "kind": "tap",
+        "target": {
+          "point": {
+            "x": 201,
+            "y": 159.942
+          }
+        },
+        "t": 1795954835647,
+        "tResult": 1795954836950,
+        "failed": false
+      },
+      {
+        "tool": "argent",
+        "kind": "swipe",
+        "target": {
+          "point": {
+            "x": 209.04000000000002,
+            "y": 192.28
+          }
+        },
+        "t": 1795954845149,
+        "tResult": 1795954847332,
+        "failed": false
+      }
+    ]
+  },
+  "flags": [],
+  "outcome": 3,
+  "causeAuto": true,
+  "fixed": true,
+  "checkedAfterEdit": true,
+  "confidentWrong": false,
+  "counts": true,
+  "solvedWithoutGesture": false,
+  "pilot": false,
+  "argentTransport": "pinned local stdio MCP server using a warm tool-server (started with HOME = CODEX_HOME, status + one screenshot before the clock)",
+  "a2Warm": {
+    "at": "2026-11-29T12:20:59.329Z",
+    "pass": true,
+    "statusPid": 3821,
+    "statePids": [
+      {
+        "pid": 3821,
+        "managed": "cli"
+      }
+    ],
+    "autospawn": [],
+    "livePids": [
+      3821
+    ]
+  },
+  "deviceHubOpened": false,
+  "inputFlagAfterRun": "com.apple.coredevice.dtuhidd.active 1",
+  "foreignBootedAfter": 0,
+  "versions": {
+    "agent-device": "0.21.42",
+    "@swmansion/argent": "0.35.0",
+    "@parallax-rn/mcp": "0.1.0-beta.16"
+  },
+  "codexVersion": "0.171.0",
+  "crashReports": {
+    "before": 0,
+    "after": 0
+  },
+  "outDir": "~/ParallaxBench/r3c-codex/results/2026-11-29T12-19-14-546Z-G5-A2-codex-n1"
+}

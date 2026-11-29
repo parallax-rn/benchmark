@@ -1,0 +1,88 @@
+{
+  "round": "r3c-cold-codex-counted",
+  "status": "COUNTED_READY",
+  "basedOn": "cutoff-r3c.json; A2 only, cold",
+  "frozenTasks": [
+    "G5",
+    "G7"
+  ],
+  "arms": {
+    "A2": "Argent 0.35.0 cold, the R3 way: argent server start with the real HOME (not seen by the agent), the agent argent mcp autospawns its own tool-server inside the turn; device-set link in CODEX_HOME as in R3c; same 19 skills, init rules not given"
+  },
+  "packages": {
+    "@openai/codex": {
+      "version": "0.171.0",
+      "published": "2026-11-20T00:51:29.762Z",
+      "bin": "~/ParallaxBench/tools/codex-0.171.0/node_modules/@openai/codex-darwin-arm64/vendor/aarch64-apple-darwin/bin/codex",
+      "sha256": "fc8d77cf7585aded2b9bc487dad29c4ee2f066123e4e76dd3b17653a8322ce42",
+      "integrity": "sha512-hIYTkRUpuYpkVfTq4cpby0PXqhAVcIgE7f6FoyY1lt2RyARj3GXS1Can/dIYUBItVhXzhb98HYHZNzCX74QRlQ==",
+      "note": "same binary as R3 (sha256 checked 2026-11-29); R3 path under /private/tmp was cleared"
+    },
+    "agent-device": {
+      "version": "0.21.42",
+      "published": "2026-11-23T13:47:08.932Z",
+      "bin": "~/ParallaxBench/tools/agent-device-0.21.42/node_modules/.bin/agent-device",
+      "integrity": "sha512-EtLi20fyQfk6xRxpxFBSFwhfiC5J9NQWendT+K6ocPndz+CEMUGqYez+Pa+mfMF77EPG3RQfPdSbTc8MJKKiJw==",
+      "skillSource": "callstack/agent-device@v0.21.42:skills/agent-device/SKILL.md",
+      "skillSha256": "fc931470f442b64774acb9937c6745cc7431b0dd600e9dad144550adb11540e5"
+    },
+    "@swmansion/argent": {
+      "version": "0.35.0",
+      "published": "2026-11-25T23:06:22.078Z",
+      "bin": "~/ParallaxBench/tools/argent-0.35.0/node_modules/.bin/argent",
+      "integrity": "sha512-ibRVGPpP0w8DeLMZCGFfwfOS0vSYC5eZudG/ve74ePc8+WKOTawE0CYW02W0UA3zq9QHaPuv9gGDoo3usehxsg==",
+      "installedWith": "npm install --ignore-scripts (as 0.34.0)",
+      "skillsLockRef": "v0.35.0",
+      "skills": "19 skills from one argent init --yes --no-telemetry (2026-11-29, pinned 0.35.0, in a copy of r1-base under a stub HOME) at arms/R3b-A2/project/.agents/skills, identical to the package bundle; copied into each run CODEX_HOME/skills. Init rules (.codex/config.toml developer_instructions) not given, as in R3.",
+      "skillsLockSha256": "21ed83dc211b13b3ba1cb138a3dbfbadcfede091a95d24714d09a2222e409ff8"
+    },
+    "@parallax-rn/mcp": {
+      "version": "0.1.0-beta.16",
+      "published": "2026-11-21T18:01:15.431Z",
+      "integrity": "sha512-1oJf2q2tnbWUY02GqjOXOQWvnpVSirFb/4/x/AT4ivq2t/qcl1A0qfpDf+6LUq8D8XxP1pRmeHaqnhugfVoVAQ==",
+      "archive": "~/ParallaxBench/tools/parallax-mcp-0.1.0-beta.16/parallax-rn-mcp-0.1.0-beta.16.tgz",
+      "archiveSha512": "d6825fdaadad9db594634d86aa33973905af9e95528ab15bff8ff1fc04f88afab6b7fa9c975034a9fa437fee8b52af03f17c4fd694667876aa9e1ba07d5a1501"
+    },
+    "axe": {
+      "version": "2.0.4",
+      "tag": "v2.0.4"
+    }
+  },
+  "model": {
+    "id": "gpt-6-luna",
+    "reasoningEffort": "medium",
+    "billingMode": "ChatGPT",
+    "apiCredentials": false,
+    "priceSource": "https://developers.openai.com/api/docs/models/gpt-6-luna",
+    "pricePerMillionUsd": {
+      "input": 0.1,
+      "cachedInput": 0.01,
+      "cacheWrite": 0.125,
+      "output": 0.5
+    }
+  },
+  "environment": {
+    "macOS": "27.0.1 (26A434)",
+    "xcode": "27.0 (27A266a)",
+    "node": "v22.18.0",
+    "simulator": {
+      "udid": "1B517349-AB15-4B98-B0B9-7E328FB06475",
+      "name": "iPhone 17 Pro",
+      "runtime": "iOS 26.3"
+    },
+    "recordedAt": "2026-11-29T13:19:35.374Z"
+  },
+  "note": "Draft. R3b reruns all 24 counted runs (A0-A3 x G5,G7 x n1-n3) in one block on one day; only A2 changes (Argent 0.34.0 -> 0.35.0). Prices are R3 list rates, frozen.",
+  "frozenAt": "2026-11-29T13:19:35.375Z",
+  "harness": {
+    "round": "R3_ROUND=r3c-cold",
+    "a2Warm": "no (cold): autospawn recorded in argent-autospawn.json with its processes and start times, then stopped by pid",
+    "simDeviceSet": "every arm: CODEX_HOME/Library/Developer/CoreSimulator/Devices links to the user device set (R1 fix); R3 and R3b lacked it and every Argent gesture failed",
+    "deviceHub": "a Device Hub opened during a run is quit (osascript), the simulator rebooted and the app brought to Home before the check (R1 run-cell); recorded as deviceHubOpened",
+    "accountCapture": "unverified: codex-preflight.py was under /private/tmp and is gone",
+    "guards": "layout ABC before each block and per A2 cell, one booted simulator, Device Hub, injected env, no live pinned Argent tool-server, git guard, transcript scanner"
+  },
+  "armsRun": [
+    "A2"
+  ]
+}
