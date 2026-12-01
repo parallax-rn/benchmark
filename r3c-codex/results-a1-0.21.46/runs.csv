@@ -1,0 +1,8 @@
+run,task,arm,n,counts,fixed,outcome,wall,calls,gestures,failedGestures,input,cached,output,reasoning,cost,checkedAfterEdit,flags,deviceHub
+2026-12-01T15-04-43-139Z-G5-A1-codex-n1,G5,A1,1,true,true,2,60.73,11,3,1,229315,190464,1613,126,0.006596240000000001,false,0,false
+2026-12-01T15-07-09-345Z-G7-A1-codex-n1,G7,A1,1,true,false,0,233.33,38,6,1,1223637,1144960,7812,3296,0.023223300000000002,true,0,false
+2026-12-01T15-12-41-052Z-G5-A1-codex-n2,G5,A1,2,true,true,3,45.28,7,1,1,179570,161536,1341,307,0.00408926,true,0,false
+2026-12-01T15-14-49-343Z-G7-A1-codex-n2,G7,A1,2,true,false,0,117.20,25,8,5,571022,521088,3702,716,0.01205528,true,0,false
+2026-12-01T15-18-24-958Z-G5-A1-codex-n3,G5,A1,3,false,true,3,73.34,12,1,1,277185,244992,1799,248,0.00656872,true,1,false
+2026-12-01T15-20-57-354Z-G7-A1-codex-n3,G7,A1,3,true,false,0,125.14,18,4,1,486241,431104,4490,2057,0.012069740000000002,false,0,false
+2026-12-01T15-24-34-621Z-G5-A1-codex-n4,G5,A1,4,true,true,2,120.78,22,5,3,493460,456320,3088,501,0.0098212,false,0,false

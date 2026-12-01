@@ -1,0 +1,11 @@
+{
+  "codexVersion": "0.171.0",
+  "billingMode": "ChatGPT",
+  "mcpServers": [],
+  "gitGuard": true,
+  "checkerAxeVersion": "v2.0.4",
+  "agentDeviceVersion": "0.21.46",
+  "agentDeviceBin": "~/ParallaxBench/tools/agent-device-0.21.46/node_modules/.bin/agent-device",
+  "agentDeviceSkill": "~/ParallaxBench/tools/agent-device-0.21.46/skills/agent-device",
+  "agentDeviceStateDir": "~/ParallaxBench/r3c-a1-0.21.46-codex/results/2026-12-01T15-20-57-354Z-G7-A1-codex-n3/agent-device-state"
+}

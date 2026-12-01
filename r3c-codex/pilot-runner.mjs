@@ -26,11 +26,9 @@ const execute = promisify(execFile);
 const codexPin = 'fc8d77cf7585aded2b9bc487dad29c4ee2f066123e4e76dd3b17653a8322ce42';
 const parallaxArchivePin = 'd6825fdaadad9db594634d86aa33973905af9e95528ab15bff8ff1fc04f88afab6b7fa9c975034a9fa437fee8b52af03f17c4fd694667876aa9e1ba07d5a1501';
 const PINNED_AXE_BIN = join(ROOT, 'tools', 'axe-2.0.4', 'bin', 'axe');
-const R3_A1_SKILL = join(ROOT, 'tools', 'agent-device-0.21.42', 'skills', 'agent-device');
-const R3_A1_SKILL_FALLBACK = join(ROOT, 'arms', 'R3-A1', 'project', '.agents', 'skills', 'agent-device');
 // R3_ROUND=r3b (2026-11-29): the R3 series rerun with only A2 on Argent 0.35.0, with its own cutoff, results and A2 skills; R3's files
 // are left as they are. Without it, everything is R3 as it ran on 2026-11-24.
-export const ROUND = process.env.R3_ROUND ?? 'r3c'; // this public copy: r3c or r3c-cold (R3 itself is ../r3-codex)
+export const ROUND = process.env.R3_ROUND ?? 'r3c'; // this public copy: r3c, r3c-cold or r3c-a1-0.21.46 (R3 itself is ../r3-codex)
 const ROUNDS = {
   r3: { cutoff: 'cutoff.json', results: join(ROOT, 'r3-codex', 'results'), a2Skills: join(ROOT, 'arms', 'R3-A2', 'project', '.agents', 'skills'), argent: '0.34.0' },
   r3b: { cutoff: 'cutoff-r3b.json', results: join(ROOT, 'r3b-codex', 'results'), a2Skills: join(ROOT, 'arms', 'R3b-A2', 'project', '.agents', 'skills'), argent: '0.35.0' },
@@ -38,10 +36,17 @@ const ROUNDS = {
   r3c: { cutoff: 'cutoff-r3c.json', results: join(ROOT, 'r3c-codex', 'results'), a2Skills: join(ROOT, 'arms', 'R3b-A2', 'project', '.agents', 'skills'), argent: '0.35.0', a2Warm: true, simDeviceSet: true },
   // R3c-cold: A2 only, Argent 0.35.0 the R3 way (the agent's argent mcp autospawns its own tool-server inside the turn) but with the
   // device-set link, so cold and warm compare at one version
+  // R3c-A1-0.21.46 (2026-12-01): A1 only, agent-device 0.21.46 and the official skill of tag v0.21.46; everything else as R3c
+  'r3c-a1-0.21.46': { cutoff: 'cutoff-r3c-a1-0.21.46.json', results: join(ROOT, 'r3c-a1-0.21.46-codex', 'results'), a2Skills: join(ROOT, 'arms', 'R3b-A2', 'project', '.agents', 'skills'), argent: '0.35.0', a2Warm: true, simDeviceSet: true, agentDevice: '0.21.46' },
   'r3c-cold': { cutoff: 'cutoff-r3c-cold.json', results: join(ROOT, 'r3c-cold-codex', 'results'), a2Skills: join(ROOT, 'arms', 'R3b-A2', 'project', '.agents', 'skills'), argent: '0.35.0', simDeviceSet: true },
 };
 if (!ROUNDS[ROUND]) throw new Error(`R3_ROUND must be one of ${Object.keys(ROUNDS).join(', ')}`);
 const R3_A2_SKILLS = ROUNDS[ROUND].a2Skills;
+// agent-device's pinned version for A1 (0.21.42 in every round before r3c-a1-0.21.46)
+export const AGENT_DEVICE_VERSION = ROUNDS[ROUND].agentDevice ?? '0.21.42';
+const R3_A1_SKILL = join(ROOT, 'tools', `agent-device-${AGENT_DEVICE_VERSION}`, 'skills', 'agent-device');
+// the fallback copy holds the v0.21.42 skill, so it only stands in for 0.21.42
+const R3_A1_SKILL_FALLBACK = AGENT_DEVICE_VERSION === '0.21.42' ? join(ROOT, 'arms', 'R3-A1', 'project', '.agents', 'skills', 'agent-device') : R3_A1_SKILL;
 export const ARGENT_VERSION = ROUNDS[ROUND].argent;
 export const A2_WARM = Boolean(ROUNDS[ROUND].a2Warm);
 // R1's fix (maintainer, 2026-11-11), the same for every arm: Argent's simulator-server finds simulators under
@@ -58,7 +63,7 @@ export const LIVE_EXECUTION_BLOCKERS = Object.freeze([
 const ARMS = ['A0', 'A1', 'A2', 'A3'];
 const ELIGIBLE_TASKS = ['G5', 'G7'];
 const EXPECTED_SERVER = { A0: [], A1: [], A2: ['argent'], A3: ['parallax'] };
-const TOOL_VERSIONS = { A0: 'axe-2.0.4', A1: 'agent-device-0.21.42', A2: `argent-${ARGENT_VERSION}`, A3: '@parallax-rn/mcp@0.1.0-beta.16' };
+const TOOL_VERSIONS = { A0: 'axe-2.0.4', A1: `agent-device-${AGENT_DEVICE_VERSION}`, A2: `argent-${ARGENT_VERSION}`, A3: '@parallax-rn/mcp@0.1.0-beta.16' };
 export const GIT_RULES = [
   'prefix_rule(pattern = [["git", "/usr/bin/git", "/opt/homebrew/bin/git", "/usr/local/bin/git"]], decision = "forbidden", justification = "This benchmark does not allow git.")',
   'prefix_rule(pattern = [["env", "/usr/bin/env"], ["git", "/usr/bin/git", "/opt/homebrew/bin/git", "/usr/local/bin/git"]], decision = "forbidden", justification = "This benchmark does not allow git.")',
@@ -121,7 +126,7 @@ export function validatePilotOptions(o) {
   if (o.udid !== APPROVED_UDID) problems.push(`UDID must equal the dedicated simulator ${APPROVED_UDID}`);
   if (!Number.isSafeInteger(o.n) || o.n < 1) problems.push('n must be a positive integer');
   if (!o.codexBin || !o.codexHome) problems.push('pilot run requires explicit --codex-bin and isolated --codex-home paths');
-  if (o.arm === 'A1' && !o.agentDeviceBin) problems.push('A1 requires --agent-device-bin for the pinned agent-device 0.21.42 prefix_rule route');
+  if (o.arm === 'A1' && !o.agentDeviceBin) problems.push(`A1 requires --agent-device-bin for the pinned agent-device ${AGENT_DEVICE_VERSION} prefix_rule route`);
   if (o.arm === 'A2' && !o.argentBin) problems.push(`A2 requires --argent-bin for the pinned Argent ${ARGENT_VERSION} MCP route`);
   if (o.arm === 'A3' && !o.parallaxArchive) problems.push('A3 requires --parallax-archive for the pinned Parallax MCP route');
   return problems;
@@ -145,7 +150,7 @@ export function plan(o) {
     configToml: 'generated in a fresh isolated home with rules/bench.rules',
     shellTransport: o.arm === 'A0' ? 'per-run filesystem relay (axe 2.0.4 + scoped simctl)' : null,
     agentDeviceBin: o.arm === 'A1' && o.agentDeviceBin ? resolve(o.agentDeviceBin) : null,
-    agentDeviceTransport: o.arm === 'A1' ? 'direct host CLI via Codex prefix_rule (agent-device 0.21.42 + official skill + warm start)' : null,
+    agentDeviceTransport: o.arm === 'A1' ? `direct host CLI via Codex prefix_rule (agent-device ${AGENT_DEVICE_VERSION} + official skill + warm start)` : null,
     argentBin: o.arm === 'A2' && o.argentBin ? resolve(o.argentBin) : null,
     argentTransport: o.arm === 'A2' ? (A2_WARM ? 'pinned local stdio MCP server using a warm tool-server (HOME = CODEX_HOME)' : 'pinned local stdio MCP server (its own tool-server, autospawned)') : null,
     parallaxArchive: o.arm === 'A3' && o.parallaxArchive ? resolve(o.parallaxArchive) : null,
@@ -239,7 +244,7 @@ function stageParallaxPackage({ archive, outDir }) {
 export function benchRulesFor({ agentDeviceBin = null } = {}) {
   const lines = [GIT_RULES.trimEnd()];
   if (agentDeviceBin) {
-    lines.push(`prefix_rule(pattern = [${JSON.stringify(resolve(agentDeviceBin))}], decision = "allow", justification = "Allow pinned agent-device 0.21.42 CLI on host.")`);
+    lines.push(`prefix_rule(pattern = [${JSON.stringify(resolve(agentDeviceBin))}], decision = "allow", justification = "Allow pinned agent-device ${AGENT_DEVICE_VERSION} CLI on host.")`);
   }
   return `${lines.join('\n')}\n`;
 }
@@ -367,8 +372,8 @@ function assertBrokenFixtureCheck(task, check) {
 
 function verifyPinnedAgentDevice(bin) {
   const r = spawnSync(bin, ['--version'], { encoding: 'utf8', timeout: 10_000 });
-  if (r.status !== 0 || r.stdout.trim() !== '0.21.42') {
-    throw new Error(`agent-device must report pinned version 0.21.42 (got: ${r.stdout?.trim() || r.stderr?.trim()})`);
+  if (r.status !== 0 || r.stdout.trim() !== AGENT_DEVICE_VERSION) {
+    throw new Error(`agent-device must report pinned version ${AGENT_DEVICE_VERSION} (got: ${r.stdout?.trim() || r.stderr?.trim()})`);
   }
   return r.stdout.trim();
 }
@@ -1025,6 +1030,7 @@ export async function runCell(o, { counted = false } = {}) {
   const requiredStatuses = counted ? ['COUNTED_READY'] : ['PILOT_READY', 'COUNTED_READY'];
   if (!requiredStatuses.includes(cutoff.status)) throw new Error(`cutoff.json status is ${cutoff.status}; expected ${requiredStatuses.join(' or ')}`);
   if (cutoff.packages?.['@swmansion/argent']?.version !== ARGENT_VERSION) throw new Error(`${CUTOFF_FILE} does not pin Argent ${ARGENT_VERSION}`);
+  if (cutoff.packages?.['agent-device']?.version !== AGENT_DEVICE_VERSION) throw new Error(`${CUTOFF_FILE} does not pin agent-device ${AGENT_DEVICE_VERSION}`);
   if (!existsSync(o.codexBin)) throw new Error('pinned Codex executable is missing');
   verifyPinnedCodex(resolve(o.codexBin));
   if (o.arm === 'A1') {
@@ -1068,7 +1074,7 @@ export async function runCell(o, { counted = false } = {}) {
       ...route,
       gitGuard: gitGuard.passed,
       checkerAxeVersion: axeVersion,
-      ...(agentDeviceBin ? { agentDeviceVersion: '0.21.42', agentDeviceBin, agentDeviceSkill: resolveA1SkillDir(), agentDeviceStateDir } : {}),
+      ...(agentDeviceBin ? { agentDeviceVersion: AGENT_DEVICE_VERSION, agentDeviceBin, agentDeviceSkill: resolveA1SkillDir(), agentDeviceStateDir } : {}),
       ...(parallax ? { parallaxVersion: parallax.version, parallaxArchiveSha512: parallax.sha512 } : {}),
       ...(argentBin ? { argentVersion: ARGENT_VERSION, argentBin } : {}),
     }, null, 2));
@@ -1129,7 +1135,7 @@ export async function runCell(o, { counted = false } = {}) {
       completed: exit?.type === 'turn.completed', check: check.pass, ...scored,
       ...runFlags,
       ...(o.arm === 'A0' ? { shellTransport: 'per-run filesystem relay (axe 2.0.4 + scoped simctl)' } : {}),
-      ...(o.arm === 'A1' ? { agentDeviceTransport: 'direct host CLI via Codex prefix_rule (agent-device 0.21.42 + official skill + warm start)', agentDeviceBin } : {}),
+      ...(o.arm === 'A1' ? { agentDeviceTransport: `direct host CLI via Codex prefix_rule (agent-device ${AGENT_DEVICE_VERSION} + official skill + warm start)`, agentDeviceBin } : {}),
       ...(o.arm === 'A2' ? { argentTransport: A2_WARM ? 'pinned local stdio MCP server using a warm tool-server (started with HOME = CODEX_HOME, status + one screenshot before the clock)' : 'pinned local stdio MCP server; its own tool-server autospawned inside the turn (argent server start ran with another HOME)', a2Warm: warm } : {}),
       deviceHubOpened, inputFlagAfterRun: inputFlag,
       ...(o.arm === 'A3' ? { parallaxTransport: 'pinned local stdio MCP server', parallaxArchiveSha512: parallax.sha512 } : {}),

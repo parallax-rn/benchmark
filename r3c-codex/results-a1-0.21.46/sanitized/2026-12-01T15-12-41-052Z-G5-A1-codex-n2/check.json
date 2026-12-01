@@ -1,0 +1,48 @@
+{
+  "pass": true,
+  "log": [
+    {
+      "step": {
+        "open": "Products"
+      },
+      "ok": true
+    },
+    {
+      "step": {
+        "wait": 1500
+      },
+      "ok": true
+    },
+    {
+      "step": {
+        "swipe": {
+          "on": "products/list",
+          "at": "top",
+          "dy": 350,
+          "durationMs": 700
+        }
+      },
+      "ok": true
+    },
+    {
+      "step": {
+        "wait": 3000
+      },
+      "ok": true
+    },
+    {
+      "step": {
+        "expectMissing": "products/refreshing"
+      },
+      "ok": true,
+      "got": "missing"
+    },
+    {
+      "step": {
+        "expectVisible": "row/p1"
+      },
+      "ok": true,
+      "got": "visible"
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+run,task,n,counts,adVersionRan,adCalls,adFailed,prefixMisses,wrongPath,refreshCalls,refreshVerbs,refreshMs,refreshSettledMs,refreshUnchanged
+2026-12-01T15-04-43-139Z-G5-A1-codex-n1,G5,1,true,0.21.46,7,0,0,0,3,scroll refresh / scroll refresh / scroll refresh,2034 / 3659 / 5967,- / 1871 / 3965,1
+2026-12-01T15-07-09-345Z-G7-A1-codex-n1,G7,1,true,0.21.46,26,8,0,3,0,,,,0
+2026-12-01T15-12-41-052Z-G5-A1-codex-n2,G5,2,true,0.21.46,3,0,0,0,1,scroll refresh,6102,4072,1
+2026-12-01T15-14-49-343Z-G7-A1-codex-n2,G7,2,true,0.21.46,16,4,0,1,0,,,,0
+2026-12-01T15-18-24-958Z-G5-A1-codex-n3,G5,3,false,0.21.46,6,1,0,0,1,scroll refresh,6053,4012,1
+2026-12-01T15-20-57-354Z-G7-A1-codex-n3,G7,3,true,0.21.46,9,1,0,0,0,,,,0
+2026-12-01T15-24-34-621Z-G5-A1-codex-n4,G5,4,true,0.21.46,13,2,0,0,5,scroll refresh / scroll refresh / scroll refresh / scroll refresh / scroll refresh,6251 / 5670 / 4863 / 2444 / 6040,3933 / 3891 / 2836 / 640 / 4013,3
