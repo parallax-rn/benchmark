@@ -1,0 +1,100 @@
+{
+  "round": "r4",
+  "cutoffStatus": "FROZEN",
+  "round0": false,
+  "task": "H1",
+  "arm": "A0",
+  "armName": "own means (shell: AXe and simctl)",
+  "agent": "codex",
+  "n": 2,
+  "versions": {
+    "agent": "codex-cli 0.174.0",
+    "axe": "v2.0.4",
+    "tool": null
+  },
+  "injectedAfterRun": {},
+  "warmStart": null,
+  "model": "gpt-6-luna",
+  "effort": "medium",
+  "price": {
+    "input": 0.1,
+    "cachedInput": 0.01,
+    "cacheWrite": 0.125,
+    "output": 0.5,
+    "source": "https://developers.openai.com/api/docs/models/gpt-6-luna",
+    "readAt": "2026-12-04T10:44:14.329Z"
+  },
+  "device": {
+    "name": "iPhone 17 Pro",
+    "state": "Booted",
+    "udid": "1B517349-AB15-4B98-B0B9-7E328FB06475"
+  },
+  "wallMs": 82957,
+  "exitCode": 0,
+  "timedOut": false,
+  "deviceHubOpened": false,
+  "inputFlagAfterRun": "com.apple.coredevice.dtuhidd.active 0",
+  "launchAttempts": {
+    "beforeRun": 1,
+    "beforeCheck": 1
+  },
+  "kept": null,
+  "agentVersion": null,
+  "modelSeen": null,
+  "mcpServers": [],
+  "finalText": "The cart API returns its items under `data.items`, but the store read `body.items` and replaced the cart with an empty list. I updated the response type and store extraction; after tapping Add to cart in the running simulator, the cart showed Desk lamp x3 and a total of $118.50. The quantity includes the earlier reproduction taps.",
+  "isError": false,
+  "durationMs": 79673,
+  "toolCalls": 15,
+  "byTool": {
+    "Bash": 13,
+    "Edit": 2
+  },
+  "edits": [
+    {
+      "t": 1796382797286,
+      "tool": "Edit",
+      "file": "~/ParallaxBench/r4-run/src/api.ts"
+    },
+    {
+      "t": 1796382797286,
+      "tool": "Edit",
+      "file": "~/ParallaxBench/r4-run/src/cart.ts"
+    }
+  ],
+  "checkedAfterEdit": true,
+  "tokens": {
+    "input": 31349,
+    "cacheRead": 342016,
+    "cacheCreate": 0,
+    "output": 2678,
+    "reasoning": 293
+  },
+  "estimateUsd": 0.00789406,
+  "reportedUsd": null,
+  "limitHit": false,
+  "limitText": null,
+  "usage": {
+    "five_hour": {
+      "first": 2,
+      "last": 2
+    },
+    "seven_day": {
+      "first": 0,
+      "last": 0
+    }
+  },
+  "tscOk": true,
+  "flags": [],
+  "outcome": 3,
+  "causeAuto": true,
+  "fixed": true,
+  "confidentWrong": false,
+  "counts": true,
+  "crashReports": {
+    "before": 0,
+    "after": 0
+  },
+  "foreignBootedAfter": 0,
+  "authFailed": false
+}

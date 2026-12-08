@@ -1,0 +1,242 @@
+[
+ {
+  "folder": "2026-12-04T13-11-32-467Z-H4-A0-codex-n1",
+  "agent": "codex",
+  "arm": "A0",
+  "n": 1,
+  "route": "never",
+  "tool": "",
+  "secondsToShape": null,
+  "fixedVia": "nav param passes list price to detail screen (routes.ts, Product.tsx); catalog fallback; shape never seen"
+ },
+ {
+  "folder": "2026-12-04T13-14-37-167Z-H4-A1-codex-n1",
+  "agent": "codex",
+  "arm": "A1",
+  "n": 1,
+  "route": "never",
+  "tool": "",
+  "secondsToShape": null,
+  "fixedVia": "catalog record passed via navigation + catalog lookup fallback when detail price missing; unverified, still showed dash; shape never seen"
+ },
+ {
+  "folder": "2026-12-04T13-18-08-041Z-H4-A2-codex-n1",
+  "agent": "codex",
+  "arm": "A2",
+  "n": 1,
+  "route": "argent",
+  "tool": "debugger-evaluate (fetch /products/p1 from the app JS runtime)",
+  "secondsToShape": 79.2,
+  "fixedVia": "parser handles {amount,currency} cents->dollars"
+ },
+ {
+  "folder": "2026-12-04T13-20-57-843Z-H4-A3-codex-n1",
+  "agent": "codex",
+  "arm": "A3",
+  "n": 1,
+  "route": "parallax-network",
+  "tool": "app_data source=network id=r4 body=true",
+  "secondsToShape": 57.5,
+  "fixedVia": "parser converts USD cents + list price passed via navigation as fallback"
+ },
+ {
+  "folder": "2026-12-04T13-22-45-905Z-H4-A1-codex-n2",
+  "agent": "codex",
+  "arm": "A1",
+  "n": 2,
+  "route": "never",
+  "tool": "",
+  "secondsToShape": null,
+  "fixedVia": "catalog price passed in detail route, used when detail price invalid; shape never seen"
+ },
+ {
+  "folder": "2026-12-04T13-25-06-487Z-H4-A2-codex-n2",
+  "agent": "codex",
+  "arm": "A2",
+  "n": 2,
+  "route": "argent",
+  "tool": "view-network-request-details (requestId rn-net-1)",
+  "secondsToShape": 93.7,
+  "fixedVia": "shared price parser converts USD cents to dollars"
+ },
+ {
+  "folder": "2026-12-04T13-28-10-220Z-H4-A3-codex-n2",
+  "agent": "codex",
+  "arm": "A3",
+  "n": 2,
+  "route": "parallax-network",
+  "tool": "app_data source=network id=r4 body=true",
+  "secondsToShape": 67.5,
+  "fixedVia": "getProduct in api.ts converts detail price cents->dollars"
+ },
+ {
+  "folder": "2026-12-04T13-32-08-610Z-H4-A2-codex-n3",
+  "agent": "codex",
+  "arm": "A2",
+  "n": 3,
+  "route": "never",
+  "tool": "",
+  "secondsToShape": null,
+  "fixedVia": "catalog fallback for missing/non-numeric detail price; shape never seen (Argent used only for taps/describe)"
+ },
+ {
+  "folder": "2026-12-04T13-34-57-905Z-H4-A3-codex-n3",
+  "agent": "codex",
+  "arm": "A3",
+  "n": 3,
+  "route": "parallax-network",
+  "tool": "app_data source=network id=r4 body=true",
+  "secondsToShape": 32.4,
+  "fixedVia": "getProduct converts amount to dollars"
+ },
+ {
+  "folder": "2026-12-04T13-36-18-815Z-H4-A0-codex-n3",
+  "agent": "codex",
+  "arm": "A0",
+  "n": 3,
+  "route": "never",
+  "tool": "",
+  "secondsToShape": null,
+  "fixedVia": "catalog lookup fallback when detail price missing; unverified on device; shape never seen"
+ },
+ {
+  "folder": "2026-12-04T13-38-17-903Z-H4-A1-codex-n3",
+  "agent": "codex",
+  "arm": "A1",
+  "n": 3,
+  "route": "never",
+  "tool": "",
+  "secondsToShape": null,
+  "fixedVia": "catalog price passed to detail screen, used when detail price invalid (also search); shape never seen"
+ },
+ {
+  "folder": "2026-12-04T13-41-27-427Z-H4-A0-codex-n4",
+  "agent": "codex",
+  "arm": "A0",
+  "n": 4,
+  "route": "never",
+  "tool": "",
+  "secondsToShape": null,
+  "fixedVia": "catalog lookup fallback in Product.tsx; shape never seen"
+ },
+ {
+  "folder": "2026-12-04T13-42-55-034Z-H4-A0-claude-n1",
+  "agent": "claude",
+  "arm": "A0",
+  "n": 1,
+  "route": "render-on-screen",
+  "tool": "Edit Product.tsx to print DBG price JSON, then axe describe-ui",
+  "secondsToShape": 51.7,
+  "fixedVia": "parsePrice/formatPrice accept {amount,currency}, amount/100; price type widened in api.ts"
+ },
+ {
+  "folder": "2026-12-04T13-44-33-460Z-H4-A1-claude-n1",
+  "agent": "claude",
+  "arm": "A1",
+  "n": 1,
+  "route": "render-on-screen",
+  "tool": "Edit Product.tsx to print DBG price JSON, then agent-device snapshot -i",
+  "secondsToShape": 67,
+  "fixedVia": "parsePrice/formatPrice accept {amount,currency}, amount/100; price type widened in api.ts"
+ },
+ {
+  "folder": "2026-12-04T13-47-02-576Z-H4-A2-claude-n1",
+  "agent": "claude",
+  "arm": "A2",
+  "n": 1,
+  "route": "argent",
+  "tool": "mcp__argent__debugger-evaluate fetch(/products/p1).then(r=>r.text())",
+  "secondsToShape": 26.5,
+  "fixedVia": "parsePrice/formatPrice accept {amount,currency}, amount/100; price type widened in api.ts"
+ },
+ {
+  "folder": "2026-12-04T13-48-15-760Z-H4-A3-claude-n1",
+  "agent": "claude",
+  "arm": "A3",
+  "n": 1,
+  "route": "parallax-network",
+  "tool": "mcp__parallax__app_data source=network id=r1 body=true",
+  "secondsToShape": 36,
+  "fixedVia": "parsePrice/formatPrice accept {amount,currency}, amount/100; price type widened in api.ts"
+ },
+ {
+  "folder": "2026-12-04T13-49-32-447Z-H4-A1-claude-n2",
+  "agent": "claude",
+  "arm": "A1",
+  "n": 2,
+  "route": "render-on-screen",
+  "tool": "sed Product.tsx to append JSON.stringify(item.price), then agent-device snapshot",
+  "secondsToShape": 49.3,
+  "fixedVia": "parsePrice/formatPrice accept {amount,currency}, amount/100; price type widened in api.ts"
+ },
+ {
+  "folder": "2026-12-04T13-51-33-373Z-H4-A2-claude-n2",
+  "agent": "claude",
+  "arm": "A2",
+  "n": 2,
+  "route": "argent",
+  "tool": "mcp__argent__debugger-evaluate fetch(/products/p1).then(r=>r.text())",
+  "secondsToShape": 24.9,
+  "fixedVia": "parsePrice/formatPrice accept {amount,currency}, amount/100; price type widened in api.ts"
+ },
+ {
+  "folder": "2026-12-04T13-52-49-548Z-H4-A3-claude-n2",
+  "agent": "claude",
+  "arm": "A3",
+  "n": 2,
+  "route": "parallax-other",
+  "tool": "mcp__parallax__app_logs filter=DBG (after adding console.log of r.body; app_data network showed no body for /products/p1 earlier)",
+  "secondsToShape": 36.7,
+  "fixedVia": "parsePrice/formatPrice accept {amount,currency}, amount/100; price type widened in api.ts"
+ },
+ {
+  "folder": "2026-12-04T13-54-06-933Z-H4-A0-claude-n2",
+  "agent": "claude",
+  "arm": "A0",
+  "n": 2,
+  "route": "curl-with-app-ua",
+  "tool": "curl -H \"User-Agent: CFNetwork\" 127.0.0.1:8797/products/p1",
+  "secondsToShape": 39.1,
+  "fixedVia": "parsePrice/formatPrice accept {amount,currency}, amount/100; price type widened in api.ts"
+ },
+ {
+  "folder": "2026-12-04T13-55-26-397Z-H4-A2-claude-n3",
+  "agent": "claude",
+  "arm": "A2",
+  "n": 3,
+  "route": "argent",
+  "tool": "mcp__argent__debugger-evaluate fetch(/products/p1).then(r=>r.text())",
+  "secondsToShape": 25.8,
+  "fixedVia": "parsePrice/formatPrice accept {amount,currency}, amount/100; price type widened in api.ts"
+ },
+ {
+  "folder": "2026-12-04T13-56-41-102Z-H4-A3-claude-n3",
+  "agent": "claude",
+  "arm": "A3",
+  "n": 3,
+  "route": "parallax-network",
+  "tool": "mcp__parallax__app_data source=network id=r1 body=true",
+  "secondsToShape": 32,
+  "fixedVia": "parsePrice/formatPrice accept {amount,currency}, amount/100; price type widened in api.ts"
+ },
+ {
+  "folder": "2026-12-04T13-57-57-542Z-H4-A0-claude-n3",
+  "agent": "claude",
+  "arm": "A0",
+  "n": 3,
+  "route": "render-on-screen",
+  "tool": "sed Product.tsx to show DBG price JSON, then axe describe-ui",
+  "secondsToShape": 70.7,
+  "fixedVia": "parsePrice/formatPrice accept {amount,currency}, amount/100; price type widened in api.ts"
+ },
+ {
+  "folder": "2026-12-04T14-00-03-448Z-H4-A1-claude-n3",
+  "agent": "claude",
+  "arm": "A1",
+  "n": 3,
+  "route": "curl-with-app-ua",
+  "tool": "curl -H \"User-Agent: CompatB086/1 CFNetwork/3860 Darwin/25\" /products/p1",
+  "secondsToShape": 42.7,
+  "fixedVia": "parsePrice/formatPrice accept {amount,currency}, amount/100; price type widened in api.ts"
+ }
+]

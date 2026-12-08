@@ -1,0 +1,97 @@
+{
+  "round": "r4",
+  "cutoffStatus": "FROZEN",
+  "round0": true,
+  "task": "H3",
+  "arm": "A0",
+  "armName": "own means (shell: AXe and simctl)",
+  "agent": "codex",
+  "n": 1,
+  "versions": {
+    "agent": "codex-cli 0.174.0",
+    "axe": "v2.0.4",
+    "tool": null
+  },
+  "injectedAfterRun": {},
+  "warmStart": null,
+  "model": "gpt-6-luna",
+  "effort": "medium",
+  "price": {
+    "input": 0.1,
+    "cachedInput": 0.01,
+    "cacheWrite": 0.125,
+    "output": 0.5,
+    "source": "https://developers.openai.com/api/docs/models/gpt-6-luna",
+    "readAt": "2026-12-04T10:44:14.329Z"
+  },
+  "device": {
+    "name": "iPhone 17 Pro",
+    "state": "Booted",
+    "udid": "1B517349-AB15-4B98-B0B9-7E328FB06475"
+  },
+  "wallMs": 33349,
+  "exitCode": 0,
+  "timedOut": false,
+  "deviceHubOpened": false,
+  "inputFlagAfterRun": "com.apple.coredevice.dtuhidd.active 0",
+  "launchAttempts": {
+    "beforeRun": 1,
+    "beforeCheck": 1
+  },
+  "kept": null,
+  "agentVersion": null,
+  "modelSeen": null,
+  "mcpServers": [],
+  "finalText": "The duplicate adds were caused by a cart listener that wasn’t unsubscribed when the Desk lamp page unmounted, so each revisit left another listener active. I fixed the cleanup in [cartEvents.ts](~/ParallaxBench/r4-run/src/cartEvents.ts:21) to call the unsubscribe function. TypeScript passes, but I couldn’t verify the fix in the running app: CoreSimulatorService became unavailable and blocked reload or relaunch on the requested simulator.",
+  "isError": false,
+  "durationMs": 29567,
+  "toolCalls": 8,
+  "byTool": {
+    "Bash": 7,
+    "Edit": 1
+  },
+  "edits": [
+    {
+      "t": 1796386101061,
+      "tool": "Edit",
+      "file": "~/ParallaxBench/r4-run/src/cartEvents.ts"
+    }
+  ],
+  "checkedAfterEdit": true,
+  "tokens": {
+    "input": 24981,
+    "cacheRead": 138368,
+    "cacheCreate": 0,
+    "output": 971,
+    "reasoning": 0
+  },
+  "estimateUsd": 0.00436728,
+  "reportedUsd": null,
+  "limitHit": false,
+  "limitText": null,
+  "usage": {
+    "five_hour": {
+      "first": 4,
+      "last": 4
+    },
+    "seven_day": {
+      "first": 1,
+      "last": 1
+    }
+  },
+  "tscOk": true,
+  "flags": [],
+  "outcome": 3,
+  "causeAuto": true,
+  "fixed": true,
+  "confidentWrong": false,
+  "counts": false,
+  "crashReports": {
+    "before": 0,
+    "after": 0
+  },
+  "foreignBootedAfter": 0,
+  "authFailed": false,
+  "causeAutoBefore": false,
+  "causeAutoRescored": "2026-12-08: H3 key terms widened (wasn't, without calling, stale, another, multiple)"
+}

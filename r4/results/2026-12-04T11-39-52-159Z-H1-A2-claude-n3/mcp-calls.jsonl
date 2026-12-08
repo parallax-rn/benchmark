@@ -1,0 +1,6 @@
+{"t":1796384423144,"tool":"mcp__argent__restart-app","error":false,"input":{"udid":"1B517349-AB15-4B98-B0B9-7E328FB06475","bundleId":"com.benchshop.r1"}}
+{"t":1796384426899,"tool":"mcp__argent__gesture-tap","error":false,"input":{"udid":"1B517349-AB15-4B98-B0B9-7E328FB06475","x":0.5,"y":0.183}}
+{"t":1796384429964,"tool":"mcp__argent__describe","error":false,"input":{"udid":"1B517349-AB15-4B98-B0B9-7E328FB06475"}}
+{"t":1796384432490,"tool":"mcp__argent__gesture-tap","error":false,"input":{"udid":"1B517349-AB15-4B98-B0B9-7E328FB06475","x":0.3,"y":0.162}}
+{"t":1796384432725,"tool":"mcp__argent__await-ui-element","error":false,"input":{"udid":"1B517349-AB15-4B98-B0B9-7E328FB06475","condition":"exists","selector":{"identifier":"product/add"}}}
+{"t":1796384436132,"tool":"mcp__argent__gesture-tap","error":false,"input":{"udid":"1B517349-AB15-4B98-B0B9-7E328FB06475","x":0.5,"y":0.389}}

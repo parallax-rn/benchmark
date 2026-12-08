@@ -1,0 +1,120 @@
+{
+  "bin": "~/ParallaxBench/tools/agent-device-0.21.46/node_modules/.bin/agent-device",
+  "stateDir": "~/ParallaxBench/r4/results/2026-12-04T11-20-48-012Z-H1-A1-codex-n3/agent-device-state",
+  "doctorMs": 974,
+  "prepareMs": 18025,
+  "totalWarmStartMs": 18999,
+  "doctor": {
+    "success": true,
+    "data": {
+      "status": "pass",
+      "summary": "No blockers found.",
+      "kind": "auto",
+      "platform": "ios",
+      "target": "mobile",
+      "targetApp": "com.benchshop.r1",
+      "checks": [
+        {
+          "id": "agent-device",
+          "status": "pass",
+          "summary": "agent-device 0.21.46 using ~/ParallaxBench/r4/results/2026-12-04T11-20-48-012Z-H1-A1-codex-n3/agent-device-state",
+          "evidence": {
+            "version": "0.21.46",
+            "stateDir": "~/ParallaxBench/r4/results/2026-12-04T11-20-48-012Z-H1-A1-codex-n3/agent-device-state"
+          }
+        },
+        {
+          "id": "device",
+          "status": "pass",
+          "summary": "1 iOS device available; 1 booted.",
+          "evidence": {
+            "available": 1,
+            "booted": 1,
+            "byPlatform": {
+              "ios": {
+                "available": 1,
+                "booted": 1
+              }
+            }
+          }
+        },
+        {
+          "id": "toolchain",
+          "status": "pass",
+          "summary": "Apple toolchain: Xcode 27.0; xcode-select /Applications/Xcode.app/Contents/Developer.",
+          "evidence": {
+            "selectedPath": "/Applications/Xcode.app/Contents/Developer",
+            "xcodeVersion": "Xcode 27.0"
+          }
+        },
+        {
+          "id": "target-app",
+          "status": "pass",
+          "summary": "Target app is launchable: com.benchshop.r1",
+          "evidence": {
+            "requested": "com.benchshop.r1",
+            "resolved": "com.benchshop.r1"
+          }
+        },
+        {
+          "id": "ios-runner-cache",
+          "status": "pass",
+          "summary": "iOS runner build started in the background; the first open gets faster once it completes",
+          "hint": "Run `agent-device prepare ios-runner` to wait for a fully warmed runner instead."
+        },
+        {
+          "id": "session",
+          "status": "info",
+          "summary": "No active session named cwd:e1b3bee486082495:ios. Doctor will use device inventory only.",
+          "hint": "This is expected before a run. Use open when app foreground state matters."
+        },
+        {
+          "id": "web-agent-browser-processes",
+          "status": "info",
+          "summary": "Managed web backend is not installed; no agent-device-owned browser processes counted.",
+          "evidence": {
+            "stateDir": "~/ParallaxBench/r4/results/2026-12-04T11-20-48-012Z-H1-A1-codex-n3/agent-device-state",
+            "installed": false
+          }
+        }
+      ]
+    }
+  },
+  "prepare": {
+    "success": true,
+    "data": {
+      "action": "ios-runner",
+      "platform": "ios",
+      "deviceId": "1B517349-AB15-4B98-B0B9-7E328FB06475",
+      "deviceName": "iPhone 17 Pro",
+      "kind": "simulator",
+      "durationMs": 17814,
+      "runner": {
+        "currentUptimeMs": 849999246.156,
+        "runnerMainThreadBusy": false
+      },
+      "cache": "exact",
+      "artifact": "valid",
+      "buildMs": 0,
+      "connectMs": 12755,
+      "healthCheckMs": 5056,
+      "xctestrunPath": "<tmp>/r4-codex-vxZcxh/.agent-device/apple-runner/derived/ios-simulator/cache-f028ce18ac567949/Build/Products-7ac33cef/AgentDeviceRunner_AgentDeviceRunnerUITests_iphonesimulator27.0-arm64.xctestrun",
+      "timing": {
+        "totalMs": 17814,
+        "additiveParts": {
+          "buildMs": 0,
+          "connectAfterBuildMs": 12755,
+          "healthCheckMs": 5056
+        },
+        "containment": {
+          "connectMs": [
+            "buildMs"
+          ],
+          "healthCheckMs": []
+        },
+        "note": "Top-level prepare timing fields are diagnostic and may overlap; use timing.additiveParts for additive wall-clock phases."
+      },
+      "message": "Prepared Apple runner: iPhone 17 Pro"
+    }
+  }
+}

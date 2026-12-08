@@ -1,0 +1,15 @@
+{"t":1796386449303,"tool":"mcp__parallax__status","error":false,"input":{}}
+{"t":1796386452197,"tool":"mcp__parallax__device_ui","error":false,"input":{}}
+{"t":1796386452600,"tool":"mcp__parallax__app_command_run","error":false,"input":{"name":"navigate"}}
+{"t":1796386456637,"tool":"mcp__parallax__device_ui","error":false,"input":{}}
+{"t":1796386462558,"tool":"mcp__parallax__app_reload","error":false,"input":{"timeout_ms":30000}}
+{"t":1796386466221,"tool":"mcp__parallax__app_command_run","error":false,"input":{"name":"navigate","args":{"screen":"Products"}}}
+{"t":1796386466374,"tool":"mcp__parallax__app_data","error":false,"input":{"source":"network","limit":20}}
+{"t":1796386466374,"tool":"mcp__parallax__device_ui","error":false,"input":{}}
+{"t":1796386468349,"tool":"mcp__parallax__device_ui","error":false,"input":{}}
+{"t":1796386470426,"tool":"mcp__parallax__device_tap","error":false,"input":{"id":"row/p1"}}
+{"t":1796386473440,"tool":"mcp__parallax__device_ui","error":false,"input":{}}
+{"t":1796386475359,"tool":"mcp__parallax__device_tap","error":false,"input":{"id":"product/add"}}
+{"t":1796386478473,"tool":"mcp__parallax__device_tap","error":false,"input":{"id":"product/back"}}
+{"t":1796386481810,"tool":"mcp__parallax__device_tap","error":false,"input":{"id":"row/p1"}}
+{"t":1796386485133,"tool":"mcp__parallax__device_tap","error":false,"input":{"id":"product/add"}}

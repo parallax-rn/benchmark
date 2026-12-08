@@ -1,0 +1,5 @@
+{"t":1796384005040,"tool":"mcp__parallax__app_command_run","error":false,"input":{"name":"navigate","args":{"screen":"Product","params":{"id":"p1"}}}}
+{"t":1796384012073,"tool":"mcp__parallax__app_reload","error":false,"input":{}}
+{"t":1796384013936,"tool":"mcp__parallax__app_command_run","error":false,"input":{"name":"navigate","args":{"screen":"Product","params":{"id":"p1"}}}}
+{"t":1796384015744,"tool":"mcp__parallax__device_tap","error":false,"input":{"id":"product/add"}}
+{"t":1796384015904,"tool":"mcp__parallax__device_ui","error":false,"input":{"filter":"In cart"}}

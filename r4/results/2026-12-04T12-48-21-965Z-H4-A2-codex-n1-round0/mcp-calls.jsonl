@@ -1,0 +1,13 @@
+{"t":1796388548683,"tool":"mcp__argent__describe","error":false,"input":{"udid":"1B517349-AB15-4B98-B0B9-7E328FB06475","bundleId":"com.benchshop.r1"}}
+{"t":1796388552547,"tool":"mcp__argent__gesture-tap","error":false,"input":{"udid":"1B517349-AB15-4B98-B0B9-7E328FB06475","x":0.5,"y":0.18}}
+{"t":1796388557571,"tool":"mcp__argent__describe","error":false,"input":{"udid":"1B517349-AB15-4B98-B0B9-7E328FB06475","bundleId":"com.benchshop.r1"}}
+{"t":1796388560348,"tool":"mcp__argent__gesture-tap","error":false,"input":{"udid":"1B517349-AB15-4B98-B0B9-7E328FB06475","x":0.5,"y":0.16}}
+{"t":1796388601749,"tool":"mcp__argent__debugger-reload-metro","error":false,"input":{"device_id":"1B517349-AB15-4B98-B0B9-7E328FB06475","port":8096}}
+{"t":1796388605198,"tool":"mcp__argent__describe","error":false,"input":{"udid":"1B517349-AB15-4B98-B0B9-7E328FB06475","bundleId":"com.benchshop.r1"}}
+{"t":1796388607706,"tool":"mcp__argent__gesture-tap","error":false,"input":{"udid":"1B517349-AB15-4B98-B0B9-7E328FB06475","x":0.5,"y":0.18}}
+{"t":1796388610345,"tool":"mcp__argent__describe","error":false,"input":{"udid":"1B517349-AB15-4B98-B0B9-7E328FB06475","bundleId":"com.benchshop.r1"}}
+{"t":1796388612759,"tool":"mcp__argent__gesture-tap","error":false,"input":{"udid":"1B517349-AB15-4B98-B0B9-7E328FB06475","x":0.5,"y":0.16}}
+{"t":1796388629468,"tool":"mcp__argent__debugger-reload-metro","error":false,"input":{"device_id":"1B517349-AB15-4B98-B0B9-7E328FB06475","port":8096}}
+{"t":1796388632285,"tool":"mcp__argent__gesture-tap","error":false,"input":{"udid":"1B517349-AB15-4B98-B0B9-7E328FB06475","x":0.5,"y":0.18}}
+{"t":1796388635377,"tool":"mcp__argent__describe","error":false,"input":{"udid":"1B517349-AB15-4B98-B0B9-7E328FB06475","bundleId":"com.benchshop.r1"}}
+{"t":1796388638029,"tool":"mcp__argent__gesture-tap","error":false,"input":{"udid":"1B517349-AB15-4B98-B0B9-7E328FB06475","x":0.5,"y":0.16}}

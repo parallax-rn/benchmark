@@ -11,6 +11,8 @@ Parallax itself is closed source and installs from npm (`@parallax-rn/mcp`); thi
 R2, a different question (a person hands a bug to the agent, with and without the Parallax window), is in [`r2/`](r2) and described in
 [R2](#r2-a-person-hands-the-bug-to-the-agent) below.
 
+**R4** (2026-12-04): the same bug across Claude Code and Codex, each with its own means, agent-device, Argent and Parallax, on three tasks (H1 and H3 did not separate the setups; H4, a pre-registered existence test, did for Codex only). It is in [`r4/`](r4), described in [`r4/README.md`](r4/README.md).
+
 A narrow **R3 Codex Luna follow-up** (4 setups on 2 gesture/state tasks using Codex `0.171.0` + `gpt-6-luna` medium, separate from the historical Claude Sonnet 5.5 series) is in [`r3-codex/`](r3-codex) and described in [R3 Codex Luna follow-up](#r3-codex-luna-follow-up) below.
 
 ## Results
@@ -467,3 +469,7 @@ On request, only `A1` was run again, on **`agent-device` `0.21.46`** (published 
 **Caveats:** only `A1` was run again, on another day than R3 and R3c, so this is a comparison across days, and R3 against R3c (nothing changed for `A1`) already moved the `G5` median wall from 93.8 to 109.8 s; 3 runs per task, medians, no ranking; `G7` stays 0/3 for every setup (the model, as in R3); the improvements are the `agent-device` maintainers' work, not this benchmark's.
 
 **Files:** [`r3c-codex/results-a1-0.21.46/`](r3c-codex/results-a1-0.21.46) (`runs.csv`, `agent-device-runs.csv`, `summary.md`, and per run the sanitized `result.json`, `check.json`, `transcript.jsonl`, `agent-device-warmstart.json` and `codex-route.json`; the macOS temp folder is replaced by `<tmp>` as well), built by [`r3c-codex/summarize-a1-0.21.46.mjs`](r3c-codex/summarize-a1-0.21.46.mjs) from the raw run folders.
+
+# R4: one bug, two agents, four setups (2026-12-04)
+
+See [`r4/README.md`](r4/README.md): the setup, H1 (24 counted runs), H3 (round 0 only), H4 (24 counted runs, existence test with a blind grade of "cause found"), routes from the transcripts, cost as an estimate, the limits, and what the data folder holds.

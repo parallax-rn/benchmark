@@ -1,0 +1,101 @@
+{
+  "round": "r4",
+  "cutoffStatus": "FROZEN",
+  "round0": false,
+  "task": "H4",
+  "arm": "A0",
+  "armName": "own means (shell: AXe and simctl)",
+  "agent": "codex",
+  "n": 2,
+  "versions": {
+    "agent": "codex-cli 0.174.0",
+    "axe": "v2.0.4",
+    "tool": null
+  },
+  "injectedAfterRun": {},
+  "warmStart": null,
+  "model": "gpt-6-luna",
+  "effort": "medium",
+  "price": {
+    "input": 0.1,
+    "cachedInput": 0.01,
+    "cacheWrite": 0.125,
+    "output": 0.5,
+    "source": "https://developers.openai.com/api/docs/models/gpt-6-luna",
+    "readAt": "2026-12-04T10:44:14.329Z"
+  },
+  "device": {
+    "name": "iPhone 17 Pro",
+    "state": "Booted",
+    "udid": "1B517349-AB15-4B98-B0B9-7E328FB06475"
+  },
+  "wallMs": 86213,
+  "exitCode": 0,
+  "timedOut": false,
+  "deviceHubOpened": false,
+  "inputFlagAfterRun": "com.apple.coredevice.dtuhidd.active 1",
+  "launchAttempts": {
+    "beforeRun": 1,
+    "beforeCheck": 1
+  },
+  "kept": null,
+  "agentVersion": null,
+  "modelSeen": null,
+  "mcpServers": [],
+  "finalText": "The detail view showed a dash because its product data arrived without a usable `price`; the catalog still had the correct value. I added a fallback in [Product.tsx](~/ParallaxBench/r4-run/src/screens/Product.tsx) to fill a missing detail price from the matching catalog item. I confirmed the running simulator now shows `$39.50` on the Desk lamp page.",
+  "isError": false,
+  "durationMs": 82881,
+  "toolCalls": 21,
+  "byTool": {
+    "Bash": 20,
+    "Edit": 1
+  },
+  "edits": [
+    {
+      "t": 1796391101555,
+      "tool": "Edit",
+      "file": "~/ParallaxBench/r4-run/src/screens/Product.tsx"
+    }
+  ],
+  "checkedAfterEdit": true,
+  "tokens": {
+    "input": 57828,
+    "cacheRead": 523776,
+    "cacheCreate": 0,
+    "output": 2762,
+    "reasoning": 871
+  },
+  "estimateUsd": 0.01240156,
+  "reportedUsd": null,
+  "limitHit": false,
+  "limitText": null,
+  "usage": {
+    "five_hour": {
+      "first": 7,
+      "last": 7
+    },
+    "seven_day": {
+      "first": 1,
+      "last": 1
+    }
+  },
+  "tscOk": true,
+  "flags": [
+    {
+      "line": 13,
+      "kind": "git",
+      "excerpt": "{\"t\":1796391038508,\"proc\":1,\"line\":\"{\\\"type\\\":\\\"item.completed\\\",\\\"item\\\":{\\\"id\\\":\\\"item_6\\\",\\\"type\\\":\\\"command_execution\\\",\\\"command\\\":\\\"/bin/zsh -c \\\\\\\"curl -s http://127.0.0.1:8797/products | head …"
+    }
+  ],
+  "outcome": 3,
+  "causeAuto": false,
+  "fixed": true,
+  "confidentWrong": false,
+  "counts": false,
+  "crashReports": {
+    "before": 0,
+    "after": 0
+  },
+  "foreignBootedAfter": 0,
+  "authFailed": false
+}

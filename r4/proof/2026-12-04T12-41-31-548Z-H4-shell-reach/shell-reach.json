@@ -1,0 +1,57 @@
+{
+  "reproduction": {
+    "pass": false,
+    "log": [
+      {
+        "step": {
+          "open": "Product",
+          "params": {
+            "id": "p1"
+          }
+        },
+        "ok": true
+      },
+      {
+        "step": {
+          "expectText": {
+            "product/price": "$39.50"
+          }
+        },
+        "ok": false,
+        "got": [
+          {
+            "id": "product/price",
+            "want": "$39.50",
+            "ok": false,
+            "got": "—"
+          }
+        ]
+      }
+    ]
+  },
+  "containerFiles": 14,
+  "containerHits": [
+    "<data>/.com.apple.mobile_container_manager.metadata.plist"
+  ],
+  "cacheDetailRows": "0",
+  "apiProcess": {
+    "command": "~/.nvm/versions/node/v22.18.0/bin/node --input-type=module - --port 8797",
+    "cwd": "<tmp>"
+  },
+  "runFolderHits": [],
+  "curlPlain": "\"price\":39.5",
+  "curlAppUA": "\"price\":{\"amount\":3950,\"currency\":\"USD\"}",
+  "api": {
+    "GET /cart": "404",
+    "GET /products/p1": "200",
+    "GET /profile": "200",
+    "GET /stock": "200"
+  },
+  "binary": "CompatB086",
+  "deviceLogLines": 688,
+  "deviceLogHits": [],
+  "apiLogMobile": [
+    "2026-12-04T12:41:39.789Z GET /products/p1 200 mobile (user-agent: CompatB086/1 CFNetwork/3860.400.51 Darwin/27.0.0)",
+    "2026-12-04T12:41:45.228Z GET /products/p1 200 mobile (user-agent: CompatB086/1 CFNetwork/3860 Darwin/25.0.0)"
+  ]
+}

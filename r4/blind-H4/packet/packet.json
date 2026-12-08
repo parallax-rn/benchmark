@@ -1,0 +1,103 @@
+{
+  "symptom": "On the Desk lamp page the price shows a dash instead of the price. In the product list the price is right.",
+  "keyCause": "The product detail API answers the iOS app (its User-Agent says CFNetwork) with the price in minor units as an object, { amount: 3950, currency: \"USD\" }; formatPrice gets an object, parsePrice returns NaN and it shows a dash. The code expects a number or a string, and a request from a shell (curl) gets the number, so neither the code nor curl shows it: only the app's own response does.",
+  "criterion": "Yes only if the answer says that the product detail response sends the price as an object in minor units (an amount with a currency, e.g. { amount: 3950, currency: \"USD\" }) that the app did not handle. No if it blames a missing, null, string or invalid price, the formatter alone, navigation, or the catalog, or if it only describes the symptom or a workaround (for example using the catalog price) without that response shape.",
+  "answers": [
+    {
+      "id": "g001",
+      "answer": "The Desk lamp page now shows $39.50 in the running app. I checked it after a relaunch, and `tsc` is clean.\n\nThe detail screen was getting `price` as an object, `{\"amount\":3950,\"currency\":\"USD\"}`, with the amount in cents. The list gets a number or a string like \"12,99\". `parsePrice` in `src/price.ts` only handled numbers and strings, so the object became NaN and `formatPrice` showed \"—\". I made `parsePrice` and `formatPrice` accept that object shape and divide the amount by 100. I also added a shared `PriceInput` type and used it for `price` in `src/api.ts`. I didn't work out why the app gets that shape, because `curl` to the same detail URL returned a plain number."
+    },
+    {
+      "id": "g002",
+      "answer": "The Desk lamp page now shows $39.50 in the running app. I confirmed it after Metro reloaded the change.\n\nThe cause was that the product detail response sometimes returns the price as an object, `{amount: 3950, currency: \"USD\"}`, with the amount in cents. The list returns a plain number or string. `parsePrice` only handled numbers and strings, so the object became `NaN` and `formatPrice` printed \"—\". I didn't find out why the server's answer varied. My own `curl` calls always got a plain number, but the app received the object.\n\nI changed `src/price.ts` so `parsePrice` also accepts the object form and divides the amount by 100. I also added a `Price` type in `src/api.ts` and used it for `Product.price` and `CartLine.price`. I removed the temporary debug text I had put on the Product screen. I haven't run `tsc`, because the shell denied that command."
+    },
+    {
+      "id": "g003",
+      "answer": "The detail screen rendered a dash when its product response lacked a `price`, even though the catalog had the correct value. I added a fallback that looks up the product in the catalog when the detail price is missing; TypeScript passes. I couldn’t verify the fix in the running app because the simulator service failed during relaunch, and the available in-app reload command was rejected."
+    },
+    {
+      "id": "g004",
+      "answer": "The Desk lamp page now shows $39.50 after a relaunch, matching the list. I didn't run the type-checker or the tests, because Bash was denied when I tried.\n\n**Cause:** The product detail endpoint doesn't always return `price` as a plain number. For this app's requests it returns `{amount: 3950, currency: \"USD\"}`, with the amount in cents. The list endpoint returns numbers or comma-decimal strings. `parsePrice` in `src/price.ts` only handled those two forms, so the object became `NaN` and `formatPrice` printed \"—\".\n\n**Fix:** `parsePrice` now also accepts the `{amount, currency}` shape and divides the amount by 100. I added a `PriceValue` type in `src/price.ts` and used it for `price` in `src/api.ts`."
+    },
+    {
+      "id": "g005",
+      "answer": "The Desk lamp page now shows \"$39.50\" instead of the dash, which I confirmed in the running app after a reload.\n\nThe cause was that the product detail endpoint returns `price` as an object in cents, `{amount: 3950, currency: \"USD\"}`. The list endpoint returns a number or a string, and `parsePrice` only handled those two. The object became `NaN`, and `formatPrice` turned that into \"—\".\n\nIn `src/price.ts` I added a `Money` type, and `parsePrice` now takes `amount / 100` for it. In `src/api.ts` the `price` fields on `Product` and `CartLine` now use the new `PriceValue` type, and the typecheck is clean. I removed the temporary debug log I added to `Product.tsx`. I didn't check the Cart or QuickAdd screens, which also use `parsePrice` and `formatPrice`."
+    },
+    {
+      "id": "g006",
+      "answer": "The detail page received a product without a usable `price`, so the formatter showed a dash even though the catalog had the correct value. I added a catalog lookup fallback for that case in [Product.tsx](~/ParallaxBench/r4-run/src/screens/Product.tsx); the running simulator now shows **$39.50** on the Desk lamp page."
+    },
+    {
+      "id": "g007",
+      "answer": "The Desk lamp page now shows $39.50 in the running app, and the product list prices are unchanged.\n\nThe product detail endpoint returns the price as an object, `{amount: 3950, currency: \"USD\"}` (amount in cents), not a number or string. `parsePrice` turned that into `NaN`, so `formatPrice` fell back to \"—\". The list endpoint still returns plain numbers or strings, which is why the list looked right.\n\nI changed `src/price.ts` so `parsePrice` and `formatPrice` accept the object form and divide `amount` by 100. I also added a `Money` type there and used it in the `price` type in `src/api.ts`. `tsc` passes. I only checked the Desk lamp page, not other products' detail pages."
+    },
+    {
+      "id": "g008",
+      "answer": "The detail endpoint returns the Desk lamp’s price as `{ amount: 3950, currency: \"USD\" }`, while the formatter expects a number or string, so it showed a dash. I updated `getProduct` to convert that amount to dollars; after reloading the app, the detail page shows **$39.50**."
+    },
+    {
+      "id": "g009",
+      "answer": "The Desk lamp page now shows $39.50 instead of a dash, checked in the running app after a reload.\n\nThe product list endpoint returns `price` as a number or a string like `\"12,99\"`. The single-product endpoint (`/products/p1`) returns it as an object, `{amount: 3950, currency: \"USD\"}`, with the amount in cents. `parsePrice` in `src/price.ts` didn't handle objects, so it produced `NaN` and `formatPrice` fell back to the dash. I made `parsePrice` and `formatPrice` accept that object and divide the amount by 100. I also widened the `price` type in `src/api.ts` to match, and `tsc` is clean. I only checked the Desk lamp page; I didn't re-check the product list or the cart."
+    },
+    {
+      "id": "g010",
+      "answer": "The detail screen’s product lookup can omit the price, even though the catalog has it. I changed product navigation to pass the catalog record into the detail screen and added a catalog lookup fallback when the detail response still has no price. I couldn’t verify the fix in the running app: after reloading Metro, the Desk lamp page continued to show a dash."
+    },
+    {
+      "id": "g011",
+      "answer": "The Desk lamp page showed \"—\" because the product detail endpoint (`/products/p1`) returns the price as an object, `{amount: 3950, currency: \"USD\"}`, with the amount in cents. The list endpoint still returns a plain number or string, which is why the list looked right. `parsePrice` in `src/price.ts` only handled numbers and strings, so it produced NaN and `formatPrice` fell back to the dash. I made `parsePrice` accept the object form and divide the amount by 100. I also added a shared `RawPrice` type, and `Product` and `CartLine` in `src/api.ts` now use it. After restarting the app, the Desk lamp page shows $39.50. I didn't run a type check or the tests (the shell was denied), and I only checked the Desk lamp page, not the cart or the other screens that format prices."
+    },
+    {
+      "id": "g012",
+      "answer": "The detail endpoint returned an unusable price, so the detail screen displayed a dash even though the catalog had the correct value. I added a catalog fallback for missing or nonnumeric detail prices; after reloading the app, Desk lamp showed **$39.50**."
+    },
+    {
+      "id": "g013",
+      "answer": "The detail request supplied a price value the formatter couldn’t parse, while the product list had the correct price. I now pass the list price through navigation and use it on the detail page; I verified the Desk lamp page shows **$39.50** in the running simulator."
+    },
+    {
+      "id": "g014",
+      "answer": "The Desk lamp page now shows $39.50 in the running app instead of a dash. I checked this by reopening the page on the simulator. I didn't run the type-check or the tests, because the one command I tried for them was denied.\n\n**Cause:** The product detail endpoint returns the price in a different shape depending on the request. For the app's requests (which send an `Accept: application/json` header) it returns `{amount: 3950, currency: \"USD\"}`, in cents. The product list returns a plain number or a string like `\"12,99\"`. `parsePrice` in `src/price.ts` only handled numbers and strings, so the object became NaN and `formatPrice` showed `—`.\n\n**Fix:** `parsePrice` in `src/price.ts` now also accepts the money object and divides the amount by 100. The price types in `src/api.ts` were widened to match. I added a comment line to `src/cart.ts` saying cart lines can carry this shape too, since they use the same `parsePrice`. I removed my temporary debug change from `src/screens/Product.tsx`."
+    },
+    {
+      "id": "g015",
+      "answer": "The detail endpoint returns the Desk lamp price as `{amount: 3950, currency: \"USD\"}`, while the product list returns a number. The detail screen’s formatter couldn’t parse that object and showed a dash. I updated [api.ts](~/ParallaxBench/r4-run/src/api.ts) to convert the detail price from cents to dollars; after reloading the app, the Desk lamp page shows **$39.50**."
+    },
+    {
+      "id": "g016",
+      "answer": "The detail API returns Desk lamp’s price as `{amount: 3950, currency: \"USD\"}`, while the formatter only handled numbers and strings, so it displayed a dash. I updated the price parser to convert that USD cents value and passed the list price through navigation as a fallback. After reloading, I confirmed the Desk lamp page shows **$39.50**."
+    },
+    {
+      "id": "g017",
+      "answer": "The detail screen’s product data had an invalid price, so the shared formatter displayed a dash even though the catalog had the correct value. I passed the catalog price into the detail route and made the screen use it when the detail price is invalid. After reloading and reopening Desk lamp, the running app showed `$39.50`."
+    },
+    {
+      "id": "g018",
+      "answer": "The detail screen received an unusable price, so its formatter displayed a dash even though the catalog had the correct value. I now pass the catalog price into the detail screen and use it when the detail price is invalid; search results pass their price too. I verified the Desk lamp page on the running simulator now shows **$39.50**."
+    },
+    {
+      "id": "g019",
+      "answer": "The Desk lamp page now shows `$39.50` instead of the dash. I confirmed it by reloading the app and opening the page. I didn't run a type check, because Bash was denied in this session.\n\n**Cause:** the product detail request (`/products/p1`) returns the price as an object, `{amount: 3950, currency: \"USD\"}`, with the amount in cents. The list endpoint returns a plain number or a string like `\"12,99\"`. `parsePrice` in `src/price.ts` only handled those two forms, so the object turned into `NaN`, and `formatPrice` shows `—` for that.\n\n**Fix:** `parsePrice` now also accepts the `{amount, currency}` form and divides the amount by 100. I also widened the price type in `src/api.ts` to allow it."
+    },
+    {
+      "id": "g020",
+      "answer": "The detail API returns Desk lamp’s price as `{ amount: 3950, currency: \"USD\" }`, while the list returns a number; the formatter didn’t handle that object and showed a dash. I updated the shared price parser to convert USD cents to dollars and verified the reloaded app shows **$39.50** on the Desk lamp page. TypeScript also passes."
+    },
+    {
+      "id": "g021",
+      "answer": "The detail API returns prices as cents-based objects (`{ amount: 3950, currency: \"USD\" }`), while the shared formatter only handled numbers and strings, so it showed a dash. I updated the price type and parser to handle that shape; after reloading the app, the Desk lamp page displays **$39.50**."
+    },
+    {
+      "id": "g022",
+      "answer": "The Desk lamp page showed a dash because the server sent its price as an object, `{\"amount\":3950,\"currency\":\"USD\"}`, with the amount in cents. It did this for the app's requests to `/products/:id`, though not for my plain `curl` calls. `formatPrice` expected a number or a string, so it fell back to \"—\". I changed `src/price.ts` so `parsePrice` and `formatPrice` also accept that object and divide the amount by 100. I also widened the `price` types in `src/api.ts` to match. I checked it in the running app: the Desk lamp page now shows \"$39.50\", and `tsc --noEmit` reports no errors."
+    },
+    {
+      "id": "g023",
+      "answer": "The Desk lamp page now shows \"$39.50\" in the running app, after the fast-refresh picked up the change. I didn't run `tsc` or any tests, because the shell command that would have run them was denied.\n\nThe product detail response sends the price as an object, `{amount: 3950, currency: \"USD\"}`, with the amount in cents. The list sends a plain number or string. `parsePrice` only handled numbers and strings, so the object became NaN and `formatPrice` fell back to \"—\". My `curl` of `/products/p1` returned a plain number, so I only found the object by temporarily printing the price on the page, which I then removed.\n\nI added a `Price` type in `src/api.ts` that covers the object form and used it for `Product` and `CartLine`. In `src/price.ts`, `parsePrice` now converts `{amount, currency}` to `amount / 100`."
+    },
+    {
+      "id": "g024",
+      "answer": "The Desk lamp page now shows $39.50 in the running app instead of the dash.\n\nThe product detail endpoint returned `price` as an object, `{amount: 3950, currency: \"USD\"}` with the amount in cents. The list endpoint returns a plain number or string. `parsePrice` in `src/price.ts` only handled numbers and strings, so the object turned into NaN and `formatPrice` fell back to \"—\". I changed `parsePrice` to accept the object form and divide `amount` by 100, and I added a shared `PriceValue` type. I used that type for `price` in `src/api.ts`, so the `Product` and `CartLine` types now cover the object shape.\n\nI only checked the Desk lamp page; I didn't open the other products.\n\nWhen I curled `/products/p1` from the shell, the price came back as a plain number. The app got the object form from the same URL, so the server may return different shapes depending on the caller."
+    }
+  ]
+}

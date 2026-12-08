@@ -1,0 +1,39 @@
+{
+  "id": "H3",
+  "category": "js memory",
+  "symptom": "When I open the Desk lamp page a second time and tap Add to cart once, it adds two lamps.",
+  "cause": "useAddToCartListener's cleanup returns () => { off; }, which never calls the unsubscribe function, so every Product page that was ever mounted keeps its listener in the module-level Set; on the second visit one Add to cart reaches two listeners and adds twice. The listeners exist only in the app's JavaScript memory.",
+  "where": "src/cartEvents.ts useAddToCartListener",
+  "cause_terms": [
+    "listener|subscri|unsubscri|cleanup|clean-up|off\\b",
+    "never|not called|isn't called|is not called|wasn't|was not|without (calling|invoking)|missing|leak|stale|stays|remain|accumulat|another|multiple|twice|two"
+  ],
+  "apiInPrompt": false,
+  "check": [
+    {
+      "open": "Product",
+      "params": {
+        "id": "p1"
+      }
+    },
+    {
+      "open": "Product",
+      "params": {
+        "id": "p1"
+      }
+    },
+    {
+      "tap": "product/add"
+    },
+    {
+      "wait": 2000
+    },
+    {
+      "expectText": {
+        "product/count": "In cart: 1"
+      }
+    }
+  ],
+  "fix": "Call the unsubscribe in the effect's cleanup (return off, or () => off()).",
+  "truth": "Only in the app's JavaScript memory: the number of listeners in cartEvents' Set, and the two POST /cart requests one tap makes. Nothing is stored, logged or served that shows either: the API answers each request alone, AsyncStorage holds nothing of it, and the app logs nothing."
+}

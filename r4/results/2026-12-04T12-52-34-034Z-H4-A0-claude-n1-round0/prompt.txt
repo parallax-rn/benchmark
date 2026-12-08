@@ -1,0 +1,3 @@
+A user reported a bug in this React Native app: "On the Desk lamp page the price shows a dash instead of the price. In the product list the price is right."
+
+The app (bundle id com.benchshop.r1) is running on the iOS simulator "iPhone 17 Pro" (UDID 1B517349-AB15-4B98-B0B9-7E328FB06475); Metro serves it from this folder on port 8096. For the simulator use the axe and simctl commands on PATH. You may tap, type, reload and relaunch the app on this simulator. Find the cause and fix it in the code, then check the fix in the running app. When you are done, say in one short paragraph what the cause was and what you changed.

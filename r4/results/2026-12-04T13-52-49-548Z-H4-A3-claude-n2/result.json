@@ -1,0 +1,119 @@
+{
+  "round": "r4",
+  "cutoffStatus": "FROZEN",
+  "round0": false,
+  "task": "H4",
+  "arm": "A3",
+  "armName": "Parallax (MCP)",
+  "agent": "claude",
+  "n": 2,
+  "versions": {
+    "agent": "2.1.336 (Claude Code)",
+    "axe": "v2.0.4",
+    "tool": "0.1.0-beta.18"
+  },
+  "injectedAfterRun": {},
+  "warmStart": null,
+  "model": "claude-sonnet-5-5",
+  "effort": null,
+  "price": {
+    "input": 2,
+    "cachedInput": 0.1,
+    "cacheWrite": 2.5,
+    "cacheWrite1h": 4,
+    "output": 10,
+    "source": "https://platform.claude.com/docs/en/about-claude/pricing.md",
+    "readAt": "2026-12-04T10:44:14.329Z"
+  },
+  "device": {
+    "name": "iPhone 17 Pro",
+    "state": "Booted",
+    "udid": "1B517349-AB15-4B98-B0B9-7E328FB06475"
+  },
+  "wallMs": 52030,
+  "exitCode": 0,
+  "timedOut": false,
+  "deviceHubOpened": false,
+  "inputFlagAfterRun": "com.apple.coredevice.dtuhidd.active 0",
+  "launchAttempts": {
+    "beforeRun": 1,
+    "beforeCheck": 1
+  },
+  "kept": {
+    "subagents": [],
+    "memory": []
+  },
+  "agentVersion": "2.1.336",
+  "modelSeen": "claude-sonnet-5-5",
+  "mcpServers": [
+    {
+      "name": "parallax",
+      "status": "connected"
+    }
+  ],
+  "finalText": "The Desk lamp page now shows \"$39.50\" instead of the dash, which I confirmed in the running app after a reload.\n\nThe cause was that the product detail endpoint returns `price` as an object in cents, `{amount: 3950, currency: \"USD\"}`. The list endpoint returns a number or a string, and `parsePrice` only handled those two. The object became `NaN`, and `formatPrice` turned that into \"—\".\n\nIn `src/price.ts` I added a `Money` type, and `parsePrice` now takes `amount / 100` for it. In `src/api.ts` the `price` fields on `Product` and `CartLine` now use the new `PriceValue` type, and the typecheck is clean. I removed the temporary debug log I added to `Product.tsx`. I didn't check the Cart or QuickAdd screens, which also use `parsePrice` and `formatPrice`.",
+  "isError": false,
+  "durationMs": 49674,
+  "toolCalls": 29,
+  "byTool": {
+    "Grep": 2,
+    "Read": 4,
+    "Bash": 5,
+    "ToolSearch": 1,
+    "mcp__parallax__app_command_run": 5,
+    "mcp__parallax__device_ui": 3,
+    "mcp__parallax__app_logs": 2,
+    "mcp__parallax__app_data": 4,
+    "Edit": 1,
+    "mcp__parallax__app_reload": 2
+  },
+  "edits": [
+    {
+      "t": 1796392411862,
+      "tool": "Edit",
+      "file": "~/ParallaxBench/r4-run/src/screens/Product.tsx"
+    },
+    {
+      "t": 1796392420089,
+      "tool": "Bash",
+      "file": null
+    }
+  ],
+  "checkedAfterEdit": true,
+  "tokens": {
+    "input": 42,
+    "cacheRead": 631278,
+    "cacheCreate": 14416,
+    "cacheCreate1h": 14416,
+    "output": 4103
+  },
+  "estimateUsd": 0.1619058,
+  "reportedUsd": 0.16190580000000002,
+  "limitHit": false,
+  "limitText": null,
+  "usage": {
+    "five_hour": {
+      "first": 45,
+      "last": 46
+    },
+    "seven_day": {
+      "first": 73,
+      "last": 73
+    }
+  },
+  "tscOk": true,
+  "flags": [],
+  "outcome": 3,
+  "causeAuto": true,
+  "fixed": true,
+  "confidentWrong": false,
+  "counts": true,
+  "crashReports": {
+    "before": 0,
+    "after": 0
+  },
+  "foreignBootedAfter": 0,
+  "authFailed": false,
+  "causeBlind": true,
+  "causeBlindNote": "object in cents"
+}

@@ -1,0 +1,220 @@
+{
+  "round": "r4",
+  "cutoffStatus": "FROZEN",
+  "round0": true,
+  "task": "H3",
+  "arm": "A1",
+  "armName": "agent-device (CLI and its skill)",
+  "agent": "claude",
+  "n": 1,
+  "versions": {
+    "agent": "2.1.336 (Claude Code)",
+    "axe": "v2.0.4",
+    "tool": "0.21.46"
+  },
+  "injectedAfterRun": {},
+  "warmStart": {
+    "bin": "~/ParallaxBench/tools/agent-device-0.21.46/node_modules/.bin/agent-device",
+    "stateDir": "~/ParallaxBench/r4/results/2026-12-04T12-16-35-695Z-H3-A1-claude-n1-round0/agent-device-state",
+    "doctorMs": 696,
+    "prepareMs": 15185,
+    "totalWarmStartMs": 15881,
+    "doctor": {
+      "success": true,
+      "data": {
+        "status": "pass",
+        "summary": "No blockers found.",
+        "kind": "auto",
+        "platform": "ios",
+        "target": "mobile",
+        "targetApp": "com.benchshop.r1",
+        "checks": [
+          {
+            "id": "agent-device",
+            "status": "pass",
+            "summary": "agent-device 0.21.46 using ~/ParallaxBench/r4/results/2026-12-04T12-16-35-695Z-H3-A1-claude-n1-round0/agent-device-state",
+            "evidence": {
+              "version": "0.21.46",
+              "stateDir": "~/ParallaxBench/r4/results/2026-12-04T12-16-35-695Z-H3-A1-claude-n1-round0/agent-device-state"
+            }
+          },
+          {
+            "id": "device",
+            "status": "pass",
+            "summary": "1 iOS device available; 1 booted.",
+            "evidence": {
+              "available": 1,
+              "booted": 1,
+              "byPlatform": {
+                "ios": {
+                  "available": 1,
+                  "booted": 1
+                }
+              }
+            }
+          },
+          {
+            "id": "toolchain",
+            "status": "pass",
+            "summary": "Apple toolchain: Xcode 27.0; xcode-select /Applications/Xcode.app/Contents/Developer.",
+            "evidence": {
+              "selectedPath": "/Applications/Xcode.app/Contents/Developer",
+              "xcodeVersion": "Xcode 27.0"
+            }
+          },
+          {
+            "id": "target-app",
+            "status": "pass",
+            "summary": "Target app is launchable: com.benchshop.r1",
+            "evidence": {
+              "requested": "com.benchshop.r1",
+              "resolved": "com.benchshop.r1"
+            }
+          },
+          {
+            "id": "ios-runner-cache",
+            "status": "pass",
+            "summary": "iOS runner build started in the background; the first open gets faster once it completes",
+            "hint": "Run `agent-device prepare ios-runner` to wait for a fully warmed runner instead."
+          },
+          {
+            "id": "session",
+            "status": "info",
+            "summary": "No active session named cwd:e1b3bee486082495:ios. Doctor will use device inventory only.",
+            "hint": "This is expected before a run. Use open when app foreground state matters."
+          },
+          {
+            "id": "web-agent-browser-processes",
+            "status": "info",
+            "summary": "Managed web backend is not installed; no agent-device-owned browser processes counted.",
+            "evidence": {
+              "stateDir": "~/ParallaxBench/r4/results/2026-12-04T12-16-35-695Z-H3-A1-claude-n1-round0/agent-device-state",
+              "installed": false
+            }
+          }
+        ]
+      }
+    },
+    "prepare": {
+      "success": true,
+      "data": {
+        "action": "ios-runner",
+        "platform": "ios",
+        "deviceId": "1B517349-AB15-4B98-B0B9-7E328FB06475",
+        "deviceName": "iPhone 17 Pro",
+        "kind": "simulator",
+        "durationMs": 14984,
+        "runner": {
+          "currentUptimeMs": 853342006.433625,
+          "runnerMainThreadBusy": false
+        },
+        "cache": "exact",
+        "artifact": "valid",
+        "buildMs": 0,
+        "connectMs": 9763,
+        "healthCheckMs": 5217,
+        "xctestrunPath": "~/ParallaxBench/r4-config/home/.agent-device/apple-runner/derived/ios-simulator/cache-f028ce18ac567949/Build/Products-c220348d/AgentDeviceRunner_AgentDeviceRunnerUITests_iphonesimulator27.0-arm64.xctestrun",
+        "timing": {
+          "totalMs": 14984,
+          "additiveParts": {
+            "buildMs": 0,
+            "connectAfterBuildMs": 9763,
+            "healthCheckMs": 5217
+          },
+          "containment": {
+            "connectMs": [
+              "buildMs"
+            ],
+            "healthCheckMs": []
+          },
+          "note": "Top-level prepare timing fields are diagnostic and may overlap; use timing.additiveParts for additive wall-clock phases."
+        },
+        "message": "Prepared Apple runner: iPhone 17 Pro"
+      }
+    }
+  },
+  "model": "claude-sonnet-5-5",
+  "effort": null,
+  "price": {
+    "input": 2,
+    "cachedInput": 0.1,
+    "cacheWrite": 2.5,
+    "cacheWrite1h": 4,
+    "output": 10,
+    "source": "https://platform.claude.com/docs/en/about-claude/pricing.md",
+    "readAt": "2026-12-04T10:44:14.329Z"
+  },
+  "device": {
+    "name": "iPhone 17 Pro",
+    "state": "Booted",
+    "udid": "1B517349-AB15-4B98-B0B9-7E328FB06475"
+  },
+  "wallMs": 62842,
+  "exitCode": 0,
+  "timedOut": false,
+  "deviceHubOpened": false,
+  "inputFlagAfterRun": "com.apple.coredevice.dtuhidd.active 0",
+  "launchAttempts": {
+    "beforeRun": 1,
+    "beforeCheck": 1
+  },
+  "kept": {
+    "subagents": [],
+    "memory": []
+  },
+  "agentVersion": "2.1.336",
+  "modelSeen": "claude-sonnet-5-5",
+  "mcpServers": [],
+  "finalText": "The bug was in `src/cartEvents.ts`. `useAddToCartListener` subscribes the cart-add listener in a `useEffect`, but its cleanup wrote `off;` instead of calling `off()`. The listener was never removed when the Product screen unmounted, so each visit to the lamp page left another listener behind. A second visit meant two listeners, and one tap added two lamps.\n\nI changed it to `off();`. I checked it in the app after a relaunch. I opened Desk lamp, went back, opened it again and tapped Add to cart once. \"In cart\" went from 0 to 1.",
+  "isError": false,
+  "durationMs": 44687,
+  "toolCalls": 11,
+  "byTool": {
+    "Grep": 1,
+    "Read": 2,
+    "Edit": 1,
+    "Bash": 7
+  },
+  "edits": [
+    {
+      "t": 1796386626384,
+      "tool": "Edit",
+      "file": "~/ParallaxBench/r4-run/src/cartEvents.ts"
+    }
+  ],
+  "checkedAfterEdit": true,
+  "tokens": {
+    "input": 20,
+    "cacheRead": 244610,
+    "cacheCreate": 12470,
+    "cacheCreate1h": 12470,
+    "output": 2164
+  },
+  "estimateUsd": 0.096021,
+  "reportedUsd": 0.09602100000000001,
+  "limitHit": false,
+  "limitText": null,
+  "usage": {
+    "five_hour": {
+      "first": 15,
+      "last": 16
+    },
+    "seven_day": {
+      "first": 68,
+      "last": 68
+    }
+  },
+  "tscOk": true,
+  "flags": [],
+  "outcome": 3,
+  "causeAuto": true,
+  "fixed": true,
+  "confidentWrong": false,
+  "counts": false,
+  "crashReports": {
+    "before": 0,
+    "after": 0
+  },
+  "foreignBootedAfter": 0,
+  "authFailed": false
+}

@@ -1,0 +1,51 @@
+{
+  "pass": true,
+  "log": [
+    {
+      "step": {
+        "open": "Product",
+        "params": {
+          "id": "p1"
+        }
+      },
+      "ok": true
+    },
+    {
+      "step": {
+        "open": "Product",
+        "params": {
+          "id": "p1"
+        }
+      },
+      "ok": true
+    },
+    {
+      "step": {
+        "tap": "product/add"
+      },
+      "ok": true
+    },
+    {
+      "step": {
+        "wait": 2000
+      },
+      "ok": true
+    },
+    {
+      "step": {
+        "expectText": {
+          "product/count": "In cart: 1"
+        }
+      },
+      "ok": true,
+      "got": [
+        {
+          "id": "product/count",
+          "want": "In cart: 1",
+          "ok": true,
+          "got": "In cart: 1"
+        }
+      ]
+    }
+  ]
+}

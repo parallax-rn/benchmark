@@ -1,0 +1,143 @@
+{
+  "round": "r4",
+  "status": "FROZEN",
+  "note": "Re-frozen for H4 before its counted block (plan 0056 items 11 and 12). Changes since the H1 freeze: per-task correct overlays (tasks/<id>/app), no API address in the prompt for H3 and later (H1 unchanged), the mock API restarted before the check, per-task API options (H4 mobileCents), the frozen-task guard, the blind-grading script. H3: proof and round 0 only (not run further). H4 round 0 (8 excluded runs) ran on these files before the freeze. Paths are relative to the bench root.",
+  "decisions": "Plan 0056: Claude Code and Codex (Gemini dropped, step 0: Antigravity not available in the maintainer's location), the latest released version of each, the maintainer's subscriptions (no API keys), task H1, cost as an estimate at public list prices.",
+  "tasks": [
+    "H4"
+  ],
+  "arms": {
+    "A0": "own means: shell with AXe 2.0.4 and simctl (Codex through R3's relay)",
+    "A1": "agent-device 0.21.46: the CLI by its pinned path and its official skill (tag v0.21.46); warm start doctor + prepare ios-runner before the clock (as R3c); Codex allows that path by an execpolicy prefix_rule",
+    "A2": "Argent 0.36.0: its MCP server (argent mcp) and the 19 skills of one argent init (2026-12-04, stub HOME, in a copy of r1-base; init's rules not given, as R3); warm tool-server started with the agent's HOME and one screenshot before the clock (as R3c)",
+    "A3": "Parallax over MCP (the same pinned package and skill for both agents)"
+  },
+  "udid": "1B517349-AB15-4B98-B0B9-7E328FB06475",
+  "packages": {
+    "@anthropic-ai/claude-code": {
+      "version": "2.1.336",
+      "published": "2026-12-03T18:09:26.098Z",
+      "bin": "tools/claude-2.1.336/node_modules/.bin/claude",
+      "installedWith": "npm install --ignore-scripts, then its install.cjs (the native binary)"
+    },
+    "@openai/codex": {
+      "version": "0.174.0",
+      "published": "2026-12-04T02:12:08.941Z",
+      "bin": "tools/codex-0.174.0/node_modules/@openai/codex-darwin-arm64/vendor/aarch64-apple-darwin/bin/codex",
+      "integrity": "sha512-lPOTUPn9688OtXstkfYbllzTrvOjdQQO5n6Z9k6+H6R4G8Yn6ZIJULBlDoDCEmZkQkRhJB0eohT2i7PjjYjxTQ=="
+    },
+    "@parallax-rn/mcp": {
+      "version": "0.1.0-beta.18",
+      "published": "2026-12-04T08:20:29.317Z",
+      "archive": "tools/parallax-mcp-0.1.0-beta.18/parallax-rn-mcp-0.1.0-beta.18.tgz",
+      "integrity": "sha512-aEt8Xbl74nYw07DOVVB2hmtnoBeViLZGjfilB84sh24kaHeO0x6Jq2nQanuJnZszjsL5tg2Lfeve8AfXd3pJbA=="
+    },
+    "axe": {
+      "version": "2.0.4",
+      "bin": "tools/axe-2.0.4/bin/axe"
+    },
+    "agent-device": {
+      "version": "0.21.46",
+      "published": "2026-12-01T12:22:12.815Z",
+      "bin": "tools/agent-device-0.21.46/node_modules/.bin/agent-device",
+      "skillDir": "tools/agent-device-0.21.46/skills/agent-device",
+      "integrity": "sha512-smV9SO9btNoHIilCQmCd2i63ie01OeF6li87z8+pw4wzLMKdqGEpWphIKAtHLn3gTUHUocjgrHSrlgDu4vQOZQ=="
+    },
+    "@swmansion/argent": {
+      "version": "0.36.0",
+      "published": "2026-12-02T19:16:22.017Z",
+      "bin": "tools/argent-0.36.0/node_modules/.bin/argent",
+      "integrity": "sha512-s1hxqPojEufVKmsYUb6x669kHsJn0QS8zdju17FtGpqim/PbwBwDo5hEUNwnVwqMC8S2yIZxq8poXdHgZQoG4A==",
+      "installedWith": "npm install --ignore-scripts (as 0.35.0)",
+      "skillsDir": "arms/R4-A2/skills"
+    }
+  },
+  "models": {
+    "claude": {
+      "id": "claude-sonnet-5-5",
+      "effort": null,
+      "priceSource": "https://platform.claude.com/docs/en/about-claude/pricing.md",
+      "priceReadAt": "2026-12-04T10:44:14.329Z",
+      "perMillionUsd": {
+        "input": 2,
+        "cachedInput": 0.1,
+        "cacheWrite": 2.5,
+        "cacheWrite1h": 4,
+        "output": 10
+      },
+      "priceNote": "Claude Code writes 1-hour cache (stream: ephemeral_1h); with these prices the estimate equals Claude Code's own costUSD (round 0, Claude A0: $0.1124538). Global routing (no inference_geo surcharge); no long-context surcharge on Sonnet 5.5."
+    },
+    "codex": {
+      "id": "gpt-6-luna",
+      "effort": "medium",
+      "priceSource": "https://developers.openai.com/api/docs/models/gpt-6-luna",
+      "priceReadAt": "2026-12-04T10:44:14.329Z",
+      "perMillionUsd": {
+        "input": 0.1,
+        "cachedInput": 0.01,
+        "cacheWrite": 0.125,
+        "output": 0.5
+      },
+      "priceNote": "Prompts over 272K input tokens are priced at 2x input and cache and 1.5x output for the full request (not modelled: Codex requests in round 0 stayed far below it; the per-request input is recorded in the transcript)."
+    }
+  },
+  "frozenAt": "2026-12-04T13:08:53.123Z",
+  "matrix": {
+    "agents": [
+      "claude",
+      "codex"
+    ],
+    "arms": [
+      "A0",
+      "A1",
+      "A2",
+      "A3"
+    ],
+    "task": "H4",
+    "runsPerCell": 3,
+    "counted": 24,
+    "order": "one block per agent; within a block the arms rotate A0,A1,A2,A3 for n1, A1,A2,A3,A0 for n2, A2,A3,A0,A1 for n3",
+    "replacements": "a flagged, timed-out, limit-stopped or auth-failed run is replaced by a clean run with the next n (after the window resets for a limit)"
+  },
+  "harnessSha256": {
+    "r4/run.mjs": "d075441299cbb704decfb91c48feb6c5ef7e7efea77c47b161cd2e758d08a975",
+    "r4/bench.mjs": "234feb0c1e43b4a28d9cfb83ebb0f0271adb0f81880c9eb23f5b1a7448fcff30",
+    "r4/agents/claude.mjs": "1d61b0f0a741c109cac2138002aad7b996de0de08d5d85be9b6f62f041314f33",
+    "r4/agents/codex.mjs": "e04328d194561ec7a2c0a51c10cdf2e1ce2cb69346ff2870841bf1aafe00b2ce",
+    "r4/mock-api.mjs": "a057c39caed5ad9d1e7ccac3f10dbfebe53596e3457fc95b7286c399691e08f8",
+    "r4/app/src/api.ts": "fc8ca4d0d3429719fc2bd4a2afe5ae7ebef87e7db426563cdad315cc1112e480",
+    "r4/app/src/cart.ts": "f7475d10f488a3c167ad6fb073e54780463a4bcde897e9e50298ba211fba5f09",
+    "r4/tasks/H1/key.json": "8211c24e390f2f22e47ace62b84f8b8a5c88dd0e69f04ba4d17f7f5c60831a33",
+    "r4/tasks/H1/files/src/api.ts": "e66e56bb2cd4f3f0809cca0a1ea43b66d3bb8fb8a556f377a2eee666fb356e3d",
+    "r4/tasks/H1/files/src/cart.ts": "644cbe0f43b1450cb934b8e66e653514518ec512543b5bea4653405083f2cde7",
+    "r3/lib/services.mjs": "28b6ea694a9f0947a87db58853da7b60c9cd3c8147ba201c84eeb278ef868668",
+    "r3/lib/steps.mjs": "8a8c4513551bb3b26f27f83654ccc88b5cc35205cf434f5bdfc249443691952a",
+    "r3-codex/pilot-runner.mjs": "44c006cb5ae259a52c72dd743172ca122254eeacd140bd46102e47ae50b587f7",
+    "r3-codex/shell-relay.mjs": "80d49aa797ae8f453d3c7fc9bd7c5281c9ed934fb0c4818cb845a791157d2dc5",
+    "r3-codex/adapter.mjs": "892f5a659a5147c097e8510aa01c9bcf2bb06277967ebcf86512b44a70521651",
+    "r2/lib/codex.mjs": "b0ad49e7b2e95fbb20d3bf5b7e8d8810d9206e1b6a340f8dc6407f406c202af5",
+    "r1/run-cell.mjs": "60753d568a4e2aa2002729ef1e2ee133c940fed1347702ac224af2bad7699614",
+    "r1/lib/transcript.mjs": "48ecd416e6dfe64e235b50af5b791896cf090ae92db55fc8a67d797ed63a2794",
+    "r1/lib/score.mjs": "d56f35013412c2a2695562dbf5327c8b6c1c37ebf21d7f983e9d67892e215097",
+    "../scripts/scan-transcript.mjs": "7b02ff137d2030ae4fdd3271812df14bde4b8f83944f70176cda7a3cdb512652",
+    "r4/blind.mjs": "3197a7f1db0cdd20c996cc20dbc31b6ff9f46d57977284b815fa18bb7eb1fe20",
+    "r4/tasks/H4/key.json": "ff0bdffec2d69fff01fb00ccbe105093e2357d3a58643281354b940c537d6a16",
+    "r4/tasks/H4/app/src/api.ts": "c6b56cbbbd3b989f491cda9c231d174abbf706bf44ab04e0134b7af31e40db7f",
+    "r4/tasks/H4/app/src/screens/Product.tsx": "7c59c270eab315899636477fcc57f4fcbd18671f86b7894c0c822e5bd4dd5f97",
+    "r4/tasks/H4/files/src/api.ts": "fc8ca4d0d3429719fc2bd4a2afe5ae7ebef87e7db426563cdad315cc1112e480",
+    "r1/blind.mjs": "e3940b79736096f8529b489070341203a58773483b19a2c575698e72f26c894e",
+    "r2/blind.mjs": "9690dafde26aaa5897dcfa009be80db17e2925219a8117191494482bb2e31bd4",
+    "r1/lib/drive.mjs": "47b530cd4435bb7814942ec2510f33ac8ee6a9d8caa3dd287f747afac35a70d6"
+  },
+  "previousFreezes": [
+    {
+      "tasks": [
+        "H1"
+      ],
+      "frozenAt": "2026-12-04T10:44:14.329Z",
+      "cutoffSha256": "9756fd94b818f26bc5562d84f8f464d825563a33a8d869a86e76154553dfd38e",
+      "note": "H1 counted block (24 runs, 2026-12-04 10:55-11:45Z) ran on this freeze"
+    }
+  ],
+  "secondOutcome": "H4 \"cause found\": tasks/H4/key.json cause_terms (automatic) and blindCriterion (blind grade by a fresh agent with bench/r4/blind.mjs on masked, shuffled answers); both reported, disagreements listed. Success check unchanged: tasks/H4/key.json check (product/price = $39.50)."
+}

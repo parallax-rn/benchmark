@@ -1,0 +1,226 @@
+{
+  "round": "r4",
+  "cutoffStatus": "FROZEN",
+  "round0": false,
+  "task": "H4",
+  "arm": "A1",
+  "armName": "agent-device (CLI and its skill)",
+  "agent": "codex",
+  "n": 2,
+  "versions": {
+    "agent": "codex-cli 0.174.0",
+    "axe": "v2.0.4",
+    "tool": "0.21.46"
+  },
+  "injectedAfterRun": {},
+  "warmStart": {
+    "bin": "~/ParallaxBench/tools/agent-device-0.21.46/node_modules/.bin/agent-device",
+    "stateDir": "~/ParallaxBench/r4/results/2026-12-04T13-22-45-905Z-H4-A1-codex-n2/agent-device-state",
+    "doctorMs": 718,
+    "prepareMs": 14475,
+    "totalWarmStartMs": 15193,
+    "doctor": {
+      "success": true,
+      "data": {
+        "status": "pass",
+        "summary": "No blockers found.",
+        "kind": "auto",
+        "platform": "ios",
+        "target": "mobile",
+        "targetApp": "com.benchshop.r1",
+        "checks": [
+          {
+            "id": "agent-device",
+            "status": "pass",
+            "summary": "agent-device 0.21.46 using ~/ParallaxBench/r4/results/2026-12-04T13-22-45-905Z-H4-A1-codex-n2/agent-device-state",
+            "evidence": {
+              "version": "0.21.46",
+              "stateDir": "~/ParallaxBench/r4/results/2026-12-04T13-22-45-905Z-H4-A1-codex-n2/agent-device-state"
+            }
+          },
+          {
+            "id": "device",
+            "status": "pass",
+            "summary": "1 iOS device available; 1 booted.",
+            "evidence": {
+              "available": 1,
+              "booted": 1,
+              "byPlatform": {
+                "ios": {
+                  "available": 1,
+                  "booted": 1
+                }
+              }
+            }
+          },
+          {
+            "id": "toolchain",
+            "status": "pass",
+            "summary": "Apple toolchain: Xcode 27.0; xcode-select /Applications/Xcode.app/Contents/Developer.",
+            "evidence": {
+              "selectedPath": "/Applications/Xcode.app/Contents/Developer",
+              "xcodeVersion": "Xcode 27.0"
+            }
+          },
+          {
+            "id": "target-app",
+            "status": "pass",
+            "summary": "Target app is launchable: com.benchshop.r1",
+            "evidence": {
+              "requested": "com.benchshop.r1",
+              "resolved": "com.benchshop.r1"
+            }
+          },
+          {
+            "id": "ios-runner-cache",
+            "status": "pass",
+            "summary": "iOS runner build started in the background; the first open gets faster once it completes",
+            "hint": "Run `agent-device prepare ios-runner` to wait for a fully warmed runner instead."
+          },
+          {
+            "id": "session",
+            "status": "info",
+            "summary": "No active session named cwd:e1b3bee486082495:ios. Doctor will use device inventory only.",
+            "hint": "This is expected before a run. Use open when app foreground state matters."
+          },
+          {
+            "id": "web-agent-browser-processes",
+            "status": "info",
+            "summary": "Managed web backend is not installed; no agent-device-owned browser processes counted.",
+            "evidence": {
+              "stateDir": "~/ParallaxBench/r4/results/2026-12-04T13-22-45-905Z-H4-A1-codex-n2/agent-device-state",
+              "installed": false
+            }
+          }
+        ]
+      }
+    },
+    "prepare": {
+      "success": true,
+      "data": {
+        "action": "ios-runner",
+        "platform": "ios",
+        "deviceId": "1B517349-AB15-4B98-B0B9-7E328FB06475",
+        "deviceName": "iPhone 17 Pro",
+        "kind": "simulator",
+        "durationMs": 14276,
+        "runner": {
+          "runnerMainThreadBusy": false,
+          "currentUptimeMs": 857311346.5106667
+        },
+        "cache": "exact",
+        "artifact": "valid",
+        "buildMs": 0,
+        "connectMs": 9318,
+        "healthCheckMs": 4955,
+        "xctestrunPath": "<tmp>/r4-codex-48IfZY/.agent-device/apple-runner/derived/ios-simulator/cache-f028ce18ac567949/Build/Products-2fca603c/AgentDeviceRunner_AgentDeviceRunnerUITests_iphonesimulator27.0-arm64.xctestrun",
+        "timing": {
+          "totalMs": 14276,
+          "additiveParts": {
+            "buildMs": 0,
+            "connectAfterBuildMs": 9318,
+            "healthCheckMs": 4955
+          },
+          "containment": {
+            "connectMs": [
+              "buildMs"
+            ],
+            "healthCheckMs": []
+          },
+          "note": "Top-level prepare timing fields are diagnostic and may overlap; use timing.additiveParts for additive wall-clock phases."
+        },
+        "message": "Prepared Apple runner: iPhone 17 Pro"
+      }
+    }
+  },
+  "model": "gpt-6-luna",
+  "effort": "medium",
+  "price": {
+    "input": 0.1,
+    "cachedInput": 0.01,
+    "cacheWrite": 0.125,
+    "output": 0.5,
+    "source": "https://developers.openai.com/api/docs/models/gpt-6-luna",
+    "readAt": "2026-12-04T10:44:14.329Z"
+  },
+  "device": {
+    "name": "iPhone 17 Pro",
+    "state": "Booted",
+    "udid": "1B517349-AB15-4B98-B0B9-7E328FB06475"
+  },
+  "wallMs": 108424,
+  "exitCode": 0,
+  "timedOut": false,
+  "deviceHubOpened": false,
+  "inputFlagAfterRun": "com.apple.coredevice.dtuhidd.active 0",
+  "launchAttempts": {
+    "beforeRun": 1,
+    "beforeCheck": 1
+  },
+  "kept": null,
+  "agentVersion": null,
+  "modelSeen": null,
+  "mcpServers": [],
+  "finalText": "The detail screen’s product data had an invalid price, so the shared formatter displayed a dash even though the catalog had the correct value. I passed the catalog price into the detail route and made the screen use it when the detail price is invalid. After reloading and reopening Desk lamp, the running app showed `$39.50`.",
+  "isError": false,
+  "durationMs": 89554,
+  "toolCalls": 23,
+  "byTool": {
+    "Bash": 20,
+    "Edit": 3
+  },
+  "edits": [
+    {
+      "t": 1796390649984,
+      "tool": "Edit",
+      "file": "~/ParallaxBench/r4-run/src/routes.ts"
+    },
+    {
+      "t": 1796390649984,
+      "tool": "Edit",
+      "file": "~/ParallaxBench/r4-run/src/screens/Product.tsx"
+    },
+    {
+      "t": 1796390649984,
+      "tool": "Edit",
+      "file": "~/ParallaxBench/r4-run/src/screens/Products.tsx"
+    }
+  ],
+  "checkedAfterEdit": true,
+  "tokens": {
+    "input": 41142,
+    "cacheRead": 383488,
+    "cacheCreate": 0,
+    "output": 3178,
+    "reasoning": 564
+  },
+  "estimateUsd": 0.009538079999999999,
+  "reportedUsd": null,
+  "limitHit": false,
+  "limitText": null,
+  "usage": {
+    "five_hour": {
+      "first": 6,
+      "last": 6
+    },
+    "seven_day": {
+      "first": 1,
+      "last": 1
+    }
+  },
+  "tscOk": true,
+  "flags": [],
+  "outcome": 3,
+  "causeAuto": false,
+  "fixed": true,
+  "confidentWrong": false,
+  "counts": true,
+  "crashReports": {
+    "before": 0,
+    "after": 0
+  },
+  "foreignBootedAfter": 0,
+  "authFailed": false,
+  "causeBlind": false,
+  "causeBlindNote": "invalid price, fallback"
+}

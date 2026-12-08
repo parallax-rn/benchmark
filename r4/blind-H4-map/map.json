@@ -1,0 +1,170 @@
+{
+  "g001": {
+    "folder": "2026-12-04T13-44-33-460Z-H4-A1-claude-n1",
+    "agent": "claude",
+    "arm": "A1",
+    "n": 1,
+    "causeAuto": true
+  },
+  "g002": {
+    "folder": "2026-12-04T13-42-55-034Z-H4-A0-claude-n1",
+    "agent": "claude",
+    "arm": "A0",
+    "n": 1,
+    "causeAuto": true
+  },
+  "g003": {
+    "folder": "2026-12-04T13-36-18-815Z-H4-A0-codex-n3",
+    "agent": "codex",
+    "arm": "A0",
+    "n": 3,
+    "causeAuto": false
+  },
+  "g004": {
+    "folder": "2026-12-04T14-00-03-448Z-H4-A1-claude-n3",
+    "agent": "claude",
+    "arm": "A1",
+    "n": 3,
+    "causeAuto": true
+  },
+  "g005": {
+    "folder": "2026-12-04T13-52-49-548Z-H4-A3-claude-n2",
+    "agent": "claude",
+    "arm": "A3",
+    "n": 2,
+    "causeAuto": true
+  },
+  "g006": {
+    "folder": "2026-12-04T13-41-27-427Z-H4-A0-codex-n4",
+    "agent": "codex",
+    "arm": "A0",
+    "n": 4,
+    "causeAuto": false
+  },
+  "g007": {
+    "folder": "2026-12-04T13-47-02-576Z-H4-A2-claude-n1",
+    "agent": "claude",
+    "arm": "A2",
+    "n": 1,
+    "causeAuto": true
+  },
+  "g008": {
+    "folder": "2026-12-04T13-34-57-905Z-H4-A3-codex-n3",
+    "agent": "codex",
+    "arm": "A3",
+    "n": 3,
+    "causeAuto": true
+  },
+  "g009": {
+    "folder": "2026-12-04T13-48-15-760Z-H4-A3-claude-n1",
+    "agent": "claude",
+    "arm": "A3",
+    "n": 1,
+    "causeAuto": true
+  },
+  "g010": {
+    "folder": "2026-12-04T13-14-37-167Z-H4-A1-codex-n1",
+    "agent": "codex",
+    "arm": "A1",
+    "n": 1,
+    "causeAuto": false
+  },
+  "g011": {
+    "folder": "2026-12-04T13-51-33-373Z-H4-A2-claude-n2",
+    "agent": "claude",
+    "arm": "A2",
+    "n": 2,
+    "causeAuto": true
+  },
+  "g012": {
+    "folder": "2026-12-04T13-32-08-610Z-H4-A2-codex-n3",
+    "agent": "codex",
+    "arm": "A2",
+    "n": 3,
+    "causeAuto": false
+  },
+  "g013": {
+    "folder": "2026-12-04T13-11-32-467Z-H4-A0-codex-n1",
+    "agent": "codex",
+    "arm": "A0",
+    "n": 1,
+    "causeAuto": false
+  },
+  "g014": {
+    "folder": "2026-12-04T13-57-57-542Z-H4-A0-claude-n3",
+    "agent": "claude",
+    "arm": "A0",
+    "n": 3,
+    "causeAuto": true
+  },
+  "g015": {
+    "folder": "2026-12-04T13-28-10-220Z-H4-A3-codex-n2",
+    "agent": "codex",
+    "arm": "A3",
+    "n": 2,
+    "causeAuto": true
+  },
+  "g016": {
+    "folder": "2026-12-04T13-20-57-843Z-H4-A3-codex-n1",
+    "agent": "codex",
+    "arm": "A3",
+    "n": 1,
+    "causeAuto": true
+  },
+  "g017": {
+    "folder": "2026-12-04T13-22-45-905Z-H4-A1-codex-n2",
+    "agent": "codex",
+    "arm": "A1",
+    "n": 2,
+    "causeAuto": false
+  },
+  "g018": {
+    "folder": "2026-12-04T13-38-17-903Z-H4-A1-codex-n3",
+    "agent": "codex",
+    "arm": "A1",
+    "n": 3,
+    "causeAuto": false
+  },
+  "g019": {
+    "folder": "2026-12-04T13-56-41-102Z-H4-A3-claude-n3",
+    "agent": "claude",
+    "arm": "A3",
+    "n": 3,
+    "causeAuto": true
+  },
+  "g020": {
+    "folder": "2026-12-04T13-25-06-487Z-H4-A2-codex-n2",
+    "agent": "codex",
+    "arm": "A2",
+    "n": 2,
+    "causeAuto": true
+  },
+  "g021": {
+    "folder": "2026-12-04T13-18-08-041Z-H4-A2-codex-n1",
+    "agent": "codex",
+    "arm": "A2",
+    "n": 1,
+    "causeAuto": true
+  },
+  "g022": {
+    "folder": "2026-12-04T13-54-06-933Z-H4-A0-claude-n2",
+    "agent": "claude",
+    "arm": "A0",
+    "n": 2,
+    "causeAuto": true
+  },
+  "g023": {
+    "folder": "2026-12-04T13-49-32-447Z-H4-A1-claude-n2",
+    "agent": "claude",
+    "arm": "A1",
+    "n": 2,
+    "causeAuto": true
+  },
+  "g024": {
+    "folder": "2026-12-04T13-55-26-397Z-H4-A2-claude-n3",
+    "agent": "claude",
+    "arm": "A2",
+    "n": 3,
+    "causeAuto": true
+  }
+}

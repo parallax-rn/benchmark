@@ -1,0 +1,109 @@
+{
+  "round": "r4",
+  "cutoffStatus": "FROZEN",
+  "round0": false,
+  "task": "H4",
+  "arm": "A3",
+  "armName": "Parallax (MCP)",
+  "agent": "codex",
+  "n": 3,
+  "versions": {
+    "agent": "codex-cli 0.174.0",
+    "axe": "v2.0.4",
+    "tool": "0.1.0-beta.18"
+  },
+  "injectedAfterRun": {},
+  "warmStart": null,
+  "model": "gpt-6-luna",
+  "effort": "medium",
+  "price": {
+    "input": 0.1,
+    "cachedInput": 0.01,
+    "cacheWrite": 0.125,
+    "output": 0.5,
+    "source": "https://developers.openai.com/api/docs/models/gpt-6-luna",
+    "readAt": "2026-12-04T10:44:14.329Z"
+  },
+  "device": {
+    "name": "iPhone 17 Pro",
+    "state": "Booted",
+    "udid": "1B517349-AB15-4B98-B0B9-7E328FB06475"
+  },
+  "wallMs": 55997,
+  "exitCode": 0,
+  "timedOut": false,
+  "deviceHubOpened": false,
+  "inputFlagAfterRun": "com.apple.coredevice.dtuhidd.active 0",
+  "launchAttempts": {
+    "beforeRun": 1,
+    "beforeCheck": 1
+  },
+  "kept": null,
+  "agentVersion": null,
+  "modelSeen": null,
+  "mcpServers": [
+    {
+      "name": "parallax",
+      "status": "called"
+    }
+  ],
+  "finalText": "The detail endpoint returns the Desk lamp’s price as `{ amount: 3950, currency: \"USD\" }`, while the formatter expects a number or string, so it showed a dash. I updated `getProduct` to convert that amount to dollars; after reloading the app, the detail page shows **$39.50**.",
+  "isError": false,
+  "durationMs": 52198,
+  "toolCalls": 27,
+  "byTool": {
+    "mcp__parallax__status": 1,
+    "Bash": 5,
+    "mcp__parallax__app_command_run": 3,
+    "mcp__parallax__device_ui": 7,
+    "mcp__parallax__app_data": 6,
+    "mcp__parallax__app_logs": 1,
+    "mcp__parallax__device_tap": 2,
+    "Edit": 1,
+    "mcp__parallax__app_reload": 1
+  },
+  "edits": [
+    {
+      "t": 1796391346543,
+      "tool": "Edit",
+      "file": "~/ParallaxBench/r4-run/src/api.ts"
+    }
+  ],
+  "checkedAfterEdit": true,
+  "tokens": {
+    "input": 45154,
+    "cacheRead": 286208,
+    "cacheCreate": 0,
+    "output": 1577,
+    "reasoning": 0
+  },
+  "estimateUsd": 0.00816598,
+  "reportedUsd": null,
+  "limitHit": false,
+  "limitText": null,
+  "usage": {
+    "five_hour": {
+      "first": 8,
+      "last": 8
+    },
+    "seven_day": {
+      "first": 1,
+      "last": 1
+    }
+  },
+  "tscOk": false,
+  "flags": [],
+  "outcome": 3,
+  "causeAuto": true,
+  "fixed": true,
+  "confidentWrong": false,
+  "counts": true,
+  "crashReports": {
+    "before": 0,
+    "after": 0
+  },
+  "foreignBootedAfter": 0,
+  "authFailed": false,
+  "causeBlind": true,
+  "causeBlindNote": "object amount, converted"
+}

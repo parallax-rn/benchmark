@@ -1,0 +1,8 @@
+{"t":1796392044886,"tool":"mcp__argent__screenshot","error":false,"input":{"udid":"1B517349-AB15-4B98-B0B9-7E328FB06475"}}
+{"t":1796392047554,"tool":"mcp__argent__run-sequence","error":false,"input":{"udid":"1B517349-AB15-4B98-B0B9-7E328FB06475","steps":[{"tool":"gesture-tap","args":{"x":0.5,"y":0.18}},{"tool":"gesture-tap","args":{"x":0.5,"y":0.2}}]}}
+{"t":1796392050858,"tool":"mcp__argent__gesture-tap","error":false,"input":{"udid":"1B517349-AB15-4B98-B0B9-7E328FB06475","x":0.2,"y":0.16}}
+{"t":1796392058354,"tool":"mcp__argent__debugger-connect","error":false,"input":{"device_id":"1B517349-AB15-4B98-B0B9-7E328FB06475","port":8096}}
+{"t":1796392060301,"tool":"mcp__argent__debugger-evaluate","error":false,"input":{"device_id":"1B517349-AB15-4B98-B0B9-7E328FB06475","port":8096,"expression":"fetch('http://127.0.0.1:8797/products/p1').then(r=>r.text())"}}
+{"t":1796392067217,"tool":"mcp__argent__restart-app","error":false,"input":{"udid":"1B517349-AB15-4B98-B0B9-7E328FB06475","bundleId":"com.benchshop.r1"}}
+{"t":1796392067957,"tool":"mcp__argent__run-sequence","error":false,"input":{"udid":"1B517349-AB15-4B98-B0B9-7E328FB06475","steps":[{"tool":"gesture-tap","args":{"x":0.5,"y":0.18}},{"tool":"gesture-tap","args":{"x":0.2,"y":0.16}}],"delayMs":"1500"}}
+{"t":1796392072185,"tool":"mcp__argent__gesture-tap","error":false,"input":{"udid":"1B517349-AB15-4B98-B0B9-7E328FB06475","x":0.2,"y":0.16}}

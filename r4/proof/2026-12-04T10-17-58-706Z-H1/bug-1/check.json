@@ -1,0 +1,39 @@
+{
+  "pass": false,
+  "log": [
+    {
+      "step": {
+        "open": "Product",
+        "params": {
+          "id": "p1"
+        }
+      },
+      "ok": true
+    },
+    {
+      "step": {
+        "tap": "product/add"
+      },
+      "ok": true
+    },
+    {
+      "step": {
+        "wait": 1500
+      },
+      "ok": true
+    },
+    {
+      "step": {
+        "open": "Cart"
+      },
+      "ok": true
+    },
+    {
+      "step": {
+        "expectVisible": "cart/row/p1"
+      },
+      "ok": false,
+      "got": "missing"
+    }
+  ]
+}

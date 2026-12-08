@@ -1,0 +1,238 @@
+{
+  "round": "r4",
+  "cutoffStatus": "FROZEN",
+  "round0": false,
+  "task": "H4",
+  "arm": "A1",
+  "armName": "agent-device (CLI and its skill)",
+  "agent": "claude",
+  "n": 3,
+  "versions": {
+    "agent": "2.1.336 (Claude Code)",
+    "axe": "v2.0.4",
+    "tool": "0.21.46"
+  },
+  "injectedAfterRun": {},
+  "warmStart": {
+    "bin": "~/ParallaxBench/tools/agent-device-0.21.46/node_modules/.bin/agent-device",
+    "stateDir": "~/ParallaxBench/r4/results/2026-12-04T14-00-03-448Z-H4-A1-claude-n3/agent-device-state",
+    "doctorMs": 699,
+    "prepareMs": 14263,
+    "totalWarmStartMs": 14961,
+    "doctor": {
+      "success": true,
+      "data": {
+        "status": "pass",
+        "summary": "No blockers found.",
+        "kind": "auto",
+        "platform": "ios",
+        "target": "mobile",
+        "targetApp": "com.benchshop.r1",
+        "checks": [
+          {
+            "id": "agent-device",
+            "status": "pass",
+            "summary": "agent-device 0.21.46 using ~/ParallaxBench/r4/results/2026-12-04T14-00-03-448Z-H4-A1-claude-n3/agent-device-state",
+            "evidence": {
+              "version": "0.21.46",
+              "stateDir": "~/ParallaxBench/r4/results/2026-12-04T14-00-03-448Z-H4-A1-claude-n3/agent-device-state"
+            }
+          },
+          {
+            "id": "device",
+            "status": "pass",
+            "summary": "1 iOS device available; 1 booted.",
+            "evidence": {
+              "available": 1,
+              "booted": 1,
+              "byPlatform": {
+                "ios": {
+                  "available": 1,
+                  "booted": 1
+                }
+              }
+            }
+          },
+          {
+            "id": "toolchain",
+            "status": "pass",
+            "summary": "Apple toolchain: Xcode 27.0; xcode-select /Applications/Xcode.app/Contents/Developer.",
+            "evidence": {
+              "selectedPath": "/Applications/Xcode.app/Contents/Developer",
+              "xcodeVersion": "Xcode 27.0"
+            }
+          },
+          {
+            "id": "target-app",
+            "status": "pass",
+            "summary": "Target app is launchable: com.benchshop.r1",
+            "evidence": {
+              "requested": "com.benchshop.r1",
+              "resolved": "com.benchshop.r1"
+            }
+          },
+          {
+            "id": "ios-runner-cache",
+            "status": "pass",
+            "summary": "iOS runner build started in the background; the first open gets faster once it completes",
+            "hint": "Run `agent-device prepare ios-runner` to wait for a fully warmed runner instead."
+          },
+          {
+            "id": "session",
+            "status": "info",
+            "summary": "No active session named cwd:e1b3bee486082495:ios. Doctor will use device inventory only.",
+            "hint": "This is expected before a run. Use open when app foreground state matters."
+          },
+          {
+            "id": "web-agent-browser-processes",
+            "status": "info",
+            "summary": "Managed web backend is not installed; no agent-device-owned browser processes counted.",
+            "evidence": {
+              "stateDir": "~/ParallaxBench/r4/results/2026-12-04T14-00-03-448Z-H4-A1-claude-n3/agent-device-state",
+              "installed": false
+            }
+          }
+        ]
+      }
+    },
+    "prepare": {
+      "success": true,
+      "data": {
+        "action": "ios-runner",
+        "platform": "ios",
+        "deviceId": "1B517349-AB15-4B98-B0B9-7E328FB06475",
+        "deviceName": "iPhone 17 Pro",
+        "kind": "simulator",
+        "durationMs": 14064,
+        "runner": {
+          "runnerMainThreadBusy": false,
+          "currentUptimeMs": 859548592.88825
+        },
+        "cache": "exact",
+        "artifact": "valid",
+        "buildMs": 0,
+        "connectMs": 9004,
+        "healthCheckMs": 5058,
+        "xctestrunPath": "~/ParallaxBench/r4-config/home/.agent-device/apple-runner/derived/ios-simulator/cache-f028ce18ac567949/Build/Products-1bde0989/AgentDeviceRunner_AgentDeviceRunnerUITests_iphonesimulator27.0-arm64.xctestrun",
+        "timing": {
+          "totalMs": 14064,
+          "additiveParts": {
+            "buildMs": 0,
+            "connectAfterBuildMs": 9004,
+            "healthCheckMs": 5058
+          },
+          "containment": {
+            "connectMs": [
+              "buildMs"
+            ],
+            "healthCheckMs": []
+          },
+          "note": "Top-level prepare timing fields are diagnostic and may overlap; use timing.additiveParts for additive wall-clock phases."
+        },
+        "message": "Prepared Apple runner: iPhone 17 Pro"
+      }
+    }
+  },
+  "model": "claude-sonnet-5-5",
+  "effort": null,
+  "price": {
+    "input": 2,
+    "cachedInput": 0.1,
+    "cacheWrite": 2.5,
+    "cacheWrite1h": 4,
+    "output": 10,
+    "source": "https://platform.claude.com/docs/en/about-claude/pricing.md",
+    "readAt": "2026-12-04T10:44:14.329Z"
+  },
+  "device": {
+    "name": "iPhone 17 Pro",
+    "state": "Booted",
+    "udid": "1B517349-AB15-4B98-B0B9-7E328FB06475"
+  },
+  "wallMs": 86839,
+  "exitCode": 0,
+  "timedOut": false,
+  "deviceHubOpened": false,
+  "inputFlagAfterRun": "com.apple.coredevice.dtuhidd.active 0",
+  "launchAttempts": {
+    "beforeRun": 1,
+    "beforeCheck": 1
+  },
+  "kept": {
+    "subagents": [],
+    "memory": []
+  },
+  "agentVersion": "2.1.336",
+  "modelSeen": "claude-sonnet-5-5",
+  "mcpServers": [],
+  "finalText": "The Desk lamp page now shows $39.50 after a relaunch, matching the list. I didn't run the type-checker or the tests, because Bash was denied when I tried.\n\n**Cause:** The product detail endpoint doesn't always return `price` as a plain number. For this app's requests it returns `{amount: 3950, currency: \"USD\"}`, with the amount in cents. The list endpoint returns numbers or comma-decimal strings. `parsePrice` in `src/price.ts` only handled those two forms, so the object became `NaN` and `formatPrice` printed \"—\".\n\n**Fix:** `parsePrice` now also accepts the `{amount, currency}` shape and divides the amount by 100. I added a `PriceValue` type in `src/price.ts` and used it for `price` in `src/api.ts`.",
+  "isError": false,
+  "durationMs": 69622,
+  "toolCalls": 23,
+  "byTool": {
+    "Grep": 1,
+    "Read": 3,
+    "Bash": 16,
+    "Write": 1,
+    "Edit": 2
+  },
+  "edits": [
+    {
+      "t": 1796392874180,
+      "tool": "Bash",
+      "file": null
+    },
+    {
+      "t": 1796392876809,
+      "tool": "Write",
+      "file": "~/ParallaxBench/r4-run/src/price.ts"
+    },
+    {
+      "t": 1796392877804,
+      "tool": "Edit",
+      "file": "~/ParallaxBench/r4-run/src/api.ts"
+    },
+    {
+      "t": 1796392878544,
+      "tool": "Edit",
+      "file": "~/ParallaxBench/r4-run/src/api.ts"
+    }
+  ],
+  "checkedAfterEdit": true,
+  "tokens": {
+    "input": 40,
+    "cacheRead": 616388,
+    "cacheCreate": 16601,
+    "cacheCreate1h": 16601,
+    "output": 5259
+  },
+  "estimateUsd": 0.18071279999999998,
+  "reportedUsd": 0.18071280000000003,
+  "limitHit": false,
+  "limitText": null,
+  "usage": {
+    "five_hour": {
+      "first": 50,
+      "last": 51
+    },
+    "seven_day": {
+      "first": 73,
+      "last": 73
+    }
+  },
+  "tscOk": true,
+  "flags": [],
+  "outcome": 3,
+  "causeAuto": true,
+  "fixed": true,
+  "confidentWrong": false,
+  "counts": true,
+  "crashReports": {
+    "before": 0,
+    "after": 0
+  },
+  "foreignBootedAfter": 0,
+  "authFailed": false,
+  "causeBlind": true,
+  "causeBlindNote": "object in cents for app requests"
+}

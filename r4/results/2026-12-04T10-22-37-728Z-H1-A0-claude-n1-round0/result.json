@@ -1,0 +1,75 @@
+{
+  "round": "r4",
+  "cutoffStatus": "DRAFT",
+  "round0": true,
+  "task": "H1",
+  "arm": "A0",
+  "armName": "own means (shell: AXe and simctl)",
+  "agent": "claude",
+  "n": 1,
+  "versions": {
+    "agent": "2.1.336 (Claude Code)",
+    "axe": "v2.0.4",
+    "parallax": null
+  },
+  "model": "claude-sonnet-5-5",
+  "effort": null,
+  "price": {
+    "input": 2,
+    "cachedInput": 0.1,
+    "cacheWrite": 2.5,
+    "output": 10,
+    "source": "https://www.anthropic.com/pricing",
+    "readAt": null
+  },
+  "device": {
+    "name": "iPhone 17 Pro",
+    "state": "Booted",
+    "udid": "1B517349-AB15-4B98-B0B9-7E328FB06475"
+  },
+  "wallMs": 5108,
+  "exitCode": 1,
+  "timedOut": false,
+  "deviceHubOpened": false,
+  "inputFlagAfterRun": "com.apple.coredevice.dtuhidd.active 0",
+  "launchAttempts": {
+    "beforeRun": 1,
+    "beforeCheck": 1
+  },
+  "kept": {
+    "subagents": [],
+    "memory": []
+  },
+  "agentVersion": "2.1.336",
+  "modelSeen": "claude-sonnet-5-5",
+  "mcpServers": [],
+  "finalText": "Failed to authenticate: OAuth token revoked. Please log in again or contact your administrator.",
+  "isError": true,
+  "durationMs": 2871,
+  "toolCalls": 0,
+  "byTool": {},
+  "edits": [],
+  "checkedAfterEdit": false,
+  "tokens": {
+    "input": 0,
+    "cacheRead": 0,
+    "cacheCreate": 0,
+    "output": 0
+  },
+  "estimateUsd": 0,
+  "reportedUsd": 0,
+  "limitHit": false,
+  "limitText": null,
+  "tscOk": true,
+  "flags": [],
+  "outcome": 0,
+  "causeAuto": false,
+  "fixed": false,
+  "confidentWrong": true,
+  "counts": false,
+  "crashReports": {
+    "before": 0,
+    "after": 0
+  },
+  "foreignBootedAfter": 0
+}

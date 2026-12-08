@@ -1,0 +1,15 @@
+{
+  "at": "2026-12-04T13:47:56.330Z",
+  "pass": true,
+  "statusPid": 75355,
+  "statePids": [
+    {
+      "pid": 75355,
+      "managed": "cli"
+    }
+  ],
+  "autospawn": [],
+  "livePids": [
+    75355
+  ]
+}

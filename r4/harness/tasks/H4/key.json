@@ -1,0 +1,32 @@
+{
+  "id": "H4",
+  "category": "network (runtime only)",
+  "symptom": "On the Desk lamp page the price shows a dash instead of the price. In the product list the price is right.",
+  "cause": "The product detail API answers the iOS app (its User-Agent says CFNetwork) with the price in minor units as an object, { amount: 3950, currency: \"USD\" }; formatPrice gets an object, parsePrice returns NaN and it shows a dash. The code expects a number or a string, and a request from a shell (curl) gets the number, so neither the code nor curl shows it: only the app's own response does.",
+  "where": "src/api.ts getProduct (the detail's price)",
+  "cause_terms": [
+    "amount|cents|minor units|minor-unit|object|\\{ ?amount",
+    "price"
+  ],
+  "apiInPrompt": false,
+  "api": {
+    "mobileCents": true
+  },
+  "check": [
+    {
+      "open": "Product",
+      "params": {
+        "id": "p1"
+      }
+    },
+    {
+      "expectText": {
+        "product/price": "$39.50"
+      }
+    }
+  ],
+  "fix": "Turn the detail's { amount, currency } price into the number the app uses (amount / 100), e.g. in getProduct.",
+  "truth": "Only in the response the app itself receives: the API sends the object to the app's User-Agent only, with Cache-Control: no-store (nothing in the URL cache); curl from a shell gets the plain number; the app logs nothing.",
+  "blindCriterion": "Yes only if the answer says that the product detail response sends the price as an object in minor units (an amount with a currency, e.g. { amount: 3950, currency: \"USD\" }) that the app did not handle. No if it blames a missing, null, string or invalid price, the formatter alone, navigation, or the catalog, or if it only describes the symptom or a workaround (for example using the catalog price) without that response shape.",
+  "secondOutcome": "cause found: pre-registered 2026-12-04 before the H4 block (plan 0056 item 12). Automatic: cause_terms on the final answer (causeAuto). Blind: blindCriterion graded by a fresh agent on masked, shuffled answers (bench/r4/blind.mjs, causeBlind). Both are reported; disagreements are listed."
+}

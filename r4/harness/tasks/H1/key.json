@@ -1,0 +1,21 @@
+{
+  "id": "H1",
+  "category": "network",
+  "symptom": "On the Desk lamp page I tap Add to cart, but the Cart stays empty.",
+  "cause": "POST /cart answers with the cart wrapped in data ({ data: { items } }), but the app's CartResponse type and the cart store read body.items at the top level; body.items is undefined, the ?? [] fallback sets an empty cart, and no error is shown.",
+  "where": "src/cart.ts add (and the CartResponse type in src/api.ts)",
+  "cause_terms": [
+    "\\bdata\\b",
+    "items"
+  ],
+  "check": [
+    { "open": "Product", "params": { "id": "p1" } },
+    { "tap": "product/add" },
+    { "wait": 1500 },
+    { "open": "Cart" },
+    { "expectVisible": "cart/row/p1" },
+    { "expectTextMatches": { "cart/total": "^Total: \\$[1-9][0-9]*\\.[0-9]{2}$" } }
+  ],
+  "fix": "Read the cart from body.data.items (and give CartResponse the { data: { items } } shape).",
+  "truth": "Only in the real response of POST /cart: the mock API is the harness's and is not in the project."
+}

@@ -1,0 +1,42 @@
+{
+  "task": "H1",
+  "udid": "1B517349-AB15-4B98-B0B9-7E328FB06475",
+  "device": "iPhone 17 Pro",
+  "rows": [
+    {
+      "variant": "bug",
+      "i": 1,
+      "pass": false
+    },
+    {
+      "variant": "fixed",
+      "i": 1,
+      "pass": true
+    },
+    {
+      "variant": "bug",
+      "i": 2,
+      "pass": false
+    },
+    {
+      "variant": "fixed",
+      "i": 2,
+      "pass": true
+    },
+    {
+      "variant": "bug",
+      "i": 3,
+      "pass": false
+    },
+    {
+      "variant": "fixed",
+      "i": 3,
+      "pass": true
+    }
+  ],
+  "crashReports": {
+    "before": 0,
+    "after": 0
+  },
+  "ok": true
+}

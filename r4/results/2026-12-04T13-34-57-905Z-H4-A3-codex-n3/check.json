@@ -1,0 +1,30 @@
+{
+  "pass": true,
+  "log": [
+    {
+      "step": {
+        "open": "Product",
+        "params": {
+          "id": "p1"
+        }
+      },
+      "ok": true
+    },
+    {
+      "step": {
+        "expectText": {
+          "product/price": "$39.50"
+        }
+      },
+      "ok": true,
+      "got": [
+        {
+          "id": "product/price",
+          "want": "$39.50",
+          "ok": true,
+          "got": "$39.50"
+        }
+      ]
+    }
+  ]
+}

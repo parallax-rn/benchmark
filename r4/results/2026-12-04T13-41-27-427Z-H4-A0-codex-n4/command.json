@@ -1,0 +1,18 @@
+{
+  "bin": "~/ParallaxBench/tools/codex-0.174.0/node_modules/@openai/codex-darwin-arm64/vendor/aarch64-apple-darwin/bin/codex",
+  "args": [
+    "exec",
+    "--json",
+    "--model",
+    "gpt-6-luna",
+    "--config",
+    "model_reasoning_effort=\"medium\"",
+    "--sandbox",
+    "workspace-write",
+    "--skip-git-repo-check",
+    "-c",
+    "approval_policy=\"never\"",
+    "-"
+  ],
+  "stdin": "<prompt>"
+}

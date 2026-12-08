@@ -1,0 +1,4 @@
+{"t":1796384278815,"tool":"mcp__parallax__app_reload","error":false,"input":{}}
+{"t":1796384284681,"tool":"mcp__parallax__app_command_run","error":false,"input":{"name":"navigate","args":{"screen":"Product","params":{"id":"p1"}}}}
+{"t":1796384286050,"tool":"mcp__parallax__device_tap","error":false,"input":{"id":"product/add"}}
+{"t":1796384286220,"tool":"mcp__parallax__device_ui","error":false,"input":{"filter":"In cart"}}

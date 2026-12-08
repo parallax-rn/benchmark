@@ -1,0 +1,16 @@
+{"t":1796383566318,"tool":"mcp__argent__describe","error":false,"input":{"udid":"1B517349-AB15-4B98-B0B9-7E328FB06475"}}
+{"t":1796383570424,"tool":"mcp__argent__gesture-tap","error":false,"input":{"udid":"1B517349-AB15-4B98-B0B9-7E328FB06475","x":0.5,"y":0.18}}
+{"t":1796383574332,"tool":"mcp__argent__await-screen-idle","error":false,"input":{"udid":"1B517349-AB15-4B98-B0B9-7E328FB06475","timeoutMs":10000}}
+{"t":1796383577460,"tool":"mcp__argent__describe","error":false,"input":{"udid":"1B517349-AB15-4B98-B0B9-7E328FB06475"}}
+{"t":1796383581406,"tool":"mcp__argent__gesture-tap","error":false,"input":{"udid":"1B517349-AB15-4B98-B0B9-7E328FB06475","x":0.5,"y":0.16}}
+{"t":1796383584572,"tool":"mcp__argent__gesture-tap","error":false,"input":{"udid":"1B517349-AB15-4B98-B0B9-7E328FB06475","x":0.5,"y":0.39}}
+{"t":1796383589952,"tool":"mcp__argent__debugger-status","error":false,"input":{"device_id":"1B517349-AB15-4B98-B0B9-7E328FB06475","port":8096}}
+{"t":1796383598969,"tool":"mcp__argent__debugger-log-registry","error":false,"input":{"device_id":"1B517349-AB15-4B98-B0B9-7E328FB06475","port":8096,"tail":20}}
+{"t":1796383615354,"tool":"mcp__argent__debugger-reload-metro","error":false,"input":{"device_id":"1B517349-AB15-4B98-B0B9-7E328FB06475","port":8096}}
+{"t":1796383618672,"tool":"mcp__argent__describe","error":false,"input":{"udid":"1B517349-AB15-4B98-B0B9-7E328FB06475"}}
+{"t":1796383622924,"tool":"mcp__argent__gesture-tap","error":false,"input":{"udid":"1B517349-AB15-4B98-B0B9-7E328FB06475","x":0.5,"y":0.18}}
+{"t":1796383627017,"tool":"mcp__argent__gesture-tap","error":false,"input":{"udid":"1B517349-AB15-4B98-B0B9-7E328FB06475","x":0.5,"y":0.16}}
+{"t":1796383630245,"tool":"mcp__argent__gesture-tap","error":false,"input":{"udid":"1B517349-AB15-4B98-B0B9-7E328FB06475","x":0.5,"y":0.39}}
+{"t":1796383633826,"tool":"mcp__argent__gesture-tap","error":false,"input":{"udid":"1B517349-AB15-4B98-B0B9-7E328FB06475","x":0.5,"y":0.54}}
+{"t":1796383637731,"tool":"mcp__argent__gesture-tap","error":false,"input":{"udid":"1B517349-AB15-4B98-B0B9-7E328FB06475","x":0.14,"y":0.095}}
+{"t":1796383640647,"tool":"mcp__argent__gesture-tap","error":false,"input":{"udid":"1B517349-AB15-4B98-B0B9-7E328FB06475","x":0.5,"y":0.31}}

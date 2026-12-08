@@ -1,0 +1,14 @@
+{"t":1796388678611,"tool":"mcp__parallax__status","error":false,"input":{}}
+{"t":1796388678611,"tool":"mcp__parallax__device_ui","error":false,"input":{"device":"1B517349-AB15-4B98-B0B9-7E328FB06475"}}
+{"t":1796388683335,"tool":"mcp__parallax__app_command_run","error":false,"input":{"name":"navigate","args":{"screen":"Products"},"device":"1B517349-AB15-4B98-B0B9-7E328FB06475"}}
+{"t":1796388687924,"tool":"mcp__parallax__device_ui","error":false,"input":{"device":"1B517349-AB15-4B98-B0B9-7E328FB06475"}}
+{"t":1796388693286,"tool":"mcp__parallax__app_data","error":false,"input":{"source":"network","device":"1B517349-AB15-4B98-B0B9-7E328FB06475","limit":20,"body":true}}
+{"t":1796388693326,"tool":"mcp__parallax__device_tap","error":false,"input":{"device":"1B517349-AB15-4B98-B0B9-7E328FB06475","id":"row/p1"}}
+{"t":1796388698116,"tool":"mcp__parallax__app_data","error":false,"input":{"source":"network","device":"1B517349-AB15-4B98-B0B9-7E328FB06475","limit":20,"body":true}}
+{"t":1796388698116,"tool":"mcp__parallax__device_ui","error":false,"input":{"device":"1B517349-AB15-4B98-B0B9-7E328FB06475"}}
+{"t":1796388700518,"tool":"mcp__parallax__app_data","error":false,"input":{"source":"network","id":"r4","device":"1B517349-AB15-4B98-B0B9-7E328FB06475","body":true}}
+{"t":1796388716876,"tool":"mcp__parallax__app_reload","error":false,"input":{"device":"1B517349-AB15-4B98-B0B9-7E328FB06475"}}
+{"t":1796388720384,"tool":"mcp__parallax__app_command_run","error":false,"input":{"name":"navigate","args":{"screen":"Products"},"device":"1B517349-AB15-4B98-B0B9-7E328FB06475"}}
+{"t":1796388722245,"tool":"mcp__parallax__device_tap","error":false,"input":{"device":"1B517349-AB15-4B98-B0B9-7E328FB06475","id":"row/p1"}}
+{"t":1796388726368,"tool":"mcp__parallax__app_errors","error":false,"input":{"device":"1B517349-AB15-4B98-B0B9-7E328FB06475"}}
+{"t":1796388726368,"tool":"mcp__parallax__device_ui","error":false,"input":{"device":"1B517349-AB15-4B98-B0B9-7E328FB06475","filter":"product/price"}}

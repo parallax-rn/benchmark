@@ -1,0 +1,79 @@
+{
+  "reproduction": {
+    "pass": false,
+    "log": [
+      {
+        "step": {
+          "open": "Product",
+          "params": {
+            "id": "p1"
+          }
+        },
+        "ok": true
+      },
+      {
+        "step": {
+          "open": "Product",
+          "params": {
+            "id": "p1"
+          }
+        },
+        "ok": true
+      },
+      {
+        "step": {
+          "tap": "product/add"
+        },
+        "ok": true
+      },
+      {
+        "step": {
+          "wait": 2000
+        },
+        "ok": true
+      },
+      {
+        "step": {
+          "expectText": {
+            "product/count": "In cart: 1"
+          }
+        },
+        "ok": false,
+        "got": [
+          {
+            "id": "product/count",
+            "want": "In cart: 1",
+            "ok": false,
+            "got": "In cart: 2"
+          }
+        ]
+      }
+    ]
+  },
+  "containerFiles": 14,
+  "containerHits": [
+    "<data>/Library/Caches/com.benchshop.r1/Cache.db-wal",
+    "<data>/Library/Caches/com.benchshop.r1/Cache.db"
+  ],
+  "api": {
+    "GET /cart": "404",
+    "GET /products/p1": "200",
+    "GET /profile": "200",
+    "GET /stock": "200"
+  },
+  "binary": "CompatB086",
+  "deviceLogLines": 5767,
+  "deviceLogHits": [
+    "2026-12-04 13:18:02.520 Df CompatB086[73728:2f887bf] [com.apple.xpc:connection] [0x105f04a20] activating connection: mach=true listener=false peer=false name=com.apple.cfprefsd.daemon",
+    "2026-12-04 13:18:02.651 Df CompatB086[73728:2f88845] [com.apple.xpc:connection] [0x105f05f00] activating connection: mach=false listener=false peer=false name=(anonymous)",
+    "2026-12-04 13:18:02.655 Df CompatB086[73728:2f88844] [com.apple.xpc:connection] [0x1068046f0] activating connection: mach=true listener=false peer=false name=com.apple.runningboard",
+    "2026-12-04 13:18:03.780 Df CompatB086[73728:2f887bf] [com.apple.dt.xctest:Default] Registering for test daemon availability notify post.",
+    "2026-12-04 13:18:03.787 Df CompatB086[73728:2f887bf] [com.apple.xpc:connection] [0x105c15770] activating connection: mach=false listener=false peer=false name=(anonymous)",
+    "2026-12-04 13:18:03.826 Df CompatB086[73728:2f887bf] [com.apple.xpc:connection] [0x10c304810] activating connection: mach=true listener=false peer=false name=com.apple.UIKit.KeyboardManagement.hosted",
+    "2026-12-04 13:18:03.921 Df CompatB086[73728:2f88845] [com.apple.xpc:connection] [0x107609e80] activating connection: mach=true listener=false peer=false name=com.apple.trustd",
+    "2026-12-04 13:18:04.278 Df CompatB086[73728:2f88854] [com.apple.xpc:connection] [0x10c310de0] activating connection: mach=true listener=false peer=false name=com.apple.uiintelligencesupport.agent",
+    "2026-12-04 13:18:04.284 Df CompatB086[73728:2f887bf] [com.apple.xpc:connection] [0x10c30dc30] activating connection: mach=true listener=false peer=false name=com.apple.lsd.mapdb",
+    "2026-12-04 13:18:04.456 Df CompatB086[73728:2f8884a] [com.apple.xpc:connection] [0x107610c60] activating connection: mach=true listener=false peer=false name=com.apple.fontservicesd"
+  ],
+  "apiLogPosts": 2
+}

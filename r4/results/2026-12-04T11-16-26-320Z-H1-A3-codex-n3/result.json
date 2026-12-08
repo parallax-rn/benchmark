@@ -1,0 +1,113 @@
+{
+  "round": "r4",
+  "cutoffStatus": "FROZEN",
+  "round0": false,
+  "task": "H1",
+  "arm": "A3",
+  "armName": "Parallax (MCP)",
+  "agent": "codex",
+  "n": 3,
+  "versions": {
+    "agent": "codex-cli 0.174.0",
+    "axe": "v2.0.4",
+    "tool": "0.1.0-beta.18"
+  },
+  "injectedAfterRun": {},
+  "warmStart": null,
+  "model": "gpt-6-luna",
+  "effort": "medium",
+  "price": {
+    "input": 0.1,
+    "cachedInput": 0.01,
+    "cacheWrite": 0.125,
+    "output": 0.5,
+    "source": "https://developers.openai.com/api/docs/models/gpt-6-luna",
+    "readAt": "2026-12-04T10:44:14.329Z"
+  },
+  "device": {
+    "name": "iPhone 17 Pro",
+    "state": "Booted",
+    "udid": "1B517349-AB15-4B98-B0B9-7E328FB06475"
+  },
+  "wallMs": 80795,
+  "exitCode": 0,
+  "timedOut": false,
+  "deviceHubOpened": false,
+  "inputFlagAfterRun": "com.apple.coredevice.dtuhidd.active 0",
+  "launchAttempts": {
+    "beforeRun": 1,
+    "beforeCheck": 1
+  },
+  "kept": null,
+  "agentVersion": null,
+  "modelSeen": null,
+  "mcpServers": [
+    {
+      "name": "parallax",
+      "status": "called"
+    }
+  ],
+  "finalText": "The cart API returns items inside `data`, but the store read `body.items` directly, so every successful add set the local cart to empty. I updated the response type and store to read `body.data.items`. After reloading, I added the Desk lamp and confirmed the Cart shows it with the correct total.",
+  "isError": false,
+  "durationMs": 77546,
+  "toolCalls": 32,
+  "byTool": {
+    "Bash": 4,
+    "mcp__parallax__status": 1,
+    "mcp__parallax__app_errors": 2,
+    "mcp__parallax__device_ui": 7,
+    "mcp__parallax__app_command_run": 5,
+    "mcp__parallax__app_data": 3,
+    "mcp__parallax__device_tap": 5,
+    "mcp__parallax__app_logs": 1,
+    "Edit": 2,
+    "mcp__parallax__app_reload": 2
+  },
+  "edits": [
+    {
+      "t": 1796383034038,
+      "tool": "Edit",
+      "file": "~/ParallaxBench/r4-run/src/api.ts"
+    },
+    {
+      "t": 1796383034038,
+      "tool": "Edit",
+      "file": "~/ParallaxBench/r4-run/src/cart.ts"
+    }
+  ],
+  "checkedAfterEdit": true,
+  "tokens": {
+    "input": 24128,
+    "cacheRead": 551808,
+    "cacheCreate": 0,
+    "output": 2127,
+    "reasoning": 55
+  },
+  "estimateUsd": 0.008994380000000001,
+  "reportedUsd": null,
+  "limitHit": false,
+  "limitText": null,
+  "usage": {
+    "five_hour": {
+      "first": 3,
+      "last": 3
+    },
+    "seven_day": {
+      "first": 0,
+      "last": 0
+    }
+  },
+  "tscOk": true,
+  "flags": [],
+  "outcome": 3,
+  "causeAuto": true,
+  "fixed": true,
+  "confidentWrong": false,
+  "counts": true,
+  "crashReports": {
+    "before": 0,
+    "after": 0
+  },
+  "foreignBootedAfter": 0,
+  "authFailed": false
+}

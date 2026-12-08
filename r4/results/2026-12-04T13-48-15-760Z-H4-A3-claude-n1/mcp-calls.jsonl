@@ -1,0 +1,13 @@
+{"t":1796392116924,"tool":"mcp__parallax__app_command_run","error":false,"input":{"name":"navigate","args":{"screen":"Product","params":{"id":"p1"}}}}
+{"t":1796392118050,"tool":"mcp__parallax__device_screenshot","error":false,"input":{}}
+{"t":1796392120124,"tool":"mcp__parallax__app_data","error":true,"input":{}}
+{"t":1796392121747,"tool":"mcp__parallax__app_data","error":false,"input":{"source":"network","filter":"products","body":true,"limit":5}}
+{"t":1796392126091,"tool":"mcp__parallax__app_data","error":true,"input":{"source":"state"}}
+{"t":1796392130823,"tool":"mcp__parallax__app_logs","error":false,"input":{}}
+{"t":1796392134428,"tool":"mcp__parallax__app_reload","error":false,"input":{}}
+{"t":1796392137428,"tool":"mcp__parallax__app_command_run","error":false,"input":{"name":"navigate","args":{"screen":"Product","params":{"id":"p1"}}}}
+{"t":1796392138852,"tool":"mcp__parallax__app_data","error":false,"input":{"source":"network","body":true,"limit":5}}
+{"t":1796392140178,"tool":"mcp__parallax__app_data","error":false,"input":{"source":"network","id":"r1","body":true}}
+{"t":1796392146284,"tool":"mcp__parallax__app_reload","error":false,"input":{}}
+{"t":1796392149427,"tool":"mcp__parallax__app_command_run","error":false,"input":{"name":"navigate","args":{"screen":"Product","params":{"id":"p1"}}}}
+{"t":1796392150523,"tool":"mcp__parallax__device_screenshot","error":false,"input":{}}
